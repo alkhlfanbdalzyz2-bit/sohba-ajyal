@@ -19,6 +19,17 @@ const R = {
   salawat:  { title: '🤍 صلِّ على النبي ﷺ', body: 'قال ﷺ: «من صلّى عليّ صلاةً واحدة صلّى الله عليه بها عشرًا»', url: './' },
   nawm:     { title: '🛏️ أذكار النوم', body: 'قبل لا تنام، لا تنسى أذكار النوم 🤍', url: './#/adhkar/nawm' }
 };
+// إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
+const ONCE = [
+  { id: 'winners-khutah', date: '2026-11-29', h: 15, title: '🏆 الفائزين بتحديات الكورس', body: 'مبروك للفائزين بتحديات كورس على خطاه ﷺ 🎉 تعرّف عليهم: أحمد فهد، وعثمان الطويل، ومحمد الحمد، وأحمد الحجي 👑 جزاهم الله خير كل من شارك', url: './#/khutah/challenges' }
+];
+async function runOnce(s, n, date){ const out = [];
+  for (const o of ONCE){ if (o.date !== date || n.h < o.h || n.h >= o.h + 3) continue;
+    const mark = 'rem-sent/once/' + o.id; if (await s.get(mark)) continue; await s.set(mark, '1');
+    const r = await broadcast(s, JSON.stringify({ title: o.title, body: o.body, url: o.url, tag: 'once-' + o.id }));
+    const log = (await s.get('admin-log', { type: 'json' })) || []; log.unshift({ title: o.title, body: o.body, url: o.url, tag: 'once-' + o.id, at: Date.now(), sent: r.sent, sched: 1 }); await s.setJSON('admin-log', log.slice(0, 40));
+    out.push(r); }
+  return out; }
 async function runSched(s){
   const { blobs } = await s.list({ prefix: 'sched/' }); const out = [];
   for (const b of blobs){ const it = await s.get(b.key, { type: 'json' }); if (!it || it.at > Date.now()) continue;
@@ -31,6 +42,7 @@ async function runSched(s){
 exports.handler = async (event) => {
   try { await runSched(store(event)); } catch(_){}
   const n = kwNow(), t = times(n.y, n.m, n.d), date = n.y + '-' + n.m + '-' + n.d;
+  try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة
   const due = [];
   const win = (h) => n.h >= h && n.h < h + 0.5; // نافذة نص ساعة عشان لو تأخر التشغيل
