@@ -44,7 +44,13 @@ async function data(event){
   const chal = { c: chc, st: chst, list: (await CH.people(chs, chc)).map(p => ({ h: p.h, n: p.n, cnt: chst.days.filter(k => CH.has(p, k)).length, at: p.at })).sort((x, y) => y.cnt - x.cnt) };
   const vk = (await vapid(ps)).publicKey, admN = (await ps.list({ prefix: 'adm/' })).blobs.length;
   const mx = await MD.idx(MD.ms());
-  return { media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
+  // المهتمين: نشاط صفحتي آخر ٧ أيام لكل جهاز (بالاسم اللي اختاره)
+  const actM = {}; for (let i = 0; i < 7; i++){ const dd = new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10);
+    for (const b of (await vs.list({ prefix: 'act/' + dd + '/' })).blobs){ const dev = b.key.split('/')[2], o = await vs.get(b.key, { type: 'json' }); if (!o) continue;
+      const m = actM[dev] = actM[dev] || { n: o.n, r: o.r || '', days: 0, k: {}, last: 0 }; m.days++; if (o.at > m.last){ m.last = o.at; m.n = o.n; m.r = o.r || ''; }
+      Object.keys(o.k || {}).forEach(x => m.k[x] = (m.k[x] || 0) + o.k[x]); } }
+  const active = Object.values(actM).map(m => Object.assign(m, { sc: m.days * 10 + Object.values(m.k).reduce((a, b) => a + b, 0) })).sort((a, b) => b.sc - a.sc);
+  return { active, media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
 }
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: CORS, body: '' };
