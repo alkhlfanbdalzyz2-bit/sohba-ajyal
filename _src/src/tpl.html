@@ -1593,6 +1593,9 @@ html{touch-action:pan-x pan-y}
 .rmtm span{display:inline-flex;align-items:center;gap:5px;font-weight:700}.rmtm .ii svg{width:15px;height:15px}
 .rmtm input{flex:1;min-width:0;max-width:130px;padding:6px 8px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:800}
 .rmtm button{padding:6px 10px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--or);font:inherit;font-size:12px;font-weight:800}
+.kthx{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(255,211,110,.18),rgba(242,106,33,.12));border:1.5px solid rgba(255,211,110,.55);color:var(--ink)}
+.kthi{flex:none;font-size:26px;line-height:1}.kthx b{display:block;font-family:var(--disp);font-size:18px;margin-bottom:4px}.kthx p{margin:0 0 6px;font-size:14px;line-height:1.75}.kthx small{font-size:12px;font-weight:800;color:var(--or)}
+.kx .kthx{color:#fff}
 .jft{text-align:center;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:11px}
 .sugtop{margin-top:14px}.metop{margin-top:18px}
 /* كارت صفحتي بالرئيسية */
@@ -1798,6 +1801,7 @@ function card(a, href){
 }
 function vcard(id, o){ var v = VIDEOS[id], n = v.items.length;
   return '<a class="vc'+(o?' o':'')+'" href="#/videos/'+id+'"><span class="shp"></span><span class="pl">'+I.play+'</span><span class="st">'+(n ? n+' فيديو' : 'قريباً')+'</span><b>'+v.t+'</b><small>'+v.s+'</small></a>'; }
+function kthanks(){ return '<div class="kthx"><span class="kthi">🤍</span><div><b>انتهى كورس على خطاه ﷺ</b><p>شكرًا لكل من حضر وشارك وتنافس، ولكل مشرف تعب وبذل. الله يجعلها في ميزان حسناتكم، ونلتقي على خير بالكورس الجاي إن شاء الله.</p><small>صوره وفيديوهاته صارت بالذكريات'+(courseOn() ? ' · سيتم إرسال نقاط الكورس الكاملة' : '')+'</small></div></div>'; }
 function courseBlock(){
   var ph = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0].items.length;
   var T = [
@@ -1808,7 +1812,7 @@ function courseBlock(){
   ];
   return '<div class="kx rv">'+
     '<div class="khead"><div class="karch"><img src="'+COURSE.poster+'" alt="كورس على خطاه ﷺ"><span class="sheen"></span></div>'+
-      '<div class="kti"><span class="tag"><i></i>الكورس الحالي</span><h2>كورس على خطاه <small>ﷺ</small></h2></div></div>'+
+      '<div class="kti"><span class="tag"><i></i>انتهى الكورس</span><h2>كورس على خطاه <small>ﷺ</small></h2></div></div>'+kthanks()+
     '<div class="kgrid">'+T.filter(function(x){ return !x.off; }).map(function(x){ return '<a class="kt4 '+x.c+(x.h==='photos'?' big':'')+'" href="#/khutah/'+x.h+'">'+(x.h==='photos'?'<span class="kbg" style="background-image:url(assets/cv-khutah-ph.webp)"></span>':'')+'<span class="ki">'+I[x.ic]+'</span><b>'+x.t+'</b><span class="kb'+(x.ok?' ok':'')+'">'+x.s+'</span><span class="kg">'+I.chevL+'</span></a>'; }).join('')+'</div>'+
   '</div>';
 }
@@ -1821,7 +1825,7 @@ function albRow(a, k){ var n = a.items.length; return row({ href:'#/album/'+a.id
 function vidRow(id, c){ var v = VIDEOS[id], n = v.items.length, nw = v.items.some(isNew); return row({ href:'#/videos/'+id, ic:I.film, img:(v.items.filter(function(x){ return x.poster; })[0] || {}).poster, k:'فيديو', t:v.t, c:c, ok:n, play:1, st: nw ? 'جديد' : n ? '' : 'قريباً' }); }
 function library(parts){
   parts = parts || ['v','p','m'];
-  var g = { v: vidRow('lessons','b')+vidRow('vlogs'), p: row({ href:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', k:'الكورس الحالي', t:'كورس على خطاه ﷺ', ok:1, st:'' })+PAST.map(function(a){ return albRow(a, a.id==='dir3' ? '' : 'كورس سابق'); }).join(''), m: MORE.map(function(a){ return albRow(a,'ألبوم'); }).join('') };
+  var g = { v: vidRow('lessons','b')+vidRow('vlogs'), p: row({ href:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', k:'كورس سابق', t:'كورس على خطاه ﷺ', ok:1, st:'' })+PAST.map(function(a){ return albRow(a, a.id==='dir3' ? '' : 'كورس سابق'); }).join(''), m: MORE.map(function(a){ return albRow(a,'ألبوم'); }).join('') };
   return '<div class="ccs stg">'+parts.map(function(k){ return g[k]; }).join('')+'</div>';
 }
 function home(){
@@ -1926,7 +1930,7 @@ function challengesPage(){
     }).join('')+'</div>'+homeBtn()+'</div></section></div>';
 }
 function coursePage(){
-  return '<div class="page">'+ptop('book','الكورس الحالي','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+shareBtn('khutah')+homeBtn()+'</div></section></div>';
+  return '<div class="page">'+ptop('book','كورس سابق','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+shareBtn('khutah')+homeBtn()+'</div></section></div>';
 }
 function galleryPage(){
   return '<div class="page">'+ptop('pic','صحبة أجيال','الذكريات','الدروس والفلوقات والكورسات وصور الصحبة')+'<section class="band" style="padding-top:16px"><div class="wrap">'+library()+shareBtn('memories')+homeBtn()+'</div></section></div>';
