@@ -1582,6 +1582,7 @@ html{touch-action:pan-x pan-y}
 /* أدوات صفحتي: ٤ + المزيد */
 .medock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
 .mmx{margin:0 0 16px}
+:is(#more.me .mo-g,.mmx)>a.mmf{grid-column:1/-1!important}
 .medock a{display:grid;justify-items:center;gap:6px;padding:10px 2px;border-radius:18px;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .medock a:active{transform:scale(.92)}
 .medock span{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#ffb347,#f26a21);box-shadow:0 8px 18px rgba(0,0,0,.3)}.medock span svg{width:25px;height:25px;stroke:#fff;color:#fff}
@@ -3293,8 +3294,7 @@ function meMoreHTML(){ var got = bdgGot(), E = BDG.filter(function(b){ return go
   var nx = BDG.filter(function(b){ return !got[b[0]]; }).map(function(b){ return [b, bdPc(b)]; }).sort(function(a, b){ return b[1].pc - a[1].pc; })[0];
   var a = function(c, h, ic, t, sub, cls){ return '<a class="q-'+c+(cls ? ' '+cls : '')+'" href="'+h+'" data-mox><span>'+ic+'</span><b>'+t+(sub ? '<small>'+sub+'</small>' : '')+'</b></a>'; };
   return '<a class="mmb" href="#/me/badges" data-mox><span class="bdmini">'+(E.length ? E.slice(0, 3).map(function(b){ return '<i class="mmc '+b[4]+'">'+(TI[b[1]] || TI.star)+'</i>'; }).join('') : '<i class="mmc x">'+TI.lock+'</i>')+'</span><span class="mmt"><b>أوسمتي 🏅</b><small>'+(E.length ? 'حصلت على '+ar(E.length)+' من '+ar(BDG.length) : 'افتح أول وسام لك')+(nx ? ' · الجاي: '+nx[0][2] : '')+'</small><i><u style="width:'+Math.max(4, Math.round(E.length/BDG.length*100))+'%"></u></i></span><span class="mmgo">‹</span></a>'+
-    a('b', '#/me/points', TI.trophy, 'نقاطي', p ? 'نقاطك وترتيبك' : 'اختار اسمك', 'mmw')+
-    a('g', '#/challenge', TI.sunrise || TI.trophy, 'رجال الفجر', 'التحدي الأسبوعي', 'mmw')+
+    a('g', '#/challenge', TI.sunrise || TI.trophy, 'رجال الفجر', 'التحدي الأسبوعي', 'mmw mmf')+
     a('rd', '#/me/saved', TI.bookmark, 'محفوظاتي', '')+
     a('or', '#/me/videos', TI.film2, 'الفيديوهات', '')+
     a('pu', '#/me/rem', TI.bell, 'الإشعارات', ''); }
