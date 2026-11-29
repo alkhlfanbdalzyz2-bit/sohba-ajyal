@@ -1624,6 +1624,8 @@ html{touch-action:pan-x pan-y}
 .kthx{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(255,211,110,.18),rgba(242,106,33,.12));border:1.5px solid rgba(255,211,110,.55);color:var(--ink)}
 .kthi{flex:none;font-size:26px;line-height:1}.kthx b{display:block;font-family:var(--disp);font-size:18px;margin-bottom:4px}.kthx p{margin:0 0 6px;font-size:14px;line-height:1.75}.kthx small{font-size:12px;font-weight:800;color:var(--or)}
 .kx .kthx{color:#fff}
+.vmore{display:block;margin-top:10px;padding:11px;border-radius:14px;text-align:center;font-weight:800;font-size:14px;color:var(--or);background:var(--chip);border:1px solid var(--line2);text-decoration:none}
+.vlib{display:grid;gap:14px}.vtag{margin-inline-start:auto;padding:2px 10px;border-radius:99px;background:var(--or);color:#fff!important;font-weight:800}
 .jft{text-align:center;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:11px}
 .sugtop{margin-top:14px}.metop{margin-top:18px}
 /* كارت صفحتي بالرئيسية */
@@ -2511,7 +2513,7 @@ function cfgBanner(){ var b = CFG.banner; if (!b || !b.t) return ''; return '<di
 function cfgApply(){ PROG = JSON.parse(JSON.stringify(PROG0)); var p = CFG.prog; if (p){ ['date','arrive','end','place','note'].forEach(function(k){ if (p[k]) PROG[k] = p[k]; }); }
   var bn = document.getElementById('cfgBan'); if (bn) bn.innerHTML = cfgBanner();
   var cd = document.getElementById('cdn'); if (cd){ cd.outerHTML = meetBlock(); var n = document.getElementById('cdn'); if (n) n.classList.add('in'); meetStart(); } }
-function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null); CFG = c || {}; try { store('cfg', CFG); } catch(_){} cfgApply(); if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
+function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null); CFG = c || {}; try { store('cfg', CFG); } catch(_){} cfgApply(); if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
  if (JSON.stringify(CFG.media || null) !== was){ mediaMerge(CFG.media); var h = location.hash; if (h === '' || h === '#/' || /^#\/(album|memories|khutah)/.test(h)){ var y = window.scrollY; routeNow(); window.scrollTo(0, y); } } }).catch(function(){}); }
 /* صور اللوحة: تنضاف للألبومات بدون نشر (ترتيبها حسب وقت التصوير) */
 function mStrip(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i].dyn) a.splice(i, 1); }
@@ -2917,7 +2919,16 @@ function zVThumb(v){ return zUp(v.y) ? (v.th ? 'm/'+v.y.slice(2)+'/t' : 'assets/
 function zVBox(v){ var st = zUp(v.y) && v.w && v.h ? ' style="aspect-ratio:'+v.w+'/'+v.h+';width:min(100%,calc(60vh * '+(v.w/v.h).toFixed(4)+'))"' : '';
   return '<button type="button" class="zyt'+(zUp(v.y) ? ' up' : '')+'" data-zyt="'+v.y+'"'+st+'><img src="'+zVThumb(v)+'" alt="" loading="lazy"><span class="zpl">'+TI.play+'</span></button>'; }
 function zVLink(y){ return zUp(y) ? 'https://ajyalcl.netlify.app/#/me' : 'https://youtu.be/'+y; }
-function zVid(){ var V = (CFG && CFG.vids) || []; return V.length ? V[(zDay() % V.length + V.length) % V.length] : null; }
+function zVids(){ return ((CFG && CFG.vids) || []).filter(function(v){ return !v.arc; }); }
+function zVid(){ var V = zVids(); return V.length ? V[(zDay() % V.length + V.length) % V.length] : null; }
+/* مكتبة الفيديوهات المفيدة: فيديو اليوم أول، وبعده اللي طافت (الأحدث فالأقدم)، وبعدها المؤرشفة */
+function zVidLib(){ var V = zVids(), d = zDay(), n = V.length, out = [];
+  for (var k = 0; k < n; k++){ var v = V[((d - k) % n + n) % n]; out.push({ v:v, tag: k === 0 ? 'اليوم' : k === 1 ? 'أمس' : '' }); }
+  ((CFG && CFG.vids) || []).filter(function(v){ return v.arc; }).forEach(function(v){ out.push({ v:v, tag:'' }); }); return out; }
+function vidsPage(){ var L = zVidLib();
+  return '<div class="page">'+ptop('film','صفحتي','الفيديوهات المفيدة', L.length ? ar(L.length)+' فيديو' : '')+'<section class="band" style="padding-top:16px"><div class="wrap">'+
+    (L.length ? '<div class="vlib">'+L.map(function(x){ var k = 'v:'+x.v.y; return '<div class="zcard zvid"><div class="zhd"><span class="zic">'+TI.film2+'</span><b>'+e(x.v.t || 'فيديو مفيد')+'</b>'+(x.tag ? '<small class="vtag">'+x.tag+'</small>' : '')+'</div>'+zVBox(x.v)+zActs(k)+'</div>'; }).join('')+'</div>' : emptyBox('بننزل الفيديوهات قريباً بإذن الله'))+
+  backMe()+'</div></section></div>'; }
 function zAyText(a){ return a[3].map(function(t, i){ return t+' <span class="zn">\u06DD'+ar(a[1]+i)+'</span>'; }).join(' '); }
 function zAyRef(a){ return 'سورة '+a[4]+' · '+(a[1] === a[2] ? 'آية '+ar(a[1]) : 'الآيات '+ar(a[1])+'–'+ar(a[2])); }
 function zHadTxt(h){ return h[2] ? h[0] : 'قال رسول الله ﷺ: «'+h[0]+'»'; }
@@ -2935,7 +2946,7 @@ function zHadCard(d){ var h = zHad(d), k = 'h:'+d;
     '<p class="ztx">'+(h[2] ? h[0] : '<span class="zq">قال رسول الله ﷺ:</span> «'+h[0]+'»')+'</p>'+zActs(k)+'</div>'; }
 function zVidCard(){ var v = zVid(); if (!v) return ''; var k = 'v:'+v.y;
   return '<div class="zcard zvid rv"><div class="zhd"><span class="zic">'+TI.film2+'</span><b>فيديو مفيد اليوم</b><small>'+e(v.t || '')+'</small></div>'+
-    zVBox(v)+zActs(k)+'</div>'; }
+    zVBox(v)+zActs(k)+(((CFG && CFG.vids) || []).length > 1 ? '<a class="vmore" href="#/me/videos">🎬 كل الفيديوهات المفيدة ('+ar(CFG.vids.length)+') ‹</a>' : '')+'</div>'; }
 function zadBlock(){ var d = zDay(); return '<div class="zad"><div class="zttl"><b>زادك اليوم</b></div>'+qPick()+zAyCard(d)+zHadCard(d)+zVidCard()+'</div>'; }
 /* صوت الآية (العفاسي) */
 var ZAUD = null, ZQ = [], ZBTN = null;
@@ -3218,7 +3229,7 @@ function qa(L){ return '<nav class="qa6 stg" aria-label="وصول سريع">'+L.
 document.addEventListener('click', function(ev){ var a = ev.target.closest && ev.target.closest('.qa6 a'); if (a && navigator.vibrate) try { navigator.vibrate(8); } catch(_){} }, true);
 var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 function moreOpen(){ var m = document.getElementById('more'), g = document.getElementById('moG');
-  g.innerHTML = [['pk','#/favs',HEART,'المفضلة'],['gr','#/adhkar',I.beads,'أذكاري'],['b','#/me/tasks',TI.target,'يومي'],['or','#/me/saved',TI.bookmark,'محفوظاتي'],['g','#/challenge',TI.trophy,'رجال الفجر'],['tl','#/me/points',TI.star,'نقاطي'],['g','#/me/badges',TI.medal,'أوسمتي'],['pu','#/me/rem',TI.bell,'التذكيرات'],['or','#/awards',TI.crown,'التتويج'],['rd','#/',MAILI,'اقتراح','data-sug'],['gr','https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"']].map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
+  g.innerHTML = [['pk','#/favs',HEART,'المفضلة'],['gr','#/adhkar',I.beads,'أذكاري'],['b','#/me/tasks',TI.target,'يومي'],['or','#/me/saved',TI.bookmark,'محفوظاتي'],['b','#/me/videos',I.film,'فيديوهات مفيدة'],['g','#/challenge',TI.trophy,'رجال الفجر'],['tl','#/me/points',TI.star,'نقاطي'],['g','#/me/badges',TI.medal,'أوسمتي'],['pu','#/me/rem',TI.bell,'التذكيرات'],['or','#/awards',TI.crown,'التتويج'],['rd','#/',MAILI,'اقتراح','data-sug'],['gr','https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"']].map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
   m.hidden = false; requestAnimationFrame(function(){ m.classList.add('on'); }); }
 function moreClose(){ var m = document.getElementById('more'); if (!m || m.hidden) return; m.classList.remove('on'); setTimeout(function(){ m.hidden = true; }, 260); }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
@@ -3470,6 +3481,7 @@ function routeNow(){
   else if (id === 'adhkar'){ html = adhkarHub(); title = 'أذكاري'; tab = 'me'; }
   else if (id === 'me/tasks'){ html = tasksPage(); title = 'يومي'; tab = 'me'; }
   else if (id === 'me/tasks/edit'){ html = tasksEdit(); title = 'عدّل مهامي'; tab = 'me'; }
+  else if (id === 'me/videos'){ html = vidsPage(); title = 'الفيديوهات المفيدة'; tab = 'me'; }
   else if (id === 'me/wird'){ html = wirdPage(); title = 'وردي'; tab = 'me'; }
   else if (id === 'me/hifz'){ html = hifzPage(); title = 'حفظي'; tab = 'me'; }
   else if (id === 'me/name'){ html = meNamePage(); title = 'اسمك'; tab = 'me'; }

@@ -35,6 +35,11 @@ async function data(event){
   const remlog = (await ps.get('rem-log', { type: 'json' })) || [];
   const sched = (await loadAll(ps, 'sched/')).sort((a, b) => a.at - b.at);
   const cfg = (await ps.get('site-cfg', { type: 'json' })) || {};
+  // مرة وحدة: نرجّع أي فيديو انرفع من الجوال وانحذف من القائمة (ملفاته باقية) — يرجع مؤرشف بمكتبة الفيديوهات
+  if (!cfg.vidRec) { try { const ms = MD.ms(), V = cfg.vids = cfg.vids || [], have = new Set(V.map(v => v.y));
+      for (const b of (await ms.list({ prefix: 'v/' })).blobs) { const m = b.key.match(/^v\/([a-z0-9]+)\/meta$/); if (!m || have.has('u_' + m[1])) continue;
+        const th = await ms.getMetadata('t/' + m[1]); V.push({ y: 'u_' + m[1], t: '', w: 0, h: 0, th: th ? 1 : 0, at: Date.now(), arc: 1 }); }
+      cfg.vidRec = 1; await ps.setJSON('site-cfg', cfg); } catch(e){ console.log('vidRec', String(e)); } }
   const chs = CH.cs(), chc = await CH.cur(chs), chst = CH.state(chc);
   const chal = { c: chc, st: chst, list: (await CH.people(chs, chc)).map(p => ({ h: p.h, n: p.n, cnt: chst.days.filter(k => CH.has(p, k)).length, at: p.at })).sort((x, y) => y.cnt - x.cnt) };
   const vk = (await vapid(ps)).publicKey, admN = (await ps.list({ prefix: 'adm/' })).blobs.length;
@@ -98,6 +103,8 @@ exports.handler = async (event) => {
     const c = (await ps.get('site-cfg', { type: 'json' })) || {}, V = c.vids = c.vids || [];
     if (!V.some(v => v.y === 'u_' + id)) V.push({ y: 'u_' + id, t: String(b.t || '').trim().slice(0, 80), w: Math.round(+b.w) || 0, h: Math.round(+b.h) || 0, th: th ? 1 : 0, at: Date.now() });
     await ps.setJSON('site-cfg', c); return J({ ok: true, vids: V }); }
+  if (a === 'vid-ren') { const c = (await ps.get('site-cfg',{type:'json'}))||{}, V = c.vids = c.vids||[], v = V.find(x => x.y === String(b.y||'')); if (!v) return J({err:'nf'},404); v.t = String(b.t||'').trim().slice(0,80); await ps.setJSON('site-cfg', c); return J({ ok:true, vids:V }); }
+  if (a === 'vid-arc') { const c = (await ps.get('site-cfg',{type:'json'}))||{}, V = c.vids = c.vids||[], v = V.find(x => x.y === String(b.y||'')); if (!v) return J({err:'nf'},404); if (v.arc) delete v.arc; else v.arc = 1; await ps.setJSON('site-cfg', c); return J({ ok:true, vids:V }); }
   if (a === 'vid-add' || a === 'vid-del' || a === 'vid-mv') {
     const c = (await ps.get('site-cfg', { type: 'json' })) || {}, V = c.vids = c.vids || [];
     if (a === 'vid-add') { const m = String(b.url || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || String(b.url || '').match(/^([A-Za-z0-9_-]{11})$/);
