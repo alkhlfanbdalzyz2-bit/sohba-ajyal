@@ -21,7 +21,9 @@ const R = {
   nawm:     { title: '🛏️ أذكار النوم', body: 'قبل لا تنام، لا تنسى أذكار النوم 🤍', url: './#/adhkar/nawm' }
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
-const ONCE = []; // إشعار الفائزين انرسل يوم ٢٩ نوفمبر — ما فيه شي مجدول
+const ONCE = [
+  { id: 'update-mepage', date: '2026-11-29', h: 23, title: '✨ تحديث جديد للموقع', body: 'صفحتي تجددت بالكامل… ادخل واكتشفها بنفسك 🤍 وشاركها ربعك بأجيال، فالدال على الخير كفاعله', url: './#/me' }
+];
 async function runOnce(s, n, date){ const out = [];
   for (const o of ONCE){ if (o.date !== date || n.h < o.h || n.h >= o.h + 3) continue;
     const mark = 'rem-sent/once/' + o.id; if (await s.get(mark)) continue;

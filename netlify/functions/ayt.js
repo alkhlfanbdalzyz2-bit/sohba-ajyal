@@ -1,7 +1,8 @@
 // أوقات الآيات داخل تسجيل السورة الكاملة (mp3quran ayat_timing) لقرّاء محددين — تنجاب مرة وتنحفظ
 const { getStore, connectLambda } = require('@netlify/blobs');
 const READS = { 259: 'ahmad-nufais/r1', 123: 'mishary-alafasy/r1', 92: 'yasser-dosari/r1', 86: 'nasser-qatami/r1', 12: 'idrees-abkar/r1', 20: 'khalid-jalil/r1',
-  245: 'mansour-salimi/r1', 81: 'fares-abbad/r1', 273: 'haitham-dukhain/r1', 30: 'saad-ghamdi/r1', 54: 'abdulrahman-sudais/r1', 112: 'muhammad-minshawi/r1', 118: 'mahmoud-husary/r1', 53: 'abdulbasit-abdulsamad/r3' };
+  245: 'mansour-salimi/r1', 81: 'fares-abbad/r1', 273: 'haitham-dukhain/r1', 30: 'saad-ghamdi/r1', 54: 'abdulrahman-sudais/r1', 112: 'muhammad-minshawi/r1', 118: 'mahmoud-husary/r1', 53: 'abdulbasit-abdulsamad/r3',
+  4: 'abubakr-shatri/r1', 5: 'ahmad-ajmi/r1', 31: 'saud-shuraim/r1', 43: 'salah-budair/r1', 46: 'salah-bukhatir/r1', 49: 'abdulbari-thubaiti/r1', 60: 'abdullah-basfar/r1', 62: 'abdullah-juhani/r1', 74: 'ali-hudhaifi/r1', 76: 'ali-jaber/r1', 106: 'muhammad-tablawi/r1', 109: 'muhammad-ayyub/r1', 139: 'majed-zamil/r1', 159: 'khalid-mohanna/r1', 181: 'jamaan-osaimi/r1', 217: 'bandar-baleela/r1', 225: 'abdulrahman-oosi/r1', 232: 'ibrahim-dosari/r2', 236: 'abdulrahman-majed/r1', 244: 'abdullah-khalaf/r1', 250: 'muhammad-bukhait/r1', 265: 'ahmad-deeban/r1', 282: 'abdulaziz-turki/r1', 21: 'khalid-qahtani/r1', 89: 'hani-rifai/r1', 314: 'anas-emadi/r1', 10905: 'hassan-daghriri/r1' };
 const J = (o, c, cache) => ({ statusCode: c || 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache ? 'public, max-age=2592000' : 'no-store', 'Netlify-CDN-Cache-Control': cache ? 'public, max-age=31536000, durable' : 'no-store' }, body: JSON.stringify(o) });
 exports.handler = async (event) => {
   try { connectLambda(event); } catch(_){}
