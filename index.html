@@ -1756,7 +1756,7 @@ html{touch-action:pan-x pan-y}
 /* ===== المزيد (صفحتي) بالأولوية ===== */
 #more .mo-p{padding-bottom:calc(128px + var(--safeB))}
 #more.me .mo-g{grid-template-columns:repeat(6,1fr);gap:9px}
-#more.m3 .mo-g{grid-template-columns:repeat(3,1fr);gap:10px}#more.m3 .mo-g a{min-height:104px}
+#more.m3 .mo-g{grid-template-columns:repeat(6,1fr);gap:10px}#more.m3 .mo-g a{min-height:100px;grid-column:span 2}#more.m3 .mo-g a:nth-child(n+4){grid-column:span 3;min-height:84px}
 #more.me .mo-g>a{grid-column:span 2}
 #more.me .mo-g>a.mmw{grid-column:span 3;flex-direction:row;justify-content:flex-start;gap:10px;min-height:74px;padding:10px 12px;text-align:start}
 #more.me .mo-g>a.mmw span{flex:none}
@@ -3377,7 +3377,7 @@ function setPage(){ var W = meWho(), st = pushState(), th = (function(){ try { r
       row(TI.font, 'b', 'حجم خط المصحف', 'بصفحة اقرأ', '<div class="stg-fs"><button type="button" data-stfs="-1">أ−</button><button type="button" data-stfs="1">أ+</button></div>')+
       '<div class="stg-pv" id="stPv" style="font-size:'+[20,24,28,32,37][fs+1]+'px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div>')+
     sec('المظهر', row(TI.moonx, 'gy', 'الوضع', '', seg)+row(TI.vib, 'pk', 'الاهتزاز', 'عند الضغط وإنجاز المهام', '<button type="button" class="stg-sw'+(store('noVib') ? '' : ' on')+'" data-stvib aria-label="الاهتزاز"></button>'))+
-    sec('عن الصحبة', row(TI.share, 'g', 'شارك الموقع', 'ادعُ أخوك للصحبة', '', '#/me/settings', ' data-stshare')+row(MAILI, 'rd', 'صندوق الاقتراحات', 'رأيك يوصلنا بدون اسمك', '', '#/me/settings', ' data-sug')+row(TI.chat, 'gr', 'تواصل معنا', 'واتساب', '', 'https://wa.me/96597946974', ' target="_blank" rel="noopener"'))+
+    sec('عن الصحبة', row(TI.share, 'g', 'شارك الموقع', 'ادعُ أخوك للصحبة', '', '#/me/settings', ' data-stshare'))+
     '<div class="stg-ab"><img src="icon-192.png" alt=""><b>صحبة أجيال القرآن الكريم</b><small>نادي أجيال القرآن الكريم – القرين</small><span class="cr">تصميم وتطوير المهندس بو عمر الخلفان</span></div>'+
     '</div></section></div>'; }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
@@ -3513,7 +3513,7 @@ function qa(L){ return '<nav class="qa6 stg" aria-label="وصول سريع">'+L.
 document.addEventListener('click', function(ev){ var a = ev.target.closest && ev.target.closest('.qa6 a'); if (a && navigator.vibrate) try { navigator.vibrate(8); } catch(_){} }, true);
 var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 function moreOpen(L, H){ var m = document.getElementById('more'), g = document.getElementById('moG'); m.classList.toggle('me', !!H); m.classList.toggle('m3', !H && !L);
-  g.innerHTML = H || (L || [['pk','#/favs',HEART,'المفضلة'],['g','#/awards',TI.crown,'التتويج'],['pu','#/me/settings',TI.gear,'الإعدادات']]).map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
+  g.innerHTML = H || (L || [['pk','#/favs',HEART,'المفضلة'],['g','#/awards',TI.crown,'التتويج'],['pu','#/me/settings',TI.gear,'الإعدادات'],['rd','#/',MAILI,'الاقتراحات','data-sug'],['gr','https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"']]).map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
   m.hidden = false; requestAnimationFrame(function(){ m.classList.add('on'); }); }
 function moreClose(){ var m = document.getElementById('more'); if (!m || m.hidden) return; m.classList.remove('on'); setTimeout(function(){ m.hidden = true; }, 260); }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
