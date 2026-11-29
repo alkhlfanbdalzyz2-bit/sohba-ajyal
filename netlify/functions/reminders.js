@@ -1,5 +1,6 @@
 // يشتغل بروحه كل ١٠ دقايق: يرسل التذكيرات اللي اختارها كل شخص بوقتها (حسب مواقيت الصلاة بالكويت)
-const { store } = require('../lib/store');
+const { store, vapid } = require('../lib/store');
+const { send } = require('../lib/push');
 const { broadcast } = require('../lib/broadcast');
 const RK = require('../lib/remkeys');
 const { times, kwNow } = require('../lib/prayer');
@@ -39,10 +40,26 @@ async function runSched(s){
     out.push(r); }
   return out;
 }
+// تذكيرات بأوقات اختارها الشخص بنفسه (فهرس pref-t: مفتاح الجهاز ← { نوع: دقيقة من اليوم })
+async function runCustom(s, n, date, TIX){
+  const now = n.h * 60, keys = Object.keys(TIX); let v = null, sent = 0;
+  for (const uk of keys){ const tm = TIX[uk] || {};
+    for (const K of Object.keys(tm)){ const m = tm[K];
+      if (!(now >= m && now < m + 30) || (K === 'kahf' && n.dow !== 5) || !(K === 'zad' || R[K])) continue;
+      const mark = 'rem-sent/u/' + uk + '/' + K + '/' + date; if (await s.get(mark)) continue;
+      const pr = await s.get('pref/' + uk, { type: 'json' }); if (!RK.on(pr, K)) continue;
+      const sub = await s.get('sub/' + uk, { type: 'json' }); if (!sub) continue;
+      await s.set(mark, '1'); v = v || await vapid(s);
+      const r = K === 'zad' ? zadMsg() : R[K];
+      const st = await send(sub, JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + K }), v, 'https://wa.me/96597946974');
+      if (st === 404 || st === 410) await s.delete('sub/' + uk); else if (st >= 200 && st < 300) sent++;
+    } }
+  return sent; }
 exports.handler = async (event) => {
   try { await runSched(store(event)); } catch(_){}
   const n = kwNow(), t = times(n.y, n.m, n.d), date = n.y + '-' + n.m + '-' + n.d;
   try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
+  let TIX = {}; try { TIX = (await store(event).get('pref-t', { type: 'json' })) || {}; await runCustom(store(event), n, date, TIX); } catch(e){ console.log('custom err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة
   const due = [];
   const win = (h) => n.h >= h && n.h < h + 0.5; // نافذة نص ساعة عشان لو تأخر التشغيل
@@ -68,7 +85,7 @@ exports.handler = async (event) => {
     if (await s.get(mark)) { out[k] = 'already'; continue; }
     await s.set(mark, '1');
     const r = k === 'zad' ? zadMsg() : R[k], payload = JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + k });
-    out[k] = await broadcast(s, payload, async key => RK.on(prefs[key], k)); // الافتراضي: كله مفعّل
+    out[k] = await broadcast(s, payload, async key => RK.on(prefs[key], k) && !(TIX[key] && TIX[key][k] != null)); // الافتراضي: كله مفعّل · اللي اختار وقته يوصله بوقته
     try { const lg = (await s.get('rem-log', { type: 'json' })) || []; lg.unshift({ k, at: Date.now(), sent: (out[k] && out[k].sent) || 0 }); await s.setJSON('rem-log', lg.slice(0, 40)); } catch(_){}
   }
   if (chDue) { try { out.chal = await chalFajr(s, date); } catch(e){ out.chal = 'err'; } }

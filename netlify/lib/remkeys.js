@@ -4,4 +4,5 @@ const KEYS = ['fajr', 'duha', 'sabah', 'masa', 'kahf', 'istijaba', 'siyam', 'naw
 const OLD = ['fajr', 'duha', 'sabah', 'masa', 'kahf', 'istijaba', 'siyam', 'nawm', 'witr'];
 const on = (x, k) => !x || x.v !== 2 || !!x[k] || (x.k || OLD).indexOf(k) < 0;
 const eff = (x) => { const o = {}; KEYS.forEach(k => { if (on(x, k)) o[k] = 1; }); return o; };
-module.exports = { KEYS, eff, on };
+const TKEYS = ['sabah','masa','duha','nawm','zad','kahf']; // التذكيرات اللي يقدر الشخص يغيّر وقتها
+module.exports = { TKEYS, KEYS, eff, on };
