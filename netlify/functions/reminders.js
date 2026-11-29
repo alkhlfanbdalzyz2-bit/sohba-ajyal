@@ -21,11 +21,15 @@ const R = {
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
 const ONCE = [
-  { id: 'winners-khutah', date: '2026-11-29', h: 15, title: '🏆 الفائزين بتحديات الكورس', body: 'مبروك للفائزين بتحديات كورس على خطاه ﷺ 🎉 تعرّف عليهم: أحمد فهد، وعثمان الطويل، ومحمد الحمد، وأحمد الحجي 👑 جزاهم الله خير كل من شارك', url: './#/khutah/challenges' }
+  { id: 'winners-khutah', date: '2026-11-29', h: 15, title: '🏆 الفائزين بتحديات الكورس', body: 'مبروك للفائزين بتحديات كورس على خطاه ﷺ 🎉 تعرّف عليهم: أحمد فهد، وعثمان الطويل، ومحمد الحمد، وعثمان الفيلكاوي، وأحمد الحجي 👑 جزاهم الله خير كل من شارك', url: './#/khutah/challenges' },
+  // النسخة المصححة (عثمان الفيلكاوي أفضل خاطرة): تنرسل بس إذا الأولى سبق وانرسلت — عشان يوصل إشعار واحد صحيح بكل الأحوال
+  { id: 'winners-khutah-2', after: 'winners-khutah', date: '2026-11-29', h: 15, title: '🏆 الفائزين بتحديات الكورس', body: 'مبروك للفائزين بتحديات كورس على خطاه ﷺ 🎉 تعرّف عليهم: أحمد فهد، وعثمان الطويل، ومحمد الحمد، وعثمان الفيلكاوي، وأحمد الحجي 👑 جزاهم الله خير كل من شارك', url: './#/khutah/challenges' }
 ];
 async function runOnce(s, n, date){ const out = [];
   for (const o of ONCE){ if (o.date !== date || n.h < o.h || n.h >= o.h + 3) continue;
-    const mark = 'rem-sent/once/' + o.id; if (await s.get(mark)) continue; await s.set(mark, '1');
+    const mark = 'rem-sent/once/' + o.id; if (await s.get(mark)) continue;
+    if (o.after){ const pm = 'rem-sent/once/' + o.after; if (!(await s.get(pm)) || (await s.get(pm + '/v2'))) continue; } // التصحيح بس إذا انرسلت النسخة القديمة
+    await s.set(mark, '1'); if (!o.after) await s.set(mark + '/v2', '1');
     const r = await broadcast(s, JSON.stringify({ title: o.title, body: o.body, url: o.url, tag: 'once-' + o.id }));
     const log = (await s.get('admin-log', { type: 'json' })) || []; log.unshift({ title: o.title, body: o.body, url: o.url, tag: 'once-' + o.id, at: Date.now(), sent: r.sent, sched: 1 }); await s.setJSON('admin-log', log.slice(0, 40));
     out.push(r); }
