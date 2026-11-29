@@ -2943,6 +2943,8 @@ var ZAUD = null, ZQ = [], ZBTN = null;
 var QREADS = [[259,'أحمد النفيس'],[123,'مشاري العفاسي'],[92,'ياسر الدوسري'],[86,'ناصر القطامي'],[12,'إدريس أبكر'],[20,'خالد الجليل'],[245,'منصور السالمي'],[273,'هيثم الدخين'],[81,'فارس عباد'],[30,'سعد الغامدي'],[54,'عبدالرحمن السديس'],[112,'محمد صديق المنشاوي'],[118,'محمود خليل الحصري'],[53,'عبدالباسط عبدالصمد'],[4,'أبو بكر الشاطري'],[5,'أحمد العجمي'],[265,'أحمد ديبان'],[314,'أنس العمادي'],[232,'إبراهيم الدوسري'],[217,'بندر بليلة'],[181,'جمعان العصيمي'],[10905,'حسن الدغريري'],[21,'خالد القحطاني'],[159,'خالد المهنا'],[31,'سعود الشريم'],[43,'صلاح البدير'],[46,'صلاح بو خاطر'],[49,'عبدالبارئ الثبيتي'],[225,'عبدالرحمن العوسي'],[236,'عبدالرحمن الماجد'],[282,'عبدالعزيز التركي'],[62,'عبدالله الجهني'],[244,'عبدالله الخلف'],[60,'عبدالله بصفر'],[74,'علي الحذيفي'],[76,'علي جابر'],[139,'ماجد الزامل'],[109,'محمد أيوب'],[250,'محمد البخيت'],[106,'محمد الطبلاوي'],[89,'هاني الرفاعي']];
 function qRead(){ var r = +store('qr'); return QREADS.some(function(x){ return x[0] === r; }) ? r : 259; }
 function qReadName(){ var r = qRead(); return QREADS.filter(function(x){ return x[0] === r; })[0][1]; }
+/* مقاطع ثابتة مسجّلة (أدق من القفز داخل ملف السورة الطويل) */
+var QCLIP = { '259:2:255:255':'assets/qa/259-002255-002255.mp3', '259:2:285:286':'assets/qa/259-002285-002286.mp3' };
 var SN = { 2:286, 67:30, 112:4, 113:5, 114:6 }, ZT = {};
 function zTimes(su, full){ var r = qRead(), k = r+'/'+su+(full ? 'f' : ''); if (ZT[k]) return ZT[k];
   ZT[k] = fetch('.netlify/functions/ayt?s='+su+'&r='+r+(full ? '&full=1' : '')).then(function(x){ if (!x.ok) throw 0; return x.json(); }).catch(function(e){ delete ZT[k]; throw e; }); return ZT[k]; }
@@ -2959,8 +2961,9 @@ function qPlay(btn, segs){ if (ZAUD && ZBTN === btn && !ZAUD.paused){ ZAUD.pause
   function adv(){ stopAt = Infinity; if (fbq.length){ au._adv = 1; au.src = fbq.shift(); stopAt = Infinity; au.play().catch(function(){}); setTimeout(function(){ au._adv = 0; }, 300); return; } next(); }
   function next(){ stopAt = Infinity; i++; if (qPlay.tk !== tk) return; if (i >= segs.length){ qPlay.done = tk; au.pause(); zUI(false); return; } var g = segs[i]; au._adv = 1; if (g.on) try { g.on(); } catch(_){}
     var to = setTimeout(function(){ fallback(g); }, au._played ? 25000 : 15000);
-    zTimes(g.s, g.full).then(function(d){ if (qPlay.tk !== tk) return; var a = 0, b = Infinity;
-      if (!g.full){ var A = d.t.filter(function(x){ return x[0] === g.a; })[0], B = d.t.filter(function(x){ return x[0] === g.b; })[0]; if (!A || !B) throw 0;
+    var clip = !g.full && QCLIP[qRead()+':'+g.s+':'+g.a+':'+g.b];
+    (clip ? Promise.resolve({ src:clip, t:[], clip:1 }) : zTimes(g.s, g.full)).then(function(d){ if (qPlay.tk !== tk) return; var a = 0, b = Infinity;
+      if (!g.full && !d.clip){ var A = d.t.filter(function(x){ return x[0] === g.a; })[0], B = d.t.filter(function(x){ return x[0] === g.b; })[0]; if (!A || !B) throw 0;
         var mx = Math.max.apply(null, d.t.map(function(x){ return x[2]; })), k = mx / Math.max(1, d.t.length) > 200 ? 1000 : 1; a = A[1]/k; b = B[2]/k; }
       if (au._src === d.src && au.readyState >= 1 && !fbq.length){ clearTimeout(to); stopAt = b; try { au.currentTime = a; } catch(_){} au._adv = 0; au.play().catch(function(){}); return; } // نفس الملف: نرجع للوقت بدل ما نحمّله من جديد
       au._src = d.src; stopAt = b; au.src = d.src+(a ? '#t='+a.toFixed(2) : '');
