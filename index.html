@@ -1777,14 +1777,14 @@ function courseBlock(){
   var ph = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0].items.length;
   var T = [
     { h:'halaqat', ic:'board', t:'لوحة نقاط حلقة القرآن الكريم', s:'تحديث '+HALAQAT.updated, ok:1, c:'' },
-    { h:'points', ic:'star', t:'نقاط الكورس', s:'تحديث '+POINTS.updated, ok:1, c:'g' },
+    { h:'points', ic:'star', t:'نقاط الكورس', s:'تحديث '+POINTS.updated, ok:1, c:'g', off:!courseOn() },
     { h:'challenges', ic:'flag', t:'تحديات الكورس', s:CHALLENGES.length+' تحديات', ok:1, c:'b' },
     { h:'photos', ic:'pic', t:'صور وفيديو الكورس', s:ph ? mediaCount(COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0].items) : 'قريباً', ok:ph, c:'' }
   ];
   return '<div class="kx rv">'+
     '<div class="khead"><div class="karch"><img src="'+COURSE.poster+'" alt="كورس على خطاه ﷺ"><span class="sheen"></span></div>'+
       '<div class="kti"><span class="tag"><i></i>الكورس الحالي</span><h2>كورس على خطاه <small>ﷺ</small></h2></div></div>'+
-    '<div class="kgrid">'+T.map(function(x){ return '<a class="kt4 '+x.c+(x.h==='photos'?' big':'')+'" href="#/khutah/'+x.h+'">'+(x.h==='photos'?'<span class="kbg" style="background-image:url(assets/cv-khutah-ph.webp)"></span>':'')+'<span class="ki">'+I[x.ic]+'</span><b>'+x.t+'</b><span class="kb'+(x.ok?' ok':'')+'">'+x.s+'</span><span class="kg">'+I.chevL+'</span></a>'; }).join('')+'</div>'+
+    '<div class="kgrid">'+T.filter(function(x){ return !x.off; }).map(function(x){ return '<a class="kt4 '+x.c+(x.h==='photos'?' big':'')+'" href="#/khutah/'+x.h+'">'+(x.h==='photos'?'<span class="kbg" style="background-image:url(assets/cv-khutah-ph.webp)"></span>':'')+'<span class="ki">'+I[x.ic]+'</span><b>'+x.t+'</b><span class="kb'+(x.ok?' ok':'')+'">'+x.s+'</span><span class="kg">'+I.chevL+'</span></a>'; }).join('')+'</div>'+
   '</div>';
 }
 function row(o){
@@ -1811,6 +1811,7 @@ function home(){
   '<div id="pushSlot" class="wrap"></div>'+
   tempBlock()+jumBlock()+
   (PROG_OFF ? '' : '<section class="band"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+
+  (courseOn() ? '<section class="band"><div class="wrap">'+courseBlock()+'</div></section>' : '')+
   '<section class="band"><div class="wrap">'+qa([['or','#/me',TI.sparkle,'زادك اليوم'],['gr','#/adhkar',I.beads,'أذكاري'],['b','#/me/tasks',TI.target,'يومي'],['g','#/challenge',TI.trophy,'رجال الفجر'],['pu','#/me/saved',TI.bookmark,'محفوظاتي'],['rd','#/',MAILI,'اقتراح','data-sug']])+chCard()+'</div></section>'+
   '<section class="band"><div class="wrap">'+sh('','الذكريات')+library()+'</div></section>'+
   '<section class="band"><div class="wrap">'+sh('','إنجازاتنا','والقادم أفضل بإذن الله')+
@@ -2350,6 +2351,8 @@ function progState(){
 /* عدّاد إعلان الرحلة الختامية (يختفي بعد الموعد بـ٣ ساعات) */
 var TRIP = { at:'2026-11-27T11:36:00+03:00', t:'الرحلة الختامية', sub:'العد التنازلي ليوم الجمعة · وقت صلاة الجمعة' };
 /* إعلان الرحلة الختامية: عدّاد للتجمع + تفاصيل + بوستر تضغط على آيته أو الشعار وتسمع التلاوة */
+var COURSE_END = Date.UTC(2026, 11, 6) - 3*3600e3; // ٦ ديسمبر ٢٠٢٦ (الكويت): الكورس يختفي من الرئيسية ونقاط الكورس تختفي
+function courseOn(){ return Date.now() < COURSE_END; }
 var PROG_OFF = true; // الكورس خلص: قسم «البرنامج القادم» مخفي بالرئيسية وصفحة الكورس
 var TRIPX = { at:'2026-11-27T10:00:00+03:00', end:'2026-11-28T21:30:00+03:00', motto:'فبهداهم اقتده', place:'شاليه لؤلؤة القرين', img:'assets/trip-final.webp', th:'assets/trip-final-t.webp', audio:'assets/an3am-90.mp3',
   verse:'أُولَٰئِكَ الَّذِينَ هَدَى اللَّهُ ۖ فَبِهُدَاهُمُ اقْتَدِهْ', notes:['لا تنسى ملابس الرياضة وأغراضك الشخصية','لا يوجد سباحة بالشاليه','تحديات الكورس مستمرة حتى يوم السبت'],
@@ -3019,7 +3022,7 @@ function mePoints(){
       parts.push('<div class="mec"><div class="meh"><span class="ki">'+I.board+'</span><div><b>حلقة القرآن الكريم</b><small>فئة '+HALAQAT.cats[ci].k+' · تحديث '+HALAQAT.updated+'</small></div></div>'+
         '<div class="mebig"><div><em>'+fmtS(o.s)+'</em><small>المجموع</small></div><div><em>'+ar(o.r)+'</em><small>'+ordTxt(o)+' من '+ar(L.length)+'</small></div></div>'+(o.det ? detHTML(o.det).replace('class="hdet"', 'class="hdet on"') : '')+
         '<a class="mego" href="#/khutah/halaqat">شوف اللوحة كاملة ›</a></div>'); } }
-  if (p.p){ var LP = rankRows(POINTS.rows), op = LP.filter(function(x){ return x.n === p.p; })[0];
+  if (p.p && courseOn()){ var LP = rankRows(POINTS.rows), op = LP.filter(function(x){ return x.n === p.p; })[0];
     if (op) parts.push('<div class="mec g"><div class="meh"><span class="ki">'+I.star+'</span><div><b>نقاط الكورس</b><small>تحديث '+POINTS.updated+'</small></div></div>'+
       '<div class="mebig"><div><em>'+fmtS(op.d != null ? op.d : op.s)+'</em><small>النقاط</small></div><div><em>'+ar(op.r)+'</em><small>'+ordTxt(op)+' من '+ar(LP.length)+'</small></div></div>'+
       '<a class="mego" href="#/khutah/points">شوف اللوحة كاملة ›</a></div>'); }
@@ -3192,7 +3195,7 @@ function routeNow(){
   if (id.indexOf('khutah/') === 0 && albumById('khutah-'+id.slice(7))) UP = { h:'#/khutah', t:'الكورس' };
   if (id === 'awards'){ html = awardsPage(); title = 'منصة التتويج'; }
   else if (id === 'khutah'){ html = coursePage(); title = 'كورس على خطاه ﷺ'; tab = 'khutah'; }
-  else if (id === 'khutah/points'){ html = pointsPage(); tab = 'khutah'; title = 'نقاط الكورس'; }
+  else if (id === 'khutah/points' && courseOn()){ html = pointsPage(); tab = 'khutah'; title = 'نقاط الكورس'; }
   else if (id === 'khutah/challenges'){ html = challengesPage(); tab = 'khutah'; title = 'تحديات الكورس'; }
   else if (id === 'khutah/halaqat'){ html = halaqatPage(); tab = 'khutah'; title = 'لوحة نقاط حلقة القرآن الكريم'; }
   else if (id.indexOf('khutah/') === 0){ html = albumPage('khutah-'+id.slice(7)); tab = 'khutah'; if (html) title = albumById('khutah-'+id.slice(7)).t; }
