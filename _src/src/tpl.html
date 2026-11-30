@@ -2738,14 +2738,14 @@ var BELLX = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.
 var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/></svg>';
 function bellOpen(){
   var st = pushState(), card;
-  if (st === 'on') card = '<div class="pushc done"><span class="pb">'+CHECK+'</span><span class="pt"><b>الإشعارات مفعّلة ✅</b><span>بيوصلك كل جديد بالموقع إن شاء الله</span></span></div>';
+  if (st === 'on') card = '';
   else if (st === 'off') card = '<div class="pushc"><span class="pb">'+BELL+'</span><span class="pt"><b>فعّل الإشعارات</b><span>يوصلك تنبيه كل ما نضيف صور أو فيديو أو نقاط جديدة</span></span><button type="button" data-pushon>فعّل</button></div>';
   else if (st === 'denied') card = '<div class="pushc dim"><span class="pb">'+BELLX+'</span><span class="pt"><b>الإشعارات مقفلة</b><span>فعّلها من إعدادات الجوال ← الإشعارات ← صحبة أجيال</span></span></div>';
   else if (st === 'nosup') card = '<div class="pushc dim"><span class="pb">'+BELLX+'</span><span class="pt"><b>الإشعارات غير مدعومة</b><span>حدّث نظام الجوال لآخر إصدار وجرّب مرة ثانية</span></span></div>';
   else card = '<div class="pushc"><span class="pb">'+SHARE+'</span><span class="pt"><b>ثبّت الموقع أول</b><span>من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح الموقع من الأيقونة وفعّل الإشعارات من هالجرس</span></span></div>';
   var w = document.createElement('div'); w.className = 'nsh'; w.id = 'nsh';
   var N = nwList(), seen = +store('nwSeen') || 0, nu = nwUnread(), A = nwAll(); if (A[0]) store('nwSeen', Math.max(seen, A[0].at)); bellSync(); ibSync();
-  var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') === 0 ? u : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : ((CFG || {}).news || []).length ? '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>' : '';
+  var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') === 0 ? u : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>';
   w.innerHTML = '<div class="nsc" role="dialog" aria-label="الإشعارات"><span class="ngr"></span>'+card+list+'<button type="button" class="nx" data-nshx>إغلاق</button></div>';
   document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); });
 }
@@ -3687,9 +3687,9 @@ function sugFetch(force){ var t = store('sugTok'); if (!t) return Promise.resolv
 function sugRepliesHTML(){ if (!SUGR || !SUGR.length) return ''; var seen = store('sugSeen') || 0;
   return '<div class="sgr"><div class="sgh4">'+ii('chat')+'اقتراحاتك والردود</div>' + SUGR.map(function(x){
     return '<div class="sgi'+(x.rt && x.rt > seen ? ' nw' : '')+'" data-sid="'+esc(x.id || '')+'"><div class="bq">'+esc(x.m)+'</div>'+
-      (x.r ? '<div class="bb"><b>إدارة الصحبة</b>'+esc(x.r)+'</div>' : '<div class="bw">'+ii('clock')+'بانتظار الرد</div>')+
-      (x.c || []).map(function(c){ return c.by === 'a' ? '<div class="bb"><b>إدارة الصحبة</b>'+esc(c.m)+'</div>' : '<div class="bq me">'+esc(c.m)+'</div>'; }).join('')+
-      (x.r && x.id ? '<div class="sgrw"><textarea class="sgt sgrt" maxlength="1000" rows="1" placeholder="ردّ على الإدارة…"></textarea><button type="button" class="sgrs" data-sgrp aria-label="أرسل">'+ii('send')+'</button></div>' : '')+
+      (x.r ? '<div class="bb"><b>بو عمر</b>'+esc(x.r)+'</div>' : '<div class="bw">'+ii('clock')+'بانتظار الرد</div>')+
+      (x.c || []).map(function(c){ return c.by === 'a' ? '<div class="bb"><b>بو عمر</b>'+esc(c.m)+'</div>' : '<div class="bq me">'+esc(c.m)+'</div>'; }).join('')+
+      (x.r && x.id ? '<div class="sgrw"><textarea class="sgt sgrt" maxlength="1000" rows="1" placeholder="ردّ على بو عمر…"></textarea><button type="button" class="sgrs" data-sgrp aria-label="أرسل">'+ii('send')+'</button></div>' : '')+
       (x.id ? '<div class="sga">'+(x.r ? '' : '<button type="button" data-sged>'+ii('edit')+'تعديل</button>')+'<button type="button" data-sgdel>'+ii('trash')+'حذف</button></div>' : '')+'</div>'; }).join('') + '</div>'; }
 function sugAct(o){ o.t = store('sugTok'); return fetch(PUSH.api + 'suggest-replies', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(o) }).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
 function sugReload(){ var w = document.getElementById('nsh'); return sugFetch(true).then(function(){ if (w && document.body.contains(w)) sugShowReplies(w); }); }
