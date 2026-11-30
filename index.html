@@ -1400,7 +1400,7 @@ html{touch-action:pan-x pan-y}
 .nwe{text-align:center;color:var(--t3);font-size:13.5px;padding:18px 0 8px}
 .bellb .bcnt{position:absolute;top:3px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:linear-gradient(135deg,#ff9f2e,#f2620f);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--chip);display:none;animation:bcp .5s cubic-bezier(.3,1.6,.5,1)}
 .bellb.has .bcnt{display:block}.bellb.has .bdot{display:none!important}
-@keyframes bcp{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes bcp{from{opacity:0}to{opacity:1}}
 .bellb.ring svg{animation:bring 1s ease 2;transform-origin:50% 10%}
 @keyframes bring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 .nwl{display:grid;gap:8px;max-height:46vh;overflow:auto;padding-bottom:4px}
@@ -2789,7 +2789,7 @@ var NWLAST = null;
 function bellSync(){ var b = document.getElementById('bellB'); if (!b) return; var n = nwUnread(), c = b.querySelector('.bcnt');
   if (c) c.textContent = n > 9 ? '+٩' : ar(n);
   b.classList.toggle('has', n > 0); b.classList.toggle('off', pushState() === 'off');
-  if (NWLAST !== null && n > NWLAST){ b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
+  if (NWLAST !== null && n > NWLAST){ b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); setTimeout(function(){ b.classList.remove('ring'); }, 2100); }
   NWLAST = n;
   try { if (navigator.setAppBadge){ n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch(_){} }
 function nwRm(w){ if (!w || w.classList.contains('gone')) return; var at = +w.dataset.at, D = nwDel(); if (D.indexOf(at) < 0) D.unshift(at); store('nwDel', D.slice(0, 60)); ibSync();
