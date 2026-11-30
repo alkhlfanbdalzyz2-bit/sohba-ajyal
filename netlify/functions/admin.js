@@ -81,6 +81,12 @@ exports.handler = async (event) => {
       if (sub) { const st = await send(sub, JSON.stringify({ title: '💬 وصلك رد جديد على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid + '-' + Date.now() }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
     return J({ ok: true, pushed });
   }
+  if (a === 'redit') { // تعديل رد من ردودك (i = -1 الرد الأول)
+    if (!idOk) return J({}, 400); const r = String(b.r || '').trim(), i = +b.i; if (!r || r.length > 2000 || !Number.isInteger(i)) return J({}, 400);
+    const rec = await ss.get('m/' + sid, { type: 'json' }); if (!rec) return J({}, 404);
+    if (i === -1){ if (!rec.r) return J({}, 404); rec.r = r; } else { const c = (rec.c || [])[i]; if (!c || c.by !== 'a') return J({}, 404); c.m = r; c.et = Date.now(); }
+    await ss.setJSON('m/' + sid, rec); return J({ ok: true });
+  }
   if (a === 'seen') { if (!idOk) return J({}, 400); const rec = await ss.get('m/' + sid, { type: 'json' }); if (rec && rec.ua){ delete rec.ua; await ss.setJSON('m/' + sid, rec); } return J({ ok: true }); }
   if (a === 'del' || a === 'restore') {
     if (!idOk) return J({}, 400); const from = a === 'del' ? 'm/' : 'd/', to = a === 'del' ? 'd/' : 'm/';
