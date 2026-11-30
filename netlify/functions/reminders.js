@@ -18,7 +18,7 @@ const R = {
   siyam:    { title: '🌙 صيام باجر', body: 'باجر يُستحب صيامه، لا تنسى تنوي وتتسحّر 🤍', url: './' },
   witr:     { title: '🌙 الوتر والثلث الأخير', body: 'لا تفوّت صلاة الوتر، والحين الثلث الأخير من الليل وقت نزول ربنا سبحانه إلى السماء الدنيا، اغتنمه بالدعاء 🤍', url: './#/me' },
   salawat:  { title: '🤍 صلِّ على النبي ﷺ', body: 'قال ﷺ: «من صلّى عليّ صلاةً واحدة صلّى الله عليه بها عشرًا»', url: './' },
-  wird:     { title: '📖 وردك من القرآن', body: 'قرأت وردك اليوم؟ ولو صفحة 🤍 قال ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه»', url: './#/me/wird' },
+  wird:     { title: '📖 وردك من القرآن', body: 'قال ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه» 🤍', url: './#/me/wird' },
   nawm:     { title: '🛏️ أذكار النوم', body: 'قبل لا تنام، لا تنسى أذكار النوم 🤍', url: './#/adhkar/nawm' }
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
@@ -46,7 +46,7 @@ async function runCustom(s, n, date, TIX){
   const now = n.h * 60, keys = Object.keys(TIX); let v = null, sent = 0;
   for (const uk of keys){ const tm = TIX[uk] || {};
     for (const K of Object.keys(tm)){ const m = tm[K];
-      if (!(now >= m && now < m + 30) || (K === 'kahf' && n.dow !== 5) || !(K === 'zad' || R[K])) continue;
+      if (!(now >= m && now < m + 30) || (K === 'kahf' && n.dow !== 5) || (K === 'wird' && date === '2026-11-30') || !(K === 'zad' || R[K])) continue;
       const mark = 'rem-sent/u/' + uk + '/' + K + '/' + date; if (await s.get(mark)) continue;
       const pr = await s.get('pref/' + uk, { type: 'json' }); if (!RK.on(pr, K)) continue;
       const sub = await s.get('sub/' + uk, { type: 'json' }); if (!sub) continue;
@@ -72,7 +72,7 @@ exports.handler = async (event) => {
   if (n.dow === 5 && win(t.maghrib - 1)) due.push('istijaba');
   if ((n.dow === 0 || n.dow === 3) && win(21)) due.push('siyam');
   if (win(22.5)) due.push('nawm');
-  if (win(20)) due.push('wird'); // ورد القرآن: الساعة ٨ بالليل (ويقدر يغيّر وقته)
+  if (win(11) && date !== '2026-11-30') due.push('wird'); // ورد القرآن: الساعة ١١ الصبح (يبدأ من ١ ديسمبر · ويقدر يغيّر وقته)
   if (n.h >= 10 && n.h < 22) due.push('zad'); // آية وحديث اليوم: الساعة ١٠ الصبح (ولو تأخر التشغيل يرسل أول ما يقدر لين ١٠ الليل، مرة باليوم)
   const sh = Math.floor(n.h); if (sh % 2 === 0 && sh >= 8 && sh <= 22 && n.h < sh + 0.5) due.push('salawat'); // كل ساعتين ٨ص–١٠م (ولا شي من ١١م لين ٦ص)
   const lastThird = t.fajr - (t.fajr + 24 - t.maghrib) / 3; // بداية الثلث الأخير (بعد نص الليل)
