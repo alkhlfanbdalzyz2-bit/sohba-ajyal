@@ -23,6 +23,14 @@ exports.handler = async (event) => {
       if (m !== rec.m) { (rec.h = rec.h || []).push({ m: rec.m, at: Date.now() }); rec.m = m; rec.et = Date.now(); await s.setJSON(key, rec); }
       return J(200, { ok: true });
     }
+    if (b.a === 'add') { // يرد على رد الإدارة (بس بعد ما ينرد عليه)
+      const m = String(b.m || '').trim(); if (m.length < 1 || m.length > 1000) return J(400, {});
+      if (!rec.r) return J(409, { err: 'noreply' });
+      const c = rec.c || []; if (c.length >= 40) return J(409, { err: 'full' });
+      const at = Date.now(); c.push({ by: 'u', m, at }); rec.c = c; rec.ua = at; await s.setJSON(key, rec);
+      try { await require('../lib/adminpush').notifyAdmins(event, '💬 رد على اقتراح', m.length > 110 ? m.slice(0, 110) + '…' : m, 'https://sohba-admin.netlify.app/?s=sug', 'sugc-' + at); } catch(_){}
+      return J(200, { ok: true });
+    }
     if (b.a === 'del') {
       rec.del = { by: 'user', at: Date.now() };
       await s.setJSON('d/' + id, rec); await s.delete(key);
@@ -38,6 +46,7 @@ exports.handler = async (event) => {
     const pk = require('../lib/store').keyOf(ep);
     await Promise.all(all.filter(i => i.th === th && i.pk !== pk).map(i => { const r = Object.assign({}, i); delete r._k; r.pk = pk; return s.setJSON(i._k, r); }));
   }
-  const mine = all.filter(i => i.th === th).sort((a, c) => c.t - a.t).map(i => ({ id: i._k.slice(2), m: i.m, t: i.t, r: i.r || null, rt: i.rt || null }));
+  const mine = all.filter(i => i.th === th).sort((a, c) => c.t - a.t).map(i => { const c = i.c || [], la = c.filter(x => x.by === 'a').reduce((a, x) => Math.max(a, x.at), i.rt || 0);
+    return { id: i._k.slice(2), m: i.m, t: i.t, r: i.r || null, rt: la || null, c }; });
   return J(200, mine);
 };

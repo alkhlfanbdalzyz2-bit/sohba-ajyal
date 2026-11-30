@@ -29,7 +29,7 @@ async function data(event){
   (await vs.list({ prefix: 'pv/' })).blobs.forEach(b => { const p = b.key.split('/'); if (p[2] >= from7) pages[p[1]] = (pages[p[1]] || 0) + 1; });
   const clicks = {}; (await vs.list({ prefix: 'clk/' })).blobs.forEach(b => { const t = b.key.split('/')[1]; clicks[t] = (clicks[t] || 0) + 1; });
   const rem = {}; await Promise.all((await ps.list({ prefix: 'sub/' })).blobs.map(async b => { const p = eff(await ps.get('pref/' + b.key.slice(4), { type: 'json' })); Object.keys(p).forEach(k => rem[k] = (rem[k] || 0) + 1); }));
-  const items = (await loadAll(ss, 'm/')).sort((a, b) => b.t - a.t).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, rt: i.rt || null, reach: !!i.th, push: !!i.pk, et: i.et || null }));
+  const items = (await loadAll(ss, 'm/')).sort((a, b) => b.t - a.t).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, rt: i.rt || null, reach: !!i.th, push: !!i.pk, et: i.et || null, c: i.c || [], ua: i.ua || null }));
   const trash = (await loadAll(ss, 'd/')).sort((a, b) => ((b.del && b.del.at) || 0) - ((a.del && a.del.at) || 0)).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, del: i.del, h: i.h || [] }));
   const log = (await ps.get('admin-log', { type: 'json' })) || [];
   const remlog = (await ps.get('rem-log', { type: 'json' })) || [];
@@ -71,6 +71,17 @@ exports.handler = async (event) => {
       if (sub) { const st = await send(sub, JSON.stringify({ title: first ? '💬 وصلك رد على اقتراحك' : '💬 تحديث على الرد على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
     return J({ ok: true, pushed });
   }
+  if (a === 'reply2') { // رد جديد داخل المحادثة
+    if (!idOk) return J({}, 400); const r = String(b.r || '').trim(); if (!r || r.length > 2000) return J({}, 400);
+    const rec = await ss.get('m/' + sid, { type: 'json' }); if (!rec) return J({}, 404);
+    if (!rec.r){ rec.r = r; rec.rt = Date.now(); } else { (rec.c = rec.c || []).push({ by: 'a', m: r, at: Date.now() }); }
+    delete rec.ua; await ss.setJSON('m/' + sid, rec);
+    let pushed = false;
+    if (rec.pk) { const sub = await ps.get('sub/' + rec.pk, { type: 'json' });
+      if (sub) { const st = await send(sub, JSON.stringify({ title: '💬 وصلك رد جديد على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid + '-' + Date.now() }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
+    return J({ ok: true, pushed });
+  }
+  if (a === 'seen') { if (!idOk) return J({}, 400); const rec = await ss.get('m/' + sid, { type: 'json' }); if (rec && rec.ua){ delete rec.ua; await ss.setJSON('m/' + sid, rec); } return J({ ok: true }); }
   if (a === 'del' || a === 'restore') {
     if (!idOk) return J({}, 400); const from = a === 'del' ? 'm/' : 'd/', to = a === 'del' ? 'd/' : 'm/';
     const rec = await ss.get(from + sid, { type: 'json' }); if (!rec) return J({}, 404);

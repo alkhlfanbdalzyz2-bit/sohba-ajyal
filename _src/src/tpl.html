@@ -1837,6 +1837,9 @@ html{touch-action:pan-x pan-y}
 .stg-ab{margin:26px 0 6px;text-align:center;display:grid;gap:4px;justify-items:center}
 .stg-ab img{width:58px;height:58px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .stg-ab b{font-family:var(--disp);font-size:16px;margin-top:6px}.stg-ab small{font-size:12px;color:var(--t3)}.stg-ab .cr{font-size:12.5px;font-weight:800;color:var(--or)}
+.sgrw{display:flex;gap:8px;align-items:flex-end;margin-top:2px}
+.sgrw .sgrt{flex:1;min-height:44px;max-height:140px;margin:0;resize:none;font-size:14px;padding:11px 14px;border-radius:16px}
+.sgrs{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb347,#f26a21);box-shadow:0 6px 14px rgba(242,106,33,.35)}.sgrs .ii{display:grid}.sgrs svg{width:19px;height:19px;transform:scaleX(-1);stroke:#fff}.sgrs[disabled]{opacity:.5}
 </style>
 </head>
 <body>
@@ -3220,6 +3223,7 @@ TI.copy = SV('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V
 TI.bookmark = SV('<path d="M6 3h12v18l-6-4.5L6 21z"/>');
 TI.gear = SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>');
 I.gear = TI.gear;
+TI.send = SV('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>');
 TI.moonx = SV('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
 TI.vib = SV('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9v6M21 9v6"/>');
 TI.font = SV('<path d="M4 20l6-16 6 16M6.5 14h7"/><path d="M17 11h4M19 9v4"/>');
@@ -3684,6 +3688,8 @@ function sugRepliesHTML(){ if (!SUGR || !SUGR.length) return ''; var seen = stor
   return '<div class="sgr"><div class="sgh4">'+ii('chat')+'اقتراحاتك والردود</div>' + SUGR.map(function(x){
     return '<div class="sgi'+(x.rt && x.rt > seen ? ' nw' : '')+'" data-sid="'+esc(x.id || '')+'"><div class="bq">'+esc(x.m)+'</div>'+
       (x.r ? '<div class="bb"><b>إدارة الصحبة</b>'+esc(x.r)+'</div>' : '<div class="bw">'+ii('clock')+'بانتظار الرد</div>')+
+      (x.c || []).map(function(c){ return c.by === 'a' ? '<div class="bb"><b>إدارة الصحبة</b>'+esc(c.m)+'</div>' : '<div class="bq me">'+esc(c.m)+'</div>'; }).join('')+
+      (x.r && x.id ? '<div class="sgrw"><textarea class="sgt sgrt" maxlength="1000" rows="1" placeholder="ردّ على الإدارة…"></textarea><button type="button" class="sgrs" data-sgrp aria-label="أرسل">'+ii('send')+'</button></div>' : '')+
       (x.id ? '<div class="sga">'+(x.r ? '' : '<button type="button" data-sged>'+ii('edit')+'تعديل</button>')+'<button type="button" data-sgdel>'+ii('trash')+'حذف</button></div>' : '')+'</div>'; }).join('') + '</div>'; }
 function sugAct(o){ o.t = store('sugTok'); return fetch(PUSH.api + 'suggest-replies', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(o) }).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
 function sugReload(){ var w = document.getElementById('nsh'); return sugFetch(true).then(function(){ if (w && document.body.contains(w)) sugShowReplies(w); }); }
@@ -3697,6 +3703,8 @@ document.addEventListener('click', function(ev){
     card.querySelector('.sga').style.display = 'none';
     q.outerHTML = '<textarea class="sgt sge" maxlength="1500">'+esc(old)+'</textarea><div class="sga"><button type="button" class="sv" data-sgsave>حفظ</button><button type="button" data-sgcancel>إلغاء</button></div>';
     return; }
+  if (t.closest('[data-sgrp]')){ var rb = t.closest('[data-sgrp]'), rt = card.querySelector('.sgrt'); if (!rt || !rt.value.trim()) { if (rt) rt.focus(); return; }
+    rb.disabled = true; sugAct({ id:id, a:'add', m: rt.value }).then(function(){ tkToast('<b>انرسل ✓</b><small>بيوصلك إشعار إذا انرد عليك</small>'); return sugReload(); }).catch(function(){ rb.disabled = false; tkToast('صار خطأ، جرّب مرة ثانية'); }); return; }
   if (t.closest('[data-sgcancel]')){ var w = document.getElementById('nsh'); if (w) sugShowReplies(w); return; }
   if (t.closest('[data-sgsave]')){ var sb = t.closest('[data-sgsave]'), ta = card.querySelector('.sge'); if (!ta || ta.value.trim().length < 2) return;
     sb.disabled = true; sb.textContent = '...';
