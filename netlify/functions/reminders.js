@@ -22,7 +22,9 @@ const R = {
   nawm:     { title: '🛏️ أذكار النوم', body: 'قبل لا تنام، لا تنسى أذكار النوم 🤍', url: './#/adhkar/nawm' }
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
-const ONCE = []; // ما فيه إشعارات مجدولة
+const ONCE = [ // تذكير الورد: نسخة اليوم للتأكد إنه شغال (والتذكير اليومي يبدأ من باجر ١١ الصبح)
+  { id: 'wird-1130', date: '2026-11-30', h: 10, title: '📖 وردك من القرآن', body: 'قال ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه» 🤍', url: './#/me/wird' }
+];
 async function runOnce(s, n, date){ const out = [];
   for (const o of ONCE){ if (o.date !== date || n.h < o.h || n.h >= o.h + 3) continue;
     const mark = 'rem-sent/once/' + o.id; if (await s.get(mark)) continue;
