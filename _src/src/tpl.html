@@ -3381,7 +3381,7 @@ document.addEventListener('click', function(ev){ var t = ev.target; if (!t.close
   if (t.closest('[data-chren]')){ var rn = document.querySelector('.chrn'); if (rn){ rn.hidden = !rn.hidden; if (!rn.hidden) document.getElementById('chR').focus(); } return; }
   var rs = t.closest('[data-chrsave]'); if (rs){ var nn = (document.getElementById('chR').value || '').trim(); if (nn.length < 2) return; rs.disabled = true; CHMSG = '';
     chApi({ a:'join', n:nn }).then(function(d){ CHD = d; chPaint(); }).catch(function(err){ CHMSG = err && err.err === 'taken' ? 'هالاسم مسجّل لواحد ثاني' : 'صار خطأ، جرّب مرة ثانية'; chPaint(); }); return; }
-  var lv = t.closest('[data-chleave]'); if (lv){ if (!lv.classList.contains('sure')){ lv.classList.add('sure'); lv.textContent = 'متأكد؟ بينحذف رصيدك · اضغط مرة ثانية'; setTimeout(function(){ if (document.body.contains(lv)){ lv.classList.remove('sure'); lv.textContent = 'انسحب من التحدي'; } }, 3500); return; }
+  var lv = t.closest('[data-chleave]'); if (lv){ if (!lv.classList.contains('sure')){ lv.classList.add('sure'); lv.textContent = 'متأكد؟ اضغط مرة ثانية · رصيدك محفوظ لو رجعت'; setTimeout(function(){ if (document.body.contains(lv)){ lv.classList.remove('sure'); lv.textContent = 'انسحب من التحدي'; } }, 3500); return; }
     chApi({ a:'leave' }).then(function(d){ CHD = d; chPaint(); }).catch(function(){}); } });
 
 /* ===================== صفحتي ===================== */

@@ -41,7 +41,7 @@ async function data(event){
         const th = await ms.getMetadata('t/' + m[1]); V.push({ y: 'u_' + m[1], t: '', w: 0, h: 0, th: th ? 1 : 0, at: Date.now(), arc: 1 }); }
       cfg.vidRec = 1; await ps.setJSON('site-cfg', cfg); } catch(e){ console.log('vidRec', String(e)); } }
   const chs = CH.cs(), chc = await CH.cur(chs), chst = CH.state(chc);
-  const chal = { c: chc, st: chst, list: (await CH.people(chs, chc)).map(p => ({ h: p.h, n: p.n, cnt: chst.days.filter(k => CH.has(p, k)).length, at: p.at })).sort((x, y) => y.cnt - x.cnt) };
+  const chal = { c: chc, st: chst, list: (await CH.people(chs, chc, 1)).map(p => ({ h: p.h, n: p.n, cnt: chst.days.filter(k => CH.has(p, k)).length, d: chst.days.filter(k => CH.has(p, k)), at: p.at, left: p.left ? 1 : 0 })).sort((x, y) => y.cnt - x.cnt) };
   const vk = (await vapid(ps)).publicKey, admN = (await ps.list({ prefix: 'adm/' })).blobs.length;
   const mx = await MD.idx(MD.ms());
   // المهتمين: نشاط صفحتي آخر ٧ أيام لكل جهاز (بالاسم اللي اختاره)
@@ -92,6 +92,9 @@ exports.handler = async (event) => {
   if (a === 'adm-unsub') { await AP.delAdmin(event, b.ep); return J({ ok: true }); }
   if (a === 'adm-test') { const n = await AP.notifyAdmins(event, '🔔 تجربة', 'الإشعارات شغالة 👍', 'https://sohba-admin.netlify.app/?s=sug', 'adm-test'); return J({ ok: true, sent: n }); }
   if (a === 'chal-kick') { const h = String(b.h || ''); if (!/^[0-9a-f]{32}$/.test(h)) return J({}, 400); const chs = CH.cs(), c = await CH.cur(chs); await chs.delete('p/' + c.id + '/' + h); return J({ ok: true }); }
+  if (a === 'chal-days') { const h = String(b.h || ''); if (!/^[0-9a-f]{32}$/.test(h) || !Array.isArray(b.d)) return J({}, 400); const chs = CH.cs(), c = await CH.cur(chs), st = CH.state(c), key = 'p/' + c.id + '/' + h, rec = await chs.get(key, { type: 'json' }); if (!rec) return J({}, 404);
+    const want = new Set(b.d.map(String).filter(k => st.days.includes(k))), D = rec.d || {}; for (const k of st.days){ if (want.has(k)){ if (!CH.has(rec, k)) D[k] = 'adm'; } else delete D[k]; }
+    rec.d = D; delete rec.left; await chs.setJSON(key, rec); return J({ ok: true }); }
   if (a === 'chal-set') { const t = String(b.t || '').trim().slice(0, 40), from = String(b.from || ''), days = Math.max(1, Math.min(30, +b.days || 7));
     if (!t || !/^\d{4}-\d{1,2}-\d{1,2}$/.test(from)) return J({ err: 'bad' }, 400);
     const chs = CH.cs(), old = await CH.cur(chs), f = from.split('-').map(Number).join('-');

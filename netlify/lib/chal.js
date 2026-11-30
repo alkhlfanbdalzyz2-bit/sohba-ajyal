@@ -14,6 +14,6 @@ function state(c, ms){ const n = kwNow(ms), today = dk(n.y, n.m, n.d), L = dayLi
 const fajrMs = k => { const a = k.split('-').map(Number); return Date.UTC(a[0], a[1] - 1, a[2]) - 3 * 3600e3 + times(a[0], a[1], a[2]).fajr * 3600e3; };
 const has = (p, k) => !!(p && p.d && p.d[k] && (typeof p.d[k] !== 'number' || p.d[k] >= fajrMs(k)));
 const th = tok => require('crypto').createHash('sha256').update('ch:' + tok).digest('hex').slice(0, 32);
-async function people(s, c){ const { blobs } = await s.list({ prefix: 'p/' + c.id + '/' });
-  return (await Promise.all(blobs.map(async b => { const v = await s.get(b.key, { type: 'json' }); return v && Object.assign({ h: b.key.split('/')[2] }, v); }))).filter(Boolean); }
+async function people(s, c, all){ const { blobs } = await s.list({ prefix: 'p/' + c.id + '/' });
+  return (await Promise.all(blobs.map(async b => { const v = await s.get(b.key, { type: 'json' }); return v && Object.assign({ h: b.key.split('/')[2] }, v); }))).filter(p => p && (all || !p.left)); }
 module.exports = { DEF, cs, cur, dayList, state, th, people, has };

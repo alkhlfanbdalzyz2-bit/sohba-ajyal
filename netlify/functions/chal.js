@@ -23,16 +23,16 @@ exports.handler = async (event) => {
     if (n.length < 2) return J({ err: 'name' }, 400);
     const P = await people(s, c); if (P.some(p => norm(p.n) === norm(n) && key !== 'p/' + c.id + '/' + p.h)) return J({ err: 'taken' }, 409);
     const ep = String(b.ep || ''), pk = /^https:\/\//.test(ep) && ep.length <= 1000 ? keyOf(ep) : (rec && rec.pk) || '';
-    await s.setJSON(key, { n, d: (rec && rec.d) || {}, at: (rec && rec.at) || Date.now(), pk });
+    await s.setJSON(key, { n, d: (rec && rec.d) || {}, at: (rec && rec.at) || Date.now(), pk });  // لو كان منسحب يرجع له رصيده
     return J(await view(tok));
   }
-  if (!rec) return J({ err: 'nojoin' }, 404);
+  if (!rec || rec.left) return J({ err: 'nojoin' }, 404);
   if (b.a === 'tick') {
     if (!st.open) return J({ err: 'closed' }, 400);
     rec.d = rec.d || {}; if (b.on === false) delete rec.d[st.today]; else rec.d[st.today] = Date.now();
     await s.setJSON(key, rec); return J(await view(tok));
   }
   if (b.a === 'link') { const ep = String(b.ep || ''); if (!/^https:\/\//.test(ep) || ep.length > 1000) return J({}, 400); const pk = keyOf(ep); if (rec.pk !== pk) { rec.pk = pk; await s.setJSON(key, rec); } return J({ ok: true }); }
-  if (b.a === 'leave') { await s.delete(key); return J(await view(tok)); }
+  if (b.a === 'leave') { rec.left = Date.now(); await s.setJSON(key, rec); return J(await view(tok)); }  // انسحاب ناعم: الرصيد محفوظ ويرجع لو رجع أو من اللوحة
   return J({}, 400);
 };
