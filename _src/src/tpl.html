@@ -2710,7 +2710,14 @@ function pushState(){
   return 'off';
 }
 function nwDel(){ var d = store('nwDel'); return Array.isArray(d) ? d : []; }
-function nwList(){ var D = nwDel(); return ((CFG || {}).news || []).filter(function(x){ return D.indexOf(x.at) < 0; }); }
+var NWIB = [];
+function nwAll(){ var A = ((CFG || {}).news || []).slice(), out = [];
+  NWIB.forEach(function(x){ if (!A.some(function(y){ return y.t === x.t && Math.abs(y.at - x.at) < 36e5; })) A.push(x); });
+  A.sort(function(a, b){ return b.at - a.at; }); A.forEach(function(x){ if (!out.some(function(y){ return y.at === x.at; })) out.push(x); }); return out.slice(0, 40); }
+function nwList(){ var D = nwDel(); return nwAll().filter(function(x){ return D.indexOf(x.at) < 0; }); }
+function ibOpen(){ return 'caches' in window ? caches.open('nw-inbox') : Promise.reject(); }
+function ibLoad(){ return ibOpen().then(function(c){ return c.match('./__inbox'); }).then(function(r){ return r ? r.json() : null; }).then(function(o){ NWIB = (o && o.L) || []; bellSync(); }).catch(function(){}); }
+function ibSync(){ var D = nwDel(), seen = +store('nwSeen') || 0; ibOpen().then(function(c){ return c.match('./__inbox').then(function(r){ return r ? r.json() : null; }).then(function(o){ o = o || { L:[] }; o.seen = seen; o.del = D; return c.put('./__inbox', new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }); }).catch(function(){}); }
 function nwUnread(){ var s = +store('nwSeen') || 0; return nwList().filter(function(x){ return x.at > s; }).length; }
 var NWLAST = null;
 function bellSync(){ var b = document.getElementById('bellB'); if (!b) return; var n = nwUnread(), c = b.querySelector('.bcnt');
@@ -2719,7 +2726,7 @@ function bellSync(){ var b = document.getElementById('bellB'); if (!b) return; v
   if (NWLAST !== null && n > NWLAST){ b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
   NWLAST = n;
   try { if (navigator.setAppBadge){ n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch(_){} }
-function nwRm(w){ if (!w || w.classList.contains('gone')) return; var at = +w.dataset.at, D = nwDel(); if (D.indexOf(at) < 0) D.unshift(at); store('nwDel', D.slice(0, 60));
+function nwRm(w){ if (!w || w.classList.contains('gone')) return; var at = +w.dataset.at, D = nwDel(); if (D.indexOf(at) < 0) D.unshift(at); store('nwDel', D.slice(0, 60)); ibSync();
   try { navigator.vibrate && navigator.vibrate(10); } catch(_){}
   w.classList.add('gone'); setTimeout(function(){ var l = w.parentNode; w.remove(); if (l && !l.children.length) nwEmpty(); }, 300); bellSync(); }
 function nwEmpty(){ var h = document.querySelector('#nsh .nwh'), l = document.querySelector('#nsh .nwl'); if (h) h.remove(); if (l) l.outerHTML = '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>'; }
@@ -2734,7 +2741,7 @@ function bellOpen(){
   else if (st === 'nosup') card = '<div class="pushc dim"><span class="pb">'+BELLX+'</span><span class="pt"><b>الإشعارات غير مدعومة</b><span>حدّث نظام الجوال لآخر إصدار وجرّب مرة ثانية</span></span></div>';
   else card = '<div class="pushc"><span class="pb">'+SHARE+'</span><span class="pt"><b>ثبّت الموقع أول</b><span>من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح الموقع من الأيقونة وفعّل الإشعارات من هالجرس</span></span></div>';
   var w = document.createElement('div'); w.className = 'nsh'; w.id = 'nsh';
-  var N = nwList(), seen = +store('nwSeen') || 0, nu = nwUnread(), A = ((CFG || {}).news || []); if (A[0]) store('nwSeen', A[0].at); bellSync();
+  var N = nwList(), seen = +store('nwSeen') || 0, nu = nwUnread(), A = nwAll(); if (A[0]) store('nwSeen', Math.max(seen, A[0].at)); bellSync(); ibSync();
   var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') === 0 ? u : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : ((CFG || {}).news || []).length ? '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>' : '';
   w.innerHTML = '<div class="nsc" role="dialog" aria-label="الإشعارات"><span class="ngr"></span>'+card+list+'<button type="button" class="nx" data-nshx>إغلاق</button></div>';
   document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); });
@@ -2756,7 +2763,7 @@ document.addEventListener('click', function(ev){
   if (NWSW){ ev.preventDefault(); NWSW = false; return; }
   if (t.closest('[data-nshx]') || t.id === 'nsh') bellClose();
 });
-window.addEventListener('load', function(){ bellSync(); setTimeout(bellSync, 3500); });
+window.addEventListener('load', function(){ bellSync(); ibLoad(); setTimeout(bellSync, 3500); });
 /* سحب الإشعار يمين أو يسار عشان ينمسح — مثل رسايل التلفون */
 var NWSW = false, NWT = null;
 document.addEventListener('touchstart', function(ev){ var w = ev.target.closest && ev.target.closest('.nww'); if (!w || ev.target.closest('[data-nwd]')) return; var p = ev.touches[0]; NWT = { w:w, x:p.clientX, y:p.clientY, dx:0, on:false }; NWSW = false; }, { passive:true });
@@ -2765,8 +2772,8 @@ document.addEventListener('touchmove', function(ev){ if (!NWT) return; var p = e
   NWT.dx = dx; NWT.w.classList.toggle('lt', dx > 0); NWT.w.querySelector('.nwi').style.transform = 'translateX(' + dx + 'px)'; }, { passive:true });
 document.addEventListener('touchend', function(){ if (!NWT) return; var T = NWT, i = T.w.querySelector('.nwi'); NWT = null; if (!T.on) return; NWSW = true; setTimeout(function(){ NWSW = false; }, 400); T.w.classList.remove('drag');
   if (Math.abs(T.dx) > Math.min(110, T.w.offsetWidth * .33)){ i.style.transform = 'translateX(' + (T.dx > 0 ? 110 : -110) + '%)'; setTimeout(function(){ nwRm(T.w); }, 180); } else i.style.transform = ''; });
-document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - (window.NWCF || 0) > 60000){ window.NWCF = Date.now(); try { cfgLoad(); } catch(_){} } });
-if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(ev){ if (ev.data && ev.data.t === 'news') setTimeout(function(){ try { cfgLoad(); } catch(_){} }, 1500); });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) ibLoad(); if (!document.hidden && Date.now() - (window.NWCF || 0) > 60000){ window.NWCF = Date.now(); try { cfgLoad(); } catch(_){} } });
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(ev){ if (ev.data && ev.data.t === 'news'){ ibLoad(); setTimeout(function(){ try { cfgLoad(); } catch(_){} }, 1500); } });
 var PEOPLE = [{"n": "عثمان يوسف الطويل", "h": "عثمان يوسف الطويل", "p": "عثمان يوسف الطويل", "c": "عثمان الطويل"}, {"n": "عمر عبدالرحمن الكندري", "h": "عمر عبدالرحمن", "p": "عمر عبدالرحمن الكندري", "c": "عمر عبدالرحمن"}, {"n": "عبدالرحمن ناصر بدر", "h": "عبدالرحمن ناصر", "p": "عبدالرحمن ناصر بدر"}, {"n": "عثمان خالد خليل", "h": "عثمان خالد خليل", "p": "عثمان خالد خليل", "c": "عثمان الكندري"}, {"n": "عبدالرحمن أحمد الطويل", "h": "عبدالرحمن الطويل", "p": "عبدالرحمن أحمد الطويل"}, {"n": "أحمد فهد الكندري", "h": "أحمد فهد الكندري", "p": "أحمد فهد الكندري", "c": "أحمد فهد"}, {"n": "حمد ابراهيم عقيل صالح", "h": "حمد ابراهيم عقيل", "p": "حمد ابراهيم عقيل صالح", "c": "حمد إبراهيم"}, {"n": "أحمد حسين الحجي", "h": "أحمد حسين الحجي", "p": "أحمد حسين الحجي", "c": "أحمد الحجي"}, {"n": "علي حسين بوزبر", "h": "علي حسين بوزبر", "p": "علي حسين بوزبر"}, {"n": "سلطان عبدالهادي المطيري", "h": "سلطان المطيري", "p": "سلطان عبدالهادي المطيري"}, {"n": "عثمان يوسف المهيني", "h": "عثمان المهيني", "p": "عثمان يوسف المهيني"}, {"n": "بدر الرميضي", "h": "بدر الرميضي"}, {"n": "يوسف ابراهيم الحمد", "h": "يوسف ابراهيم الحمد", "p": "يوسف ابراهيم الحمد"}, {"n": "محمد صالح الثويني", "h": "محمد صالح الثويني", "p": "محمد صالح الثويني"}, {"n": "محمد إبراهيم الحمد", "h": "محمد إبراهيم الحمد", "p": "محمد إبراهيم الحمد"}, {"n": "عثمان عمر الفيلكاوي", "h": "عثمان عمر الفيلكاوي", "p": "عثمان عمر الفيلكاوي"}, {"n": "عمار جاسم محمد الكندري", "h": "عمار جاسم الكندري", "p": "عمار جاسم محمد الكندري"}, {"n": "عبدالرحمن سعد", "h": "عبدالرحمن سعد"}, {"n": "صالح ناصر", "h": "صالح ناصر", "p": "صالح ناصر"}, {"n": "راكان ابراهيم العساف", "h": "راكان العساف", "p": "راكان ابراهيم العساف"}, {"n": "ابراهيم عبدالله الأنصاري", "h": "ابراهيم الأنصاري", "p": "ابراهيم عبدالله الأنصاري"}, {"n": "عبدالله ابراهيم الصفي", "h": "عبدالله ابراهيم الصفي"}, {"n": "محمد جاسم الخزيم", "h": "محمد جاسم الخزيم", "p": "محمد جاسم الخزيم"}, {"n": "عبدالله طلال الخليفة", "h": "عبدالله طلال", "p": "عبدالله طلال الخليفة"}, {"n": "وليد حمد الدويسان", "h": "وليد حمد الدويسان", "p": "وليد حمد الدويسان"}, {"n": "محمد عبدالرحمن الكندري", "h": "محمد عبدالرحمن", "p": "محمد عبدالرحمن الكندري"}, {"n": "براك فيصل الكندري", "h": "براك فيصل الكندري", "p": "براك فيصل الكندري"}, {"n": "سعود الدوسري", "h": "سعود الدوسري"}, {"n": "بدر فيصل الكندري", "h": "بدر فيصل الكندري", "p": "بدر فيصل الكندري"}, {"n": "عمر غالي العتيبي", "h": "عمر غالي العتيبي", "p": "عمر غالي العتيبي"}];
 /* ===================== أذكاري ===================== */
 I.beads = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.6"/><circle cx="17.7" cy="6.3" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="17.7" cy="17.7" r="1.6"/><circle cx="6.3" cy="6.3" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="6.3" cy="17.7" r="1.6"/><path d="M12 19.5v3"/><circle cx="12" cy="18" r="1.6"/></svg>';

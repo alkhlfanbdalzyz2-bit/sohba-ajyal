@@ -1,8 +1,9 @@
 /* صحبة أجيال — يخلي الموقع يفتح بسرعة وبدون إنترنت */
-var C = 'sohba-202611300723';
+var C = 'sohba-202611301002';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './assets/ajyal.webp', './assets/shield.webp', './assets/sohba-d.webp', './assets/sohba-l.webp', './assets/hero.webp', './assets/shapes.png', './assets/khutah.webp', './assets/cv-dir3.webp', './assets/cv-group.webp', './assets/cv-khutah.webp', './assets/cv-awards.webp', './assets/cv-khutah-ph.webp', './assets/cv-designs.webp', './assets/cv-rattil.webp', './assets/cv-basira.webp'];
+var INB = 'nw-inbox';
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(C).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); })); });
-self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k !== C; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
+self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k !== C && k !== INB; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
 self.addEventListener('fetch', function(e){
   var r = e.request; if (r.method !== 'GET') return;
   var u = new URL(r.url); if (u.origin !== location.origin) return;
@@ -11,11 +12,17 @@ self.addEventListener('fetch', function(e){
   e.respondWith(caches.match(r).then(function(hit){ return hit || fetch(r).then(function(res){ if (res.ok && /\/(assets|gal|m)\//.test(u.pathname)){ var cp = res.clone(); caches.open(C).then(function(c){ c.put(r, cp); }); } return res; }); }));
 });
 /* الإشعارات */
+/* صندوق الإشعارات: كل إشعار يوصل الجهاز ينحفظ هني عشان يطلع بالجرس ويتحسب على أيقونة الموقع */
+function inbGet(){ return caches.open(INB).then(function(c){ return c.match('./__inbox'); }).then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; }).then(function(o){ o = o || {}; o.L = o.L || []; o.seen = o.seen || 0; o.del = o.del || []; return o; }); }
+function inbPut(o){ return caches.open(INB).then(function(c){ return c.put('./__inbox', new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }); }
 self.addEventListener('push', function(e){
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch(_){ d = { title: 'صحبة أجيال', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(Promise.all([self.registration.showNotification(d.title || 'صحبة أجيال', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'sohba', data: { url: d.url || './' }, dir: 'rtl', lang: 'ar' }),
-    (self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge().catch(function(){}) : Promise.resolve()),
-    self.clients.matchAll({ type: 'window' }).then(function(L){ L.forEach(function(c){ c.postMessage({ t: 'news' }); }); })]));
+  var now = Date.now();
+  var save = inbGet().then(function(o){ o.L.unshift({ t: d.title || 'صحبة أجيال', b: d.body || '', u: d.url || './', at: now, tag: d.tag || '' }); o.L = o.L.slice(0, 40);
+    var n = o.L.filter(function(x){ return x.at > o.seen && o.del.indexOf(x.at) < 0; }).length;
+    return inbPut(o).then(function(){ return self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(function(){}) : 0; }); }).catch(function(){});
+  e.waitUntil(Promise.all([self.registration.showNotification(d.title || 'صحبة أجيال', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'sohba', data: { url: d.url || './' }, dir: 'rtl', lang: 'ar' }), save]).then(function(){
+    return self.clients.matchAll({ type: 'window' }).then(function(L){ L.forEach(function(c){ c.postMessage({ t: 'news' }); }); }); }));
 });
 self.addEventListener('notificationclick', function(e){
   e.notification.close(); var url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
