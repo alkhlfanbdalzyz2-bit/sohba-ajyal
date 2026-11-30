@@ -3076,10 +3076,13 @@ function zVBox(v){ var st = zUp(v.y) && v.w && v.h ? ' style="aspect-ratio:'+v.w
   return '<button type="button" class="zyt'+(zUp(v.y) ? ' up' : '')+'" data-zyt="'+v.y+'"'+st+'><img src="'+zVThumb(v)+'" alt="" loading="lazy"><span class="zpl">'+TI.play+'</span></button>'; }
 function zVLink(y){ return zUp(y) ? 'https://ajyalcl.netlify.app/#/me' : 'https://youtu.be/'+y; }
 function zVids(){ return ((CFG && CFG.vids) || []).filter(function(v){ return !v.arc; }); }
-function zVid(){ var V = zVids(); return V.length ? V[(zDay() % V.length + V.length) % V.length] : null; }
+function zToday(){ return new Date(Date.now() + 3*3600e3).toISOString().slice(0, 10); }
+function zPin(){ var t = zToday(); return zVids().filter(function(v){ return v.d === t; })[0] || null; }
+function zVid(){ var P = zPin(); if (P) return P; var V = zVids(); return V.length ? V[(zDay() % V.length + V.length) % V.length] : null; }
 /* مكتبة الفيديوهات المفيدة: فيديو اليوم أول، وبعده اللي طافت (الأحدث فالأقدم)، وبعدها المؤرشفة */
-function zVidLib(){ var V = zVids(), d = zDay(), n = V.length, out = [];
-  for (var k = 0; k < n; k++){ var v = V[((d - k) % n + n) % n]; out.push({ v:v, tag: k === 0 ? 'اليوم' : k === 1 ? 'أمس' : '' }); }
+function zVidLib(){ var P = zPin(), V = zVids().filter(function(v){ return v !== P; }), d = zDay(), n = V.length, out = [];
+  if (P) out.push({ v:P, tag:'اليوم' });
+  for (var k = 0; k < n; k++){ var v = V[((d - k) % n + n) % n]; out.push({ v:v, tag: P ? '' : k === 0 ? 'اليوم' : k === 1 ? 'أمس' : '' }); }
   ((CFG && CFG.vids) || []).filter(function(v){ return v.arc; }).forEach(function(v){ out.push({ v:v, tag:'' }); }); return out; }
 function vidsPage(){ var L = zVidLib();
   return '<div class="page">'+ptop('film','صفحتي','الفيديوهات المفيدة', L.length ? ar(L.length)+' فيديو' : '')+'<section class="band" style="padding-top:16px"><div class="wrap">'+

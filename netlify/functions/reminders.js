@@ -6,8 +6,16 @@ const RK = require('../lib/remkeys');
 const { times, kwNow } = require('../lib/prayer');
 const ZAD = require('../lib/zad');
 // زادك اليوم: «سورة X» + حديث اليوم (يتقصّ إذا طويل)
+let PINV = null; // فيديو مثبّت لليوم (ينذكر بإشعار الزاد)
 function zadMsg(){ const z = ZAD.today(), h = z.h; let t = h[0]; if (t.length > 120){ t = t.slice(0, 120); t = t.slice(0, t.lastIndexOf(' ')) + '…'; }
+  if (PINV) return { title: '📖 زادك اليوم + 🎬 فيديو جديد', body: 'آية اليوم من سورة ' + z.a[4] + ' وحديث اليوم، ومعاهم فيديو «' + PINV.t.split('|')[0].trim() + '»' + (PINV.t.includes('|') ? (n => ' ' + (n.startsWith('ال') ? 'لل' + n.slice(2) : 'ل' + n))(PINV.t.split('|')[1].trim()) : '') + ' 🤍', url: './#/me' };
   return { title: '📖 زادك اليوم', body: 'آية اليوم من سورة ' + z.a[4] + '، وحديث اليوم: ' + (h[2] ? t : '«' + t + '»') + ' 🤍', url: './#/me' }; }
+// فيديوهات تنضاف للمكتبة تلقائياً (d = يوم يكون فيه «فيديو اليوم»)
+const SEEDV = [{ y: 'yrSdVsbPlBw', t: 'كيف يحبنا الله ونحبه | الشيخ فهد واصل المطيري', d: '2026-12-01' }];
+async function seedVids(ps, day){ const c = (await ps.get('site-cfg', { type: 'json' })) || {}, V = c.vids = c.vids || []; let ch = false;
+  for (const v of SEEDV){ if (!V.some(x => x.y === v.y)){ V.push({ y: v.y, t: v.t, d: v.d, at: Date.now() }); ch = true; } }
+  if (ch) await ps.setJSON('site-cfg', c);
+  PINV = V.find(x => x.d === day && !x.arc) || null; }
 const R = {
   fajr:     { title: '🌅 سنة الفجر', body: 'أذّن الفجر، لا تفوّت ركعتي السنة؛ قال ﷺ: «ركعتا الفجر خيرٌ من الدنيا وما فيها» 🤍', url: './#/me' },
   duha:     { title: '🌤️ صلاة الضحى', body: 'ركعتين من الضحى تجزي عن صدقة كل مفاصل جسمك 🤍 لا تفوّتها', url: './#/me' },
@@ -62,6 +70,7 @@ async function runCustom(s, n, date, TIX){
 exports.handler = async (event) => {
   try { await runSched(store(event)); } catch(_){}
   const n = kwNow(), t = times(n.y, n.m, n.d), date = n.y + '-' + n.m + '-' + n.d;
+  try { await seedVids(store(event), n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('seedv', String(e)); }
   try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
   let TIX = {}; try { TIX = (await store(event).get('pref-t', { type: 'json' })) || {}; await runCustom(store(event), n, date, TIX); } catch(e){ console.log('custom err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة
