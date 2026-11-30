@@ -3380,7 +3380,7 @@ function setPage(){ var W = meWho(), st = pushState(), th = (function(){ try { r
   var seg = '<div class="stg-seg">'+[['light','نهاري'],['dark','ليلي'],['auto','تلقائي']].map(function(x){ return '<button type="button" data-stth="'+x[0]+'"'+(th === x[0] ? ' class="on"' : '')+'>'+x[1]+'</button>'; }).join('')+'</div>';
   return '<div class="page">'+ptop('gear','صفحتي','الإعدادات','رتّب الموقع على كيفك')+'<section class="band" style="padding-top:6px"><div class="wrap">'+
     sec('حسابي', row(I.user, 'tl', 'اسمي', W ? e(W.n)+(W.role ? ' · '+e(W.role) : '') : 'ما اخترت اسمك للحين', '', '#/me/name'))+
-    sec('التنبيهات', row(TI.bell, 'or', 'الإشعارات', pushS, pushR)+row(TI.clock, 'pu', 'التذكيرات', 'الأذكار والصلوات والسنن بوقتها', '', '#/me/rem'))+
+    sec('التنبيهات', row(TI.bell, 'or', 'الإشعارات', pushS, pushR)+(st === 'on' ? row(TI.bell, 'g', 'جرّب الإشعار', 'يوصلك إشعار تجربة لجوالك بس', '<button type="button" class="go" data-pushtest>جرّب</button>') : '')+row(TI.clock, 'pu', 'التذكيرات', 'الأذكار والصلوات والسنن بوقتها', '', '#/me/rem'))+
     sec('القرآن', row(I.mic, 'gr', 'القارئ', 'للاستماع بالحفظ والأذكار', '<select id="qRead" aria-label="اختار القارئ">'+QREADS.map(function(x){ return '<option value="'+x[0]+'"'+(x[0] === qRead() ? ' selected' : '')+'>'+x[1]+'</option>'; }).join('')+'</select>')+
       row(TI.font, 'b', 'حجم خط المصحف', 'بصفحة اقرأ', '<div class="stg-fs"><button type="button" data-stfs="-1">أ−</button><button type="button" data-stfs="1">أ+</button></div>')+
       '<div class="stg-pv" id="stPv" style="font-size:'+[20,24,28,32,37][fs+1]+'px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div>')+
@@ -3393,6 +3393,10 @@ document.addEventListener('click', function(ev){ var t = ev.target; if (!t.close
     Array.prototype.forEach.call(document.querySelectorAll('[data-stth]'), function(x){ x.classList.toggle('on', x === th); }); return; }
   var vb = t.closest('[data-stvib]'); if (vb){ var off = !store('noVib'); store('noVib', off ? 1 : null); vb.classList.toggle('on', !off); if (!off) try { navigator.vibrate(15); } catch(_){} return; }
   var f = t.closest('[data-stfs]'); if (f){ var v2 = Math.max(-1, Math.min(3, (store('rdFs') || 0) + +f.getAttribute('data-stfs'))); store('rdFs', v2); var pv = document.getElementById('stPv'); if (pv) pv.style.fontSize = [20,24,28,32,37][v2+1]+'px'; return; }
+  var pt = t.closest('[data-pushtest]'); if (pt){ pt.disabled = true; pt.textContent = '…';
+    navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }).then(function(sb){ if (!sb) throw 0; var o = sb.toJSON(); o.test = 1; return fetch(PUSH.api + 'push-subscribe', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(o) }); })
+      .then(function(r){ if (r.status === 429) throw 2; if (!r.ok) throw 0; tkToast('<b>انرسل ✓</b><small>سكّر الموقع وانتظر الإشعار ثواني</small>'); pt.textContent = '✓'; })
+      .catch(function(x){ tkToast(x === 2 ? 'انتظر دقيقة وجرب مرة ثانية' : 'ما انرسل، فعّل الإشعارات أول'); pt.disabled = false; pt.textContent = 'جرّب'; }); return; }
   if (t.closest('[data-stshare]')){ ev.preventDefault(); var u = location.origin + '/', tx = 'صحبة أجيال القرآن الكريم 🤍'; if (navigator.share) navigator.share({ title:tx, text:tx, url:u }).catch(function(){}); else { try { navigator.clipboard.writeText(u); tkToast('انتسخ الرابط ✓'); } catch(_){} } } });
 function bdgTile(){ var got = bdgGot(), E = BDG.filter(function(b){ return got[b[0]]; }).sort(function(a, b){ return got[b[0]] - got[a[0]]; });
   return '<a class="bdtile" href="#/me/badges"><span class="bdmini">'+(E.length ? E.slice(0, 3).map(function(b){ return bdgMedal(b, 1, 1); }).join('') : bdgMedal(BDG[0], 0, 1))+'</span><span class="bdtt"><b>أوسمتي</b><small>'+(E.length ? 'حصلت على '+ar(E.length)+' من '+ar(BDG.length) : 'ابدأ يومك واحصل على أول وسام')+'</small></span><span class="mtgo2">‹</span></a>'; }
