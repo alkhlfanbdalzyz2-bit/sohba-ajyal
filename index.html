@@ -19,6 +19,7 @@ main{padding:14px;max-width:760px;margin:0 auto;padding-bottom:calc(40px + env(s
 .chart{display:flex;align-items:flex-end;gap:3px;height:130px;padding-top:6px;direction:ltr}.chart div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px;position:relative}.chart div.z{background:#ffffff14}
 .chart div b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--m);font-weight:600}
 .axis{display:flex;justify-content:space-between;color:var(--m);font-size:11px;direction:ltr;margin-top:4px}
+.plq{font-weight:800;margin:4px 0 8px}.plr{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid #ffffff1f;margin-top:6px}.plr i{position:absolute;inset:0 0 0 auto;background:#f7941d33}.plr span,.plr b{position:relative}.plr span{flex:1}.plr b{font-size:13px;color:#ffb347}
 .th{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}.th>div{max-width:88%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.6;font-size:14px}.th small{display:block;font-size:10.5px;opacity:.6;margin-top:2px}.th .red{border:0;background:none;padding:0 4px;cursor:pointer;font-size:12px}.th .a.ed{max-width:100%;width:100%}.th .ret{width:100%;min-height:70px;box-sizing:border-box}
 .th .a{align-self:flex-end;background:#f7941d26;border-radius:14px 14px 4px 14px}.th .u{align-self:flex-start;background:#1d3a8a;color:#fff;border-radius:14px 14px 14px 4px}
 .sg{padding:14px;border-radius:18px;background:var(--c1);border:1px solid #f7941d55;margin-top:12px}.sg.ok{border-color:#3ecf8e77}.sg.tr{background:#ffffff08;border-color:var(--ln)}
@@ -175,8 +176,14 @@ function vUpload(f){if(VUP)return;var CS=3*1024*1024,MX=25*CS;if(!/^video\//.tes
  vMeta(f).then(function(m){var i=0;function next(){if(i>=n)return Promise.resolve();st('⏳ يرفع '+ar(Math.round(i/n*100))+'٪');return b64of(f.slice(i*CS,(i+1)*CS)).then(function(d){var tries=0;function go(){return api({a:'v-chunk',id:id,n:i,d:d}).catch(function(e){if(++tries<3)return go();throw e})}return go()}).then(function(){i++;return next()})}
   return next().then(function(){st('⏳ يثبّت…');return api({a:'v-done',id:id,n:n,size:f.size,type:f.type,t:t,w:m.w,h:m.h,th:m.th||''})})})
  .then(function(){VUP=0;toast('✅ انرفع الفيديو');return load()}).catch(function(){VUP=0;st('📤 ارفع فيديو من جوالك');toast('ما انرفع، جرب مرة ثانية')})}
+function plBars(o,c){var t=(c||[]).reduce(function(a,b){return a+b},0);return o.map(function(x,i){var n=(c||[])[i]||0,pc=t?Math.round(n/t*100):0;return'<div class="plr"><i style="width:'+pc+'%"></i><span>'+esc(x)+'</span><b>'+ar(n)+' · '+ar(pc)+'٪</b></div>'}).join('')+'<div class="mut" style="margin-top:6px">المجموع: '+ar(t)+' صوت</div>'}
+function pollCard(){var P=D.poll||{},c=P.cur,H=P.hist||[];
+ return'<div class="card"><h3>📊 التصويت</h3>'+(c?'<div class="plq">'+esc(c.q)+' '+(c.on?'<span class="tg ok">شغّال</span>':'<span class="tg">موقف</span>')+'</div>'+plBars(c.opts,c.c)+'<div class="row" style="margin-top:8px"><button class="btn gh" data-plon="'+(c.on?0:1)+'">'+(c.on?'وقّفه':'شغّله مرة ثانية')+'</button></div>':'<div class="mut">ما في تصويت</div>')+
+ '<details style="margin-top:12px"><summary>➕ تصويت جديد</summary><div class="mut">يوقف التصويت الحالي وينحفظ بالسجل. يطلع للشباب بالرئيسية وبالجرس.</div><label>السؤال</label><input id="plq" maxlength="120" placeholder="مثلاً: وين الرحلة الجاية؟">'+
+ [1,2,3,4].map(function(i){return'<input class="plop" maxlength="40" placeholder="خيار '+ar(i)+(i>2?' (اختياري)':'')+'" style="margin-top:6px">'}).join('')+'<div class="row" style="margin-top:10px"><button class="btn sp" id="plnew">ابدأ التصويت</button></div></details>'+
+ (H.length?'<details style="margin-top:10px"><summary>🗂️ التصويتات السابقة ('+ar(H.length)+')</summary>'+H.map(function(h){return'<div style="margin-top:10px"><div class="plq">'+esc(h.q)+'</div>'+plBars(h.opts,h.c)+'</div>'}).join('')+'</details>':'')+'</div>'}
 function vSite(){var b=D.cfg.banner||{},p=D.cfg.prog||{};
- return vidCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
+ return pollCard()+vidCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
  '<div class="seg" id="btone"><button data-t="info" class="'+(b.tone!=='warn'?'on':'')+'">💙 عادي</button><button data-t="warn" class="'+(b.tone==='warn'?'on':'')+'">⚠️ مهم</button></div>'+
  '<div class="row" style="margin-top:10px"><button class="btn sp" id="bsave">حفظ ونشره</button>'+(b.t?'<button class="btn dl" id="bclr">شيله</button>':'')+'</div></div>'+
  '<div class="card"><h3>🕐 تعديل وقت البرنامج</h3><div class="mut">يغيّر الوقت والمكان بخانة البرنامج القادم بدون نشر. اتركه فاضي عشان يرجع للأصلي.</div>'+
@@ -242,6 +249,8 @@ document.addEventListener('click',function(e){var t=e.target;
  if(t.closest('#non')){nOn(t.closest('#non'));return}
  if(t.closest('#noff')){nOff();return}
  if(t.closest('#ntest')){api({a:'adm-test'}).then(function(d){toast(d.sent?'انرسلت ✅':'ما وصلت، جرّب توقفها وتفعّلها')}).catch(function(){toast('صار خطأ')});return}
+ var po=t.closest('[data-plon]');if(po){po.disabled=true;api({a:'poll-on',on:+po.dataset.plon}).then(function(){toast(+po.dataset.plon?'شغّال ✅':'توقف ✅');return load()}).catch(function(){po.disabled=false;toast('صار خطأ')});return}
+ if(t.closest('#plnew')){var q=$('#plq').value.trim(),op=[].map.call(document.querySelectorAll('.plop'),function(x){return x.value.trim()}).filter(Boolean);if(q.length<3||op.length<2){toast('اكتب السؤال وخيارين على الأقل');return}if(D.poll&&D.poll.cur&&!confirm('بيتوقف التصويت الحالي. أكمل؟'))return;api({a:'poll-set',q:q,opts:op}).then(function(){toast('بدأ التصويت ✅ يطلع خلال دقيقة');return load()}).catch(function(){toast('صار خطأ')});return}
  if(t.closest('#bsave')||t.closest('#bclr')){var clr=!!t.closest('#bclr'),tone=($('#btone .on')||{}).dataset;
   api({a:'cfg',banner:clr?'':$('#bt').value,tone:tone&&tone.t}).then(function(){toast(clr?'انشال التنبيه':'انحفظ ✅ يطلع خلال دقيقة');return load()}).catch(function(){toast('صار خطأ')});return}
  if(t.closest('#psave')||t.closest('#pclr')){var c2=!!t.closest('#pclr');
