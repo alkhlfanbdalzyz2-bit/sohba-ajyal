@@ -19,6 +19,11 @@ async function seedVids(ps, day){ const c = (await ps.get('site-cfg', { type: 'j
   c.seeded = c.seeded || []; for (const b of BANS){ if (!c.seeded.includes(b.id)){ c.banner = { t: b.t, tone: 'info', at: Date.now() }; c.seeded.push(b.id); ch = true; } }
   if (ch) await ps.setJSON('site-cfg', c);
   PINV = V.find(x => x.d === day && !x.arc) || null; }
+// تذكير الصلوات (وقت الأذان) — نص يتغيّر كل يوم
+const SLN = { sl_fajr: 'الفجر', sl_dhuhr: 'الظهر', sl_asr: 'العصر', sl_maghrib: 'المغرب', sl_isha: 'العشاء' };
+const SLB = ['قال ﷺ لما سُئل أي العمل أحب إلى الله: «الصلاة على وقتها» 🤍', 'قُم لصلاتك، فهي راحتك؛ «أرِحنا بها يا بلال» 🤍', 'قال ﷺ: «صلاة الجماعة أفضل من صلاة الفذّ بسبع وعشرين درجة» 🕌', 'حيّ على الصلاة، حيّ على الفلاح 🤍'];
+function slMsg(k, day){ const b = k === 'sl_fajr' ? 'الصلاة خير من النوم 🤍 ولا تفوّت ركعتي السنة: «ركعتا الفجر خيرٌ من الدنيا وما فيها»' : SLB[(day + Object.keys(SLN).indexOf(k)) % SLB.length];
+  return { title: '🕌 حان وقت صلاة ' + SLN[k], body: b, url: './?slt=1#/me' }; }
 const R = {
   fajr:     { title: '🌅 سنة الفجر', body: 'أذّن الفجر، لا تفوّت ركعتي السنة؛ قال ﷺ: «ركعتا الفجر خيرٌ من الدنيا وما فيها» 🤍', url: './#/me' },
   duha:     { title: '🌤️ صلاة الضحى', body: 'ركعتين من الضحى تجزي عن صدقة كل مفاصل جسمك 🤍 لا تفوّتها', url: './#/me' },
@@ -34,6 +39,7 @@ const R = {
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
 const ONCE = [ // تذكير الورد: نسخة اليوم للتأكد إنه شغال (والتذكير اليومي يبدأ من باجر ١١ الصبح)
+  { id: 'slt-ann-1201', date: '2026-12-01', h: 18, title: '🕌 ميزة جديدة: تذكير الصلوات', body: 'تبي يوصلك تنبيه وقت أذان كل صلاة؟ شغّله من صفحتي ← الإشعارات، واختار الصلوات اللي تبيها 🤍', url: './#/me/rem' },
   { id: 'rain-1201', date: '2026-12-01', h: 16.5, title: '🌧️ اللهم صيّباً نافعاً', body: 'كان ﷺ إذا رأى المطر قال: «اللهم صيّباً نافعاً» 🤍 قولها، وادعُ بما تحب، فالدعاء وقت المطر مستجاب', url: './' },
   { id: 'fbh-cov-1201', date: '2026-12-01', h: 11.5, title: '🎥 تغطية «فبهداهم اقتده» 🔥', body: 'جاري رفع تغطية الرحلة الختامية ترقبوا🔥', url: './' },
   { id: 'wird-ann-1201', date: '2026-12-01', h: 10.5, title: '📖 تذكير جديد: وردك اليومي', body: 'من اليوم يوصلك تذكير بوردك من القرآن كل يوم الساعة ١١ الصبح 🤍 وتقدر تغيّر وقته من صفحتي ← الإشعارات', url: './#/me/rem' },
@@ -81,7 +87,11 @@ exports.handler = async (event) => {
   // dow: 0 الأحد ... 5 الجمعة
   const due = [];
   const win = (h) => n.h >= h && n.h < h + 0.5; // نافذة نص ساعة عشان لو تأخر التشغيل
-  if (win(t.fajr)) due.push('fajr');
+  if (win(t.fajr)) due.push('fajr', 'sl_fajr');
+  if (win(t.dhuhr)) due.push('sl_dhuhr');
+  if (win(t.asr)) due.push('sl_asr');
+  if (win(t.maghrib)) due.push('sl_maghrib');
+  if (win(t.isha)) due.push('sl_isha');
   if (win(t.fajr + 0.5)) due.push('sabah');
   if (win((t.sunrise + t.dhuhr) / 2)) due.push('duha');
   if (win(t.asr + 0.5)) due.push('masa');
@@ -103,8 +113,8 @@ exports.handler = async (event) => {
     const mark = 'rem-sent/' + k + '/' + date + (k === 'salawat' ? '/' + sh : '');
     if (await s.get(mark)) { out[k] = 'already'; continue; }
     await s.set(mark, '1');
-    const r = k === 'zad' ? zadMsg() : R[k], payload = JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + k });
-    out[k] = await broadcast(s, payload, async key => RK.on(prefs[key], k) && !(TIX[key] && TIX[key][k] != null)); // الافتراضي: كله مفعّل · اللي اختار وقته يوصله بوقته
+    const r = k === 'zad' ? zadMsg() : SLN[k] ? slMsg(k, n.d) : R[k], payload = JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + k });
+    out[k] = await broadcast(s, payload, async key => RK.on(prefs[key], k) && !(TIX[key] && TIX[key][k] != null) && !(k === 'fajr' && RK.on(prefs[key], 'sl_fajr'))); // اللي مشغّل تذكير صلاة الفجر يوصله إشعار واحد فيه السنة بعد // الافتراضي: كله مفعّل · اللي اختار وقته يوصله بوقته
     try { const lg = (await s.get('rem-log', { type: 'json' })) || []; lg.unshift({ k, at: Date.now(), sent: (out[k] && out[k].sent) || 0 }); await s.setJSON('rem-log', lg.slice(0, 40)); } catch(_){}
   }
   if (chDue) { try { out.chal = await chalFajr(s, date); } catch(e){ out.chal = 'err'; } }

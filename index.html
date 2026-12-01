@@ -1863,6 +1863,18 @@ html{touch-action:pan-x pan-y}
 .sgrw{display:flex;gap:8px;align-items:flex-end;margin-top:2px}
 .sgrw .sgrt{flex:1;min-height:44px;max-height:140px;margin:0;resize:none;font-size:14px;padding:11px 14px;border-radius:16px}
 .sgrs{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb347,#f26a21);box-shadow:0 6px 14px rgba(242,106,33,.35)}.sgrs .ii{display:grid}.sgrs svg{width:19px;height:19px;transform:scaleX(-1);stroke:#fff}.sgrs[disabled]{opacity:.5}
+.rmsl{margin:0 0 10px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(21,154,107,.14),rgba(11,77,58,.08));border:1px solid rgba(62,207,142,.25)}
+.rmsl.on{border-color:rgba(62,207,142,.55);box-shadow:0 8px 22px rgba(21,154,107,.15)}
+.rmslh{display:flex;align-items:center;gap:10px}.rmslh>span:nth-child(2){flex:1;display:grid;gap:2px}.rmslh b{font-size:15px}.rmslh small{font-size:12px;color:var(--t3)}
+.rmslh .tke{background:linear-gradient(135deg,#3ecf8e,#159a6b)}
+.rmslh button{font:inherit;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:99px;border:1px solid rgba(62,207,142,.5);background:none;color:#3ecf8e}
+.rmslg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.slp{position:relative;display:grid;justify-items:center;gap:1px;padding:9px 2px;border-radius:14px;background:var(--card);border:1.5px solid var(--line2);cursor:pointer;transition:all .18s;-webkit-tap-highlight-color:transparent}
+.slp input{position:absolute;opacity:0;pointer-events:none}
+.slp b{font-size:13px}.slp small{font-size:11px;color:var(--t3)}
+.slp.on{background:linear-gradient(135deg,#3ecf8e,#159a6b);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(21,154,107,.35)}.slp.on small{color:rgba(255,255,255,.85)}
+.slp:active{transform:scale(.94)}
+.slw.flash{animation:slFl 1.6s ease 2}@keyframes slFl{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(62,207,142,.55),0 0 30px rgba(62,207,142,.35)}}
 </style>
 </head>
 <body>
@@ -2811,7 +2823,7 @@ function bellOpen(){
   else card = '<div class="pushc"><span class="pb">'+SHARE+'</span><span class="pt"><b>ثبّت الموقع أول</b><span>من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح الموقع من الأيقونة وفعّل الإشعارات من هالجرس</span></span></div>';
   var w = document.createElement('div'); w.className = 'nsh'; w.id = 'nsh';
   var N = nwList(), seen = +store('nwSeen') || 0, nu = nwUnread(), A = nwAll(); if (A[0]) store('nwSeen', Math.max(seen, A[0].at)); bellSync(); ibSync();
-  var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') === 0 ? u : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>';
+  var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') > -1 ? u.slice(u.indexOf('#')) : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>';
   w.innerHTML = '<div class="nsc" role="dialog" aria-label="الإشعارات"><span class="ngr"></span>'+card+list+'<button type="button" class="nx" data-nshx>إغلاق</button></div>';
   document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); });
 }
@@ -2832,7 +2844,9 @@ document.addEventListener('click', function(ev){
   if (NWSW){ ev.preventDefault(); NWSW = false; return; }
   if (t.closest('[data-nshx]') || t.id === 'nsh') bellClose();
 });
-window.addEventListener('load', function(){ bellSync(); ibLoad(); setTimeout(bellSync, 3500); });
+window.addEventListener('load', function(){ bellSync(); ibLoad(); setTimeout(bellSync, 3500);
+  /* جاي من إشعار صلاة: ودّه على صلاتي ونوّرها */
+  if (/[?&]slt=1/.test(location.search)){ try { history.replaceState(null, '', location.pathname + location.hash); } catch(_){} setTimeout(function(){ var w = document.querySelector('.slw'); if (w){ w.scrollIntoView({ behavior:'smooth', block:'center' }); w.classList.add('flash'); setTimeout(function(){ w.classList.remove('flash'); }, 3400); } }, 900); } });
 /* سحب الإشعار يمين أو يسار عشان ينمسح — مثل رسايل التلفون */
 var NWSW = false, NWT = null;
 document.addEventListener('touchstart', function(ev){ var w = ev.target.closest && ev.target.closest('.nww'); if (!w || ev.target.closest('[data-nwd]')) return; var p = ev.touches[0]; NWT = { w:w, x:p.clientX, y:p.clientY, dx:0, on:false }; NWSW = false; }, { passive:true });
@@ -2963,13 +2977,20 @@ document.addEventListener('change', function(ev){ var c = ev.target; if (!c.matc
   if (!/^\d{2}:\d{2}$/.test(v)) return; var a = v.split(':').map(Number); REMT[k] = a[0]*60 + a[1]; var p = remCur(); if (!p[k]){ p[k] = 1; var cb = document.querySelector('[data-rem="'+k+'"]'); if (cb) cb.checked = true; }
   remSave().then(function(){ remRepaint(p); tkToast('⏰ يوصلك '+remTxt(REMT[k])); }).catch(function(){}); });
 document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-remtr]'); if (!b) return; delete REMT[b.getAttribute('data-remtr')]; var p = remCur(); remSave().then(function(){ remRepaint(p); }).catch(function(){}); });
+/* تذكير الصلوات: وقت الأذان، مطفي افتراضياً، يختار الشخص الصلوات اللي يبيها */
+var SLK = ['sl_fajr','sl_dhuhr','sl_asr','sl_maghrib','sl_isha'];
+function remSlHTML(p){ var P = kwNowH().P, n = SLK.filter(function(k){ return p[k]; }).length;
+  return '<div class="rmsl'+(n ? ' on' : '')+'"><div class="rmslh"><span class="tke">'+TI.mosque+'</span><span><b>تذكير الصلوات</b><small>'+(n ? 'وقت الأذان · '+(n === 5 ? 'الخمس صلوات' : ar(n)+' من ٥') : 'وقت الأذان · اختار الصلوات اللي تبيها')+'</small></span><button type="button" data-slall>'+(n === 5 ? 'شيل الكل' : 'الكل')+'</button></div>'+
+    '<div class="rmslg">'+SLK.map(function(k, i){ return '<label class="slp'+(p[k] ? ' on' : '')+'"><input type="checkbox" data-rem="'+k+'"'+(p[k] ? ' checked' : '')+'><b>'+PRN[i]+'</b><small>'+chHM(P[i])+'</small></label>'; }).join('')+'</div></div>'; }
+document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-slall]'); if (!b) return; var cs = document.querySelectorAll('.rmsl [data-rem]'), all = Array.prototype.every.call(cs, function(c){ return c.checked; });
+  Array.prototype.forEach.call(cs, function(c){ c.checked = !all; }); var p = remCur(); remSave().then(function(){ remRepaint(p); tkToast(all ? 'انشالت تذكيرات الصلوات' : '🕌 بيوصلك تذكير وقت أذان كل صلاة'); }).catch(function(){}); });
 function remHTML(p){
   var st = pushState(), n = p ? REMS.filter(function(r){ return p[r[0]]; }).length : 0;
   var sub = st !== 'on' ? 'الإشعارات مو مفعّلة' : !p ? '...' : n ? 'مفعّل '+ar(n)+' من '+ar(REMS.length) : 'ولا تذكير مفعّل، اضغط واختار';
   var head = '<button type="button" class="rmh" data-rmt><span><b>'+ii('bell')+'التذكيرات</b><small id="rmSub">'+sub+'</small></span><i class="rmc">⌄</i></button>';
   var body = st !== 'on' ? '<div class="rmn">'+(st === 'install' ? 'ثبّت الموقع على جوالك أول، وبعدها فعّل الإشعارات من زر 🔔 فوق' : st === 'denied' ? 'الإشعارات مقفلة من إعدادات الجوال، فعّلها وارجع هني' : st === 'nosup' ? 'جوالك ما يدعم الإشعارات' : 'فعّل الإشعارات من زر 🔔 فوق أول، وبعدها اختار تذكيراتك هني')+'</div>'
     : !p ? '<div class="rmn">...</div>'
-    : REMS.map(function(r){ var k = r[0], cu = REMT[k] != null, tv = cu ? remHM(REMT[k]) : '';
+    : remSlHTML(p) + REMS.map(function(r){ var k = r[0], cu = REMT[k] != null, tv = cu ? remHM(REMT[k]) : '';
         return '<div class="rmw2'+(p[k] ? '' : ' off')+'"><label class="rmi"><span class="tke">'+(TI[REMIC[k]] || TI.bell)+'</span><span><b>'+r[1].replace(/^\S+\s/, '')+'</b><small>'+(cu ? '⏰ '+remTxt(REMT[k])+(k === 'kahf' ? ' يوم الجمعة' : '')+' · اخترته أنت' : r[2])+'</small></span><input type="checkbox" data-rem="'+k+'"'+(p[k] ? ' checked' : '')+'><i class="tg"></i></label>'+
           (TKEYS.indexOf(k) > -1 ? '<div class="rmtm"><span>'+ii('clock')+(cu ? 'وقتك' : 'تبي وقت ثاني؟')+'</span><input type="time" data-remt="'+k+'" value="'+tv+'" aria-label="وقت التذكير">'+(cu ? '<button type="button" data-remtr="'+k+'">الافتراضي</button>' : '')+'</div>' : '')+'</div>'; }).join('') + '<div class="rms" id="rmSt"></div>';
   return '<div class="rmw'+(store('rmOpen') ? ' open' : '')+'">'+head+'<div class="rml">'+body+'</div></div>';
@@ -2980,7 +3001,7 @@ function remLoad(){ var box = document.getElementById('rmBox'); if (!box || push
     fetch(PUSH.api + 'reminder-prefs?e=' + encodeURIComponent(ep), { cache:'no-store' }).then(function(r){ return r.ok ? r.json() : { p:{} }; }).catch(function(){ return { p:{} }; })
       .then(function(d){ REMT = d.t || {}; if (document.body.contains(box)) box.innerHTML = remHTML(d.p || {}); }); }); }
 document.addEventListener('change', function(ev){ var c = ev.target; if (!c.matches || !c.matches('[data-rem]')) return;
-  var w = c.closest('.rmw2'); if (w) w.classList.toggle('off', !c.checked); remSave(c).catch(function(){ if (w) w.classList.toggle('off', !c.checked); }); });
+  var w = c.closest('.rmw2'); if (w) w.classList.toggle('off', !c.checked); var sp = c.closest('.slp'); if (sp){ sp.classList.toggle('on', c.checked); var sl = c.closest('.rmsl'), nn = sl.querySelectorAll('[data-rem]:checked').length; sl.classList.toggle('on', nn > 0); sl.querySelector('.rmslh small').textContent = nn ? 'وقت الأذان · '+(nn === 5 ? 'الخمس صلوات' : ar(nn)+' من ٥') : 'وقت الأذان · اختار الصلوات اللي تبيها'; sl.querySelector('[data-slall]').textContent = nn === 5 ? 'شيل الكل' : 'الكل'; } remSave(c).catch(function(){ if (w) w.classList.toggle('off', !c.checked); }); });
 function adkCnt(k){ var s = adkState(k), d = 0; ADHKAR[k].items.forEach(function(x,i){ if (s.r[i] <= 0) d++; }); return d; }
 function ring(p, r, w){ var c = 2*Math.PI*r; return '<svg viewBox="0 0 '+(2*r+w)+' '+(2*r+w)+'"><circle cx="'+(r+w/2)+'" cy="'+(r+w/2)+'" r="'+r+'" fill="none" stroke-width="'+w+'" class="rb"/><circle cx="'+(r+w/2)+'" cy="'+(r+w/2)+'" r="'+r+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" class="rf" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-p/100)).toFixed(1)+'" transform="rotate(-90 '+(r+w/2)+' '+(r+w/2)+')"/></svg>'; }
 function adkNext(k){ var i = ADK.indexOf(k); return ADK[(i+1) % ADK.length]; }
