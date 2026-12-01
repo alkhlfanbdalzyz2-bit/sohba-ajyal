@@ -15,7 +15,7 @@ const SEEDV = [{ y: 'yrSdVsbPlBw', t: 'كيف يحبنا الله ونحبه | �
 async function seedVids(ps, day){ const c = (await ps.get('site-cfg', { type: 'json' })) || {}, V = c.vids = c.vids || []; let ch = false;
   for (const v of SEEDV){ if (!V.some(x => x.y === v.y)){ V.push({ y: v.y, t: v.t, d: v.d, at: Date.now() }); ch = true; } }
   // شريط تنبيه ينحط مرة وحدة (بعدها يتحكم فيه بو عمر من اللوحة)
-  const BANS = [{ id: 'ban-fbh', t: '🎥 جاري رفع تغطية رحلة «فبهداهم اقتده» 🔥 ترقّبوها قريب!' }];
+  const BANS = [{ id: 'ban-fbh', t: '🎥 جاري رفع تغطية رحلة «فبهداهم اقتده» 🔥 ترقّبوها قريب!' }, { id: 'ban-fbh2', t: '🎥 جاري رفع تغطية رحلة «فبهداهم اقتده» 🔥' }];
   c.seeded = c.seeded || []; for (const b of BANS){ if (!c.seeded.includes(b.id)){ c.banner = { t: b.t, tone: 'info', at: Date.now() }; c.seeded.push(b.id); ch = true; } }
   if (ch) await ps.setJSON('site-cfg', c);
   PINV = V.find(x => x.d === day && !x.arc) || null; }
