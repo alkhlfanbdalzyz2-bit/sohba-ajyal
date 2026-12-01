@@ -2204,6 +2204,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sri.tx{flex-direction:column;align-items:stretch;gap:4px}.sri.tx small{font-size:12px;font-weight:800;color:var(--or)}.sri.tx p{margin:0;font-size:15px;line-height:1.9}.sri.tx p.q{font-family:'Amiri Quran','Amiri',serif;font-size:19px;text-align:center}
 .sply{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:0;background:linear-gradient(135deg,#ffb347,#f26a21);color:#fff;font:inherit;font-weight:800;font-size:12.5px}.sply .tpi svg{width:13px;height:13px}
 .snone{text-align:center;color:var(--t3);padding:30px 10px;font-size:14px}
+
+.nma .obx{padding:20px 0 14px;max-height:calc(100dvh - 40px);display:flex;flex-direction:column}
+.nmah{text-align:center;padding:0 22px}.nmah .obi{margin:0 auto 10px}.nmah h2{margin:0;font-family:var(--disp);font-size:24px}.nmah h2 span{color:#f7b267}.nmah p{margin:6px 0 0;font-size:13.5px;color:#c9d3ee}
+.nmab{padding:14px 18px 4px;min-height:0;display:flex;flex-direction:column}
+.nmab input{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px;padding:0 14px;outline:0}.nmab input::placeholder{color:#9fb0d6}
+.nmal{margin-top:10px;max-height:34vh;overflow:auto;display:grid;gap:6px;padding-inline-end:2px}
+.nmal button{padding:11px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;font-weight:700;text-align:start}.nmal button:active,.nmal button.on{background:rgba(247,148,29,.35);border-color:rgba(247,148,29,.6)}
+.nmao{display:flex;gap:8px;margin-top:10px}.nmao button{flex:1;padding:10px;border-radius:13px;border:1px dashed rgba(243,212,138,.5);background:none;color:#f3d48a;font:inherit;font-size:13.5px;font-weight:800}
+.nmaw[hidden]{display:none}.nmaw{display:grid;gap:8px;margin-top:10px}.nmaw small{color:#c9d3ee;font-size:12.5px}.nmaw .obnx{justify-self:stretch}
+.nma .obft{padding:12px 18px 0;align-items:center}.nmlk{font-size:11.5px;color:#9fb0d6}.obsk2{border:0;background:none;color:#c9d3ee;font:inherit;font-size:14px;font-weight:700;padding:8px 6px}
 </style>
 </head>
 <body>
@@ -4416,6 +4426,26 @@ function onbShow(){ var sa = isStandalone(), st = pushState(); if (store('onb') 
   w.addEventListener('click', function(ev){ if (ev.target.closest('[data-obx]')) close(); else if (ev.target.closest('[data-obn]')){ if (k === N - 1) close(); else go(k + 1); } });
   var x0 = null; w.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive:true }); w.addEventListener('touchend', function(e){ if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) go(k + (d > 0 ? 1 : -1)); x0 = null; }); }
 setTimeout(onbShow, document.getElementById('splash') ? 3300 : 900);
+/* «اختر اسمك»: للي مثبّتين الموقع وما اختاروا اسمهم — يحفظ الاسم بالجهاز ويوصل للسيرفر (بدون صلاتي ولا الاقتراحات) */
+function nmAsk(){ if (!isStandalone() || store('nmOnce') || document.getElementById('nmA')) return;
+  if (document.querySelector('.onb') || document.getElementById('splash')){ setTimeout(nmAsk, 1000); return; }
+  store('nmOnce', 1); var cur = (meWho() || {}).n || '', L = PEOPLE.slice().sort(function(a, b){ return a.n.localeCompare(b.n, 'ar'); });
+  var w = document.createElement('div'); w.className = 'onb nma'; w.id = 'nmA';
+  w.innerHTML = '<div class="obx"><div class="nmah"><div class="obi lg"><img src="'+LOGO+'" alt=""></div><h2>اختر <span>اسمك</span></h2></div>'+
+    '<div class="nmab"><input type="search" id="nmQ" placeholder="🔍 ابحث عن اسمك…" autocomplete="off"><div class="nmal" id="nmL">'+L.map(function(x){ return '<button type="button" data-nmp="'+e(x.n)+'"'+(x.n === cur ? ' class="on"' : '')+'>'+e(x.n)+(x.n === cur ? ' ✓' : '')+'</button>'; }).join('')+'</div>'+
+    '<div class="nmao"><button type="button" data-nmo="">✍️ لم تجد اسمك؟</button><button type="button" data-nmo="مشرف">⭐ مشرف؟</button></div>'+
+    '<div class="nmaw" id="nmW" hidden><small id="nmWt"></small><input id="nmN" maxlength="30" placeholder="اكتب اسمك" autocomplete="off"><button type="button" class="obnx" data-nms>حفظ</button></div></div>'+
+    '<div class="obft"><span></span><button type="button" class="obsk2" data-nml>'+(cur ? 'إغلاق' : 'لاحقًا')+'</button></div></div>';
+  document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); });
+  function close(){ w.classList.remove('on'); setTimeout(function(){ w.remove(); }, 350); }
+  function done(n){ close(); store('actOpen', null); actPing('open'); tkToast('🤍 أهلًا '+e(n.split(' ')[0])+'، تم حفظ اسمك'); if (/^#\/?(me)?$/.test(location.hash || '#/')) route(); }
+  w.addEventListener('input', function(ev){ if (ev.target.id !== 'nmQ') return; var q = nrm(ev.target.value).trim(); Array.prototype.forEach.call(w.querySelectorAll('[data-nmp]'), function(b){ b.hidden = q && nrm(b.textContent).indexOf(q) < 0; }); });
+  w.addEventListener('click', function(ev){ var t = ev.target;
+    if (t.closest('[data-nml]')){ close(); return; }
+    var pk = t.closest('[data-nmp]'); if (pk){ var n = pk.getAttribute('data-nmp'); store('me', n); store('meC', null); done(n); return; }
+    var o = t.closest('[data-nmo]'); if (o){ var r = o.getAttribute('data-nmo'), W = w.querySelector('#nmW'); W.hidden = false; W.setAttribute('data-r', r); w.querySelector('#nmWt').textContent = r ? 'اكتب اسمك، وستظهر بشارة «مشرف»' : 'اكتب اسمك الثلاثي'; w.querySelector('#nmN').placeholder = r ? 'مثال: بو عمر' : 'اكتب اسمك'; w.querySelector('#nmN').focus(); return; }
+    if (t.closest('[data-nms]')){ var nm = (w.querySelector('#nmN').value || '').trim().replace(/\s+/g, ' ').slice(0, 30); if (nm.length < 2){ tkToast('اكتب اسمك أولًا'); return; } store('meC', { n:nm, r:w.querySelector('#nmW').getAttribute('data-r') || '' }); store('me', null); done(nm); } }); }
+setTimeout(nmAsk, document.getElementById('splash') ? 3800 : 1400);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', route);
 route();
