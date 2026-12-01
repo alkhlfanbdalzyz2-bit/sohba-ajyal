@@ -50,9 +50,16 @@ body.lo header nav,body.lo #rf,body.lo #lo{display:none}.lg-in{max-width:340px;m
 input[type=file]{display:none!important}
 .vl{display:grid;gap:8px;margin:10px 0}.vi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--bg)}.vi.td{border-color:var(--or)}.vi img{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.vt{flex:1 1 140px;min-width:0}.va{margin-inline-start:auto}.vt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vt small{color:var(--m);font-size:12px}.va{display:flex;gap:3px}.va button{border:0;background:var(--c2);color:var(--t);border-radius:8px;padding:6px 8px;font:inherit;cursor:pointer}.va button:disabled{opacity:.3}.va .del.sure{background:var(--bad);color:#fff;font-size:11px}
 .acl{display:grid;gap:7px;margin-top:10px}.acr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)}.acn{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--c2);font-weight:800}.act{flex:1;min-width:0}.act b{display:block;font-size:14px}.act em{font-style:normal;font-size:11px;color:#f7b267;border:1px solid #f7b267;border-radius:99px;padding:0 6px;margin-inline-start:4px}.act small{color:var(--m);font-size:12px}
+.pgr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pt{padding:10px 6px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);text-align:center}.pt b{display:block;font-size:22px}.pt small{font-size:11px;color:var(--m)}.pt.g b{color:var(--ok)}.pt.y b{color:#f7c948}.pt.r b{color:var(--bad)}
+.pfl{display:flex;gap:6px;overflow-x:auto;margin-top:12px}.pfl button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--c1);color:var(--m);font:inherit;font-weight:700;font-size:13px}.pfl button.on{background:var(--g);color:#fff;border-color:transparent}
+.pp{padding:12px 14px}.pph{display:flex;align-items:center;gap:8px}.pph b{flex:1;font-size:15.5px}.pph em{font-style:normal;font-size:11px;color:var(--or)}.ppi{display:flex;gap:4px;font-size:15px}.ppi .off{opacity:.55}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.dot.g{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.y{background:#f7c948}.dot.r{background:var(--bad)}
+.pp .mut{margin-top:6px;font-size:12.5px}.pp .mut b{color:#fff}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:8px}.strip i{height:8px;border-radius:3px;background:#ffffff14}.strip i.on{background:var(--g)}
+.ppk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ppk span{font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--c2);color:var(--m)}
 </style></head><body>
 <header><div class="hd"><div><h1>🎛️ لوحة التحكم</h1><small>صحبة أجيال · كل شي هني بدون نشر · <button class="out" id="lo">خروج</button></small></div><button class="rf" id="rf">↻ تحديث</button></div>
-<nav id="nav"><button data-s="home" class="on">📊 الرئيسية</button><button data-s="sug">📮 الاقتراحات</button><button data-s="push">🔔 الإشعارات</button><button data-s="stats">📈 الإحصائيات</button><button data-s="media">🖼️ الصور</button><button data-s="chal">🏆 التحدي</button><button data-s="site">⚙️ الموقع</button></nav></header>
+<nav id="nav"><button data-s="home" class="on">📊 الرئيسية</button><button data-s="ppl">👥 الشباب</button><button data-s="sug">📮 الاقتراحات</button><button data-s="push">🔔 الإشعارات</button><button data-s="stats">📈 الإحصائيات</button><button data-s="media">🖼️ الصور</button><button data-s="chal">🏆 التحدي</button><button data-s="site">⚙️ الموقع</button></nav></header>
 <main id="m"><div class="ld">...</div></main><div class="toast" id="toast"></div>
 <script>
 var D=null,SEC='home';try{SEC=sessionStorage.getItem('sec')||'home'}catch(_){}
@@ -107,6 +114,24 @@ function vPush(){return '<div class="card"><h3>قوالب جاهزة</h3><div cl
  '<button class="btn big" id="psend">'+(PM==='now'?'🔔 أرسل للكل ('+ar(D.stats.subs)+' جهاز)':'⏰ جدول الإشعار')+'</button><div class="st" id="pst" style="text-align:center;margin-top:8px"></div></div>'+
  (D.sched.length?'<div class="card"><h3>⏰ المجدولة</h3>'+D.sched.map(function(x){return'<div class="lg" data-sid="'+x.id+'"><div class="row"><div class="sp"><b>'+esc(x.title)+'</b> '+esc(x.body)+'<small>يطلع '+fmt(x.at)+'</small></div><button class="btn dl" data-a="unsched">إلغاء</button></div></div>'}).join('')+'</div>':'')+
  '<div class="card"><h3>آخر الإشعارات</h3>'+(D.log.length?D.log.map(function(x){var c=D.clicks[x.tag]||0;return'<div class="lg"><b>'+esc(x.title)+'</b> '+esc(x.body)+'<small>'+fmt(x.at)+' · وصل لـ '+ar(x.sent||0)+' · ضغطوه '+ar(c)+(x.sent?' ('+ar(Math.round(c/x.sent*100))+'٪)':'')+(x.sched?' · مجدول':'')+(x.dep?' · مع النشر':'')+'</small></div>'}).join(''):'<div class="empty">للحين ما فيه</div>')+'</div>'}
+var PF='all';
+function kday(o){return new Date(Date.now()+3*3600e3-(o||0)*864e5).toISOString().slice(0,10)}
+function ago(t){if(!t)return'—';var d0=kday(),d=new Date(t+3*3600e3).toISOString().slice(0,10),hm=new Date(t+3*3600e3),h=hm.getUTCHours(),m=hm.getUTCMinutes(),tm=ar((h%12||12)+':'+String(m).padStart(2,'0'))+(h<12?' ص':' م');
+ if(d===d0)return'اليوم '+tm;if(d===kday(1))return'أمس '+tm;var n=Math.round((Date.parse(d0)-Date.parse(d))/864e5);return'قبل '+ar(n)+' '+(n<11?'أيام':'يوم')}
+function pst(p){var d=new Date(p.l+3*3600e3).toISOString().slice(0,10);return d===kday()?'g':(Date.now()-p.l<7*864e5?'y':'r')}
+function vPeople(){var P=D.people||[],K=[['open','🏠','دخول'],['wrd','📖','وردي'],['hfz','🎧','حفظي'],['adk','📿','الأذكار'],['tsk','✅','المهام'],['read','📜','اقرأ'],['zad','✨','الزاد'],['mem','🖼️','الذكريات'],['vid','🎬','الفيديو'],['srch','🔍','البحث'],['ntf','🔔','فتح إشعار']];
+ var c={g:0,y:0,r:0};P.forEach(function(p){c[pst(p)]++});var ins=P.filter(function(p){return p.pwa===1}).length,pu=P.filter(function(p){return p.pu===1}).length,nn=Math.max(0,((D.devs&&D.devs.all)||0)-P.length);
+ var F=P.filter(function(p){var s=pst(p);return PF==='all'||(PF==='on'&&s!=='r')||(PF==='off'&&s==='r')||(PF==='np'&&p.pu===0)});
+ var days=[];for(var i=13;i>=0;i--)days.push(kday(i));
+ return '<div class="card"><h3>👥 الشباب اللي يستخدمون الموقع</h3><div class="mut">يطلع هني كل شاب اختار اسمه بالموقع · آخر دخول وكم يوم دخل وشنو يستخدم · بدون أي شي من صلاتي أو الاقتراحات</div>'+
+ '<div class="pgr"><div class="pt g"><b>'+ar(c.g)+'</b><small>🟢 دخلوا اليوم</small></div><div class="pt y"><b>'+ar(c.y)+'</b><small>🟡 هالأسبوع</small></div><div class="pt r"><b>'+ar(c.r)+'</b><small>🔴 غايبين +٧ أيام</small></div>'+
+ '<div class="pt"><b>'+ar(ins)+'</b><small>📲 مثبّتين الموقع</small></div><div class="pt"><b>'+ar(pu)+'</b><small>🔔 مفعّلين الإشعارات</small></div><div class="pt"><b>'+ar(nn)+'</b><small>👤 أجهزة بدون اسم</small></div></div></div>'+
+ '<div class="pfl">'+[['all','الكل '+ar(P.length)],['on','النشطين'],['off','الغايبين'],['np','بدون إشعارات']].map(function(x){return'<button data-pf="'+x[0]+'" class="'+(PF===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ (F.length?F.map(function(p){var s=pst(p),dd=p.d||[],m30=dd.filter(function(x){return x>=kday(29)}).length;
+  return '<div class="card pp"><div class="pph"><i class="dot '+s+'"></i><b>'+esc(p.n)+(p.r?' <em>'+esc(p.r)+'</em>':'')+'</b><span class="ppi">'+(p.pwa===1?'<span title="مثبّت">📲</span>':'')+(p.pu===1?'<span title="الإشعارات">🔔</span>':(p.pu===0?'<span class="off" title="الإشعارات مطفية">🔕</span>':''))+'</span></div>'+
+  '<div class="mut">آخر دخول: <b>'+ago(p.l)+'</b> · دخل <b>'+ar(m30)+'</b> يوم من آخر ٣٠'+(p.f?' · أول مرة '+ago(p.f).replace(/ \S+ [صم]$/,''):'')+'</div>'+
+  '<div class="strip">'+days.map(function(x){return'<i class="'+(dd.indexOf(x)>-1?'on':'')+'"></i>'}).join('')+'</div>'+
+  (Object.keys(p.k||{}).length?'<div class="ppk">'+K.filter(function(k){return p.k[k[0]]}).map(function(k){return'<span>'+k[1]+' '+k[2]+' '+ar(p.k[k[0]])+'</span>'}).join('')+'</div>':'')+'</div>'}).join(''):'<div class="card"><div class="empty">'+(P.length?'ما فيه أحد بهالتصنيف':'للحين ما فيه، يبدون يطلعون هني أول ما الشباب يفتحون الموقع بعد التحديث')+'</div></div>')}
 function actCard(){var A=D.active||[],K=[['wrd','📖'],['hfz','🎧'],['adk','📿'],['tsk','✅'],['read','📜'],['zad','✨']];
  return '<div class="card"><h3>🌟 الشباب المهتمين (آخر ٧ أيام)</h3><div class="mut">اللي يستخدمون صفحتي بأسمائهم: 📖 وردي · 🎧 حفظي · 📿 الأذكار · ✅ مهام يومي · 📜 اقرأ · ✨ زادك اليوم</div>'+
  (A.length?'<div class="acl">'+A.map(function(m,i){return'<div class="acr"><span class="acn">'+ar(i+1)+'</span><div class="act"><b>'+esc(m.n)+(m.r?' <em>'+esc(m.r)+'</em>':'')+'</b><small>'+ar(m.days)+' من ٧ أيام · '+K.filter(function(k){return m.k[k[0]]}).map(function(k){return k[1]+ar(m.k[k[0]])}).join(' ')+'</small></div></div>'}).join('')+'</div>':'<div class="empty">للحين ما فيه نشاط، يطلعون هني أول ما الشباب يستخدمون صفحتي بأسمائهم</div>')+'</div>'}
@@ -191,14 +216,15 @@ function vSite(){var b=D.cfg.banner||{},p=D.cfg.prog||{};
  '<label>المكان</label><input id="pp" maxlength="40" value="'+esc(p.place||'')+'" placeholder="بالمركز"><label>ملاحظة تطلع بالخانة</label><input id="pn" maxlength="100" value="'+esc(p.note||'')+'" placeholder="مثال: تم تأجيل البرنامج نص ساعة">'+
  '<div class="row" style="margin-top:10px"><button class="btn sp" id="psave">حفظ</button>'+(D.cfg.prog?'<button class="btn dl" id="pclr">رجّع الأصلي</button>':'')+'</div></div>'}
 function render(){var n=$('#nav').querySelectorAll('button'),nu=D.items.filter(function(i){return!i.r||!!i.ua}).length;
- n[1].innerHTML='📮 الاقتراحات'+(nu?'<i>'+ar(nu)+'</i>':'');
+ n[2].innerHTML='📮 الاقتراحات'+(nu?'<i>'+ar(nu)+'</i>':'');
  Array.prototype.forEach.call(n,function(b){b.classList.toggle('on',b.dataset.s===SEC)});
- $('#m').innerHTML=({home:vHome,sug:vSug,push:vPush,stats:vStats,chal:vChal,media:vMedia,site:vSite})[SEC]();
+ $('#m').innerHTML=({home:vHome,ppl:vPeople,sug:vSug,push:vPush,stats:vStats,chal:vChal,media:vMedia,site:vSite})[SEC]();
  if(SEC==='push'){['pt','pb'].forEach(function(id){$('#'+id).addEventListener('input',pv)});pv()}}
 function pv(){$('#pvt').textContent=$('#pt').value||'العنوان';$('#pvb').textContent=$('#pb').value||'النص'}
 function go(s){SEC=s;try{sessionStorage.setItem('sec',s)}catch(_){}render();scrollTo(0,0)}
 document.addEventListener('click',function(e){var t=e.target;
  var nb=t.closest('#nav button');if(nb){go(nb.dataset.s);return}
+ var pf=t.closest('[data-pf]');if(pf){PF=pf.dataset.pf;render();return}
  var g=t.closest('[data-go]');if(g){go(g.dataset.go);return}
  if(t.closest('#lo')){KEY='';try{localStorage.removeItem('k')}catch(_){}login();return}
  if(t.closest('#rf')){toast('جاري التحديث…');load();return}
