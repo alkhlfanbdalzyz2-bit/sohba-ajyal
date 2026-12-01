@@ -48,11 +48,14 @@ async function data(event){
   // المهتمين: نشاط صفحتي آخر ٧ أيام لكل جهاز (بالاسم اللي اختاره)
   const actM = {}; for (let i = 0; i < 7; i++){ const dd = new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10);
     for (const b of (await vs.list({ prefix: 'act/' + dd + '/' })).blobs){ const dev = b.key.split('/')[2], o = await vs.get(b.key, { type: 'json' }); if (!o) continue;
-      const m = actM[dev] = actM[dev] || { n: o.n, r: o.r || '', days: 0, k: {}, last: 0 }; m.days++; if (o.at > m.last){ m.last = o.at; m.n = o.n; m.r = o.r || ''; }
+      const m = actM[dev] = actM[dev] || { n: o.n, r: o.r || '', days: 0, k: {}, last: 0 }; m.days++; (m.dd = m.dd || []).push(dd); if (o.at > m.last){ m.last = o.at; m.n = o.n; m.r = o.r || ''; }
       Object.keys(o.k || {}).forEach(x => m.k[x] = (m.k[x] || 0) + o.k[x]); } }
   const active = Object.values(actM).map(m => Object.assign(m, { sc: m.days * 10 + Object.values(m.k).reduce((a, b) => a + b, 0) })).sort((a, b) => b.sc - a.sc);
+  const people = (await Promise.all((await vs.list({ prefix: 'u/' })).blobs.map(async b => { const u = await vs.get(b.key, { type: 'json' }); if (!u) return null; const m = actM[b.key.slice(2)]; return { _id: b.key.slice(2), n: u.n, r: u.r || '', f: u.f, l: u.l, d: u.d || [], pwa: u.pwa || 0, pu: u.pu || 0, c: u.c || 0, k: m ? m.k : {} }; }))).filter(Boolean).sort((a, b) => b.l - a.l);
+  const seen = new Set(people.map(p => p._id)); Object.keys(actM).forEach(id => { if (!seen.has(id)){ const m = actM[id]; people.push({ n: m.n, r: m.r, f: 0, l: m.last, d: (m.dd || []).slice().sort(), pwa: null, pu: null, c: 0, k: m.k }); } }); people.sort((a, b) => b.l - a.l); people.forEach(p => delete p._id);
+  const devs = { all: (await vs.list({ prefix: 'all/' })).blobs.length };
   let poll = null; try { const p = await PL.cur(ps); poll = { cur: p ? Object.assign({}, p, { c: await PL.counts(ps, p) }) : null, hist: (await ps.get('poll-hist', { type: 'json' })) || [] }; } catch(_){}
-  return { poll, active, media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
+  return { people, devs, poll, active, media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
 }
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: CORS, body: '' };

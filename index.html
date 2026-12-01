@@ -2342,8 +2342,10 @@ var BASIRA = [];
 var RATTIL = [];
 'v1,v2,v3,i409,i410,i411,i412,i413,i414,i415,i416,i417,i418,i419,i421,i422,i423,i424,i425,i426,i427,i428,i429,i430,i431,i432,i433,i434,i435,i436,i437,v4,v5'.split(',').forEach(function(x){ var n = x.slice(1); RATTIL.push(x[0]==='i' ? { type:'img', src:'gal/p'+n+'.jpg', th:'gal/t'+n+'.webp' } : { type:'video', src:'media/rv'+n+'.mp4', poster:'media/rv'+n+'.webp' }); });
 
+var KTRIP = []; for (var ti = 1; ti <= 20; ti++) KTRIP.push({ type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' });
 var COURSE = { id:'khutah', t:'كورس على خطاه', poster:'assets/khutah.webp', parts:[
   { id:'photos', t:'صور وفيديو الكورس', s:'لحظات كورس على خطاه', icon:'pic', items:KPH },
+  { id:'trip', t:'الرحلة الختامية «فبهداهم اقتده»', s:'تغطية الرحلة الختامية للكورس', icon:'pic', items:KTRIP },
   { id:'halaqat', t:'لوحة نقاط حلقة القرآن الكريم', s:'درجات الحلقات كل أسبوع', icon:'board', items:[] },
   { id:'challenges', t:'لوحة تحديات الكورس', s:'أبطال التحديات', icon:'flag', items:[] }
 ]};
@@ -2459,7 +2461,7 @@ function grid(a){
     return '<button type="button" class="gi'+(i===0?' f1':'')+(m.type==='video'?' gv':' gph')+(isFav(m)?' is-fv':'')+'" data-k="'+m.src+'" data-open="'+a.id+':'+i+'" aria-label="عرض">'+inner+'<span class="fv">'+HEART+'</span></button>';
   }).join('')+'</div>';
 }
-function albumPage(id){
+function albumPage(id){ actPing('mem');
   var a = albumById(id); if (!a) return null;
   var sub = a.items.length ? mediaCount(a.items) : a.s;
   return '<div class="page">'+ptop(a.icon, a.course ? 'كورس على خطاه ﷺ' : 'الذكريات', a.t, sub)+
@@ -2525,7 +2527,8 @@ function coursePage(){
     '<div class="kend rv"><span class="kendg"></span><div class="kendp"><img loading="lazy" decoding="async" src="'+COURSE.poster+'" alt="كورس على خطاه ﷺ"><span class="sheen"></span></div>'+
     '<span class="kendt"><i></i>انتهى الكورس</span><h2>انتهى كورس على خطاه <small>ﷺ</small></h2><p>شكرًا لكل من حضر وشارك وتنافس 🤍</p>'+
     '<div class="kendn"><b>وترقّبوا الكورس القادم 🔥</b><span>سنُعلمكم فور فتح التسجيل إن شاء الله</span></div>'+
-    '<a class="kendm" href="#/khutah/photos"><span>📸</span><span><b>صور وفيديوهات الكورس</b><small>موجودة في الذكريات · ومعها الرحلة الختامية</small></span><em>‹</em></a></div>'+
+    '<a class="kendm" href="#/khutah/photos"><span>📸</span><span><b>صور وفيديوهات الكورس</b><small>موجودة في الذكريات</small></span><em>‹</em></a>'+
+    '<a class="kendm" href="#/khutah/trip"><span>🎥</span><span><b>الرحلة الختامية «فبهداهم اقتده»</b><small>تغطية الرحلة بالفيديو</small></span><em>‹</em></a></div>'+
     homeBtn()+'</div></section></div>';
   return '<div class="page">'+ptop('book','كورس سابق','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+homeBtn()+'</div></section></div>';
 }
@@ -2539,12 +2542,12 @@ function searchPage(){ TI.search = SRCHI; setTimeout(function(){ var i = documen
     '<div class="schips">'+['الكرسي','الصباح','النوم','الصبر','الجمعة','الرحلة','الدروس'].map(function(x){ return '<button type="button" data-sq="'+x+'">'+x+'</button>'; }).join('')+'</div>'+
     '<div id="sR"></div></div></section></div>'; }
 function srRun(q){ var box = document.getElementById('sR'); if (!box) return; var n = nrm(q).trim(); if (n.length < 2){ box.innerHTML = '<div class="snone">ابحث في كل محتوى الموقع 🔍</div>'; return; }
-  var W = n.split(/\s+/), hit = function(t){ var x = nrm(t); return W.every(function(w){ return x.indexOf(w) > -1; }); }, G = [];
+  if (n.length > 2) actPing('srch'); var W = n.split(/\s+/), hit = function(t){ var x = nrm(t); return W.every(function(w){ return x.indexOf(w) > -1; }); }, G = [];
   var F = SFEAT.concat(Object.keys(ADHKAR).map(function(k){ return [ADHKAR[k].t, '#/adhkar/'+k, 'beads']; })).filter(function(f){ return hit(f[0]); }); if (F.length) G.push(['الصفحات', F.map(function(f){ return '<a class="sri" href="'+f[1]+'"><span class="sic">'+(TI[f[2]] || I[f[2]] || '')+'</span><b>'+f[0]+'</b><em>‹</em></a>'; })]);
   var AD = []; Object.keys(ADHKAR).forEach(function(k){ ADHKAR[k].items.forEach(function(it){ if (AD.length < 8 && hit(it[0])) AD.push('<a class="sri tx" href="#/adhkar/'+k+'"><small>'+ADHKAR[k].t+'</small><p>'+e(it[0].length > 140 ? it[0].slice(0, 140)+'…' : it[0])+'</p></a>'); }); }); if (AD.length) G.push(['الأذكار', AD]);
   var AY = AYAT.filter(function(a){ return hit(a[3].join(' ')) || hit(a[4]); }).slice(0, 6).map(function(a){ return '<div class="sri tx"><small>'+zAyRef(a)+'</small><p class="q">'+a[3].join(' ')+'</p><button type="button" class="zplay sply" data-zplay="'+a[5]+'" data-zn="'+(a[2]-a[1]+1)+'"><i class="tpi">'+TI.play+'</i><span class="tal">استمع</span></button></div>'; }); if (AY.length) G.push(['الآيات', AY]);
   var HD = AHAD.filter(function(h){ return hit(h[0]); }).slice(0, 6).map(function(h){ return '<div class="sri tx"><small>'+h[1]+'</small><p>'+h[0]+'</p></div>'; }); if (HD.length) G.push(['الأحاديث', HD]);
-  var AL = [{ h:'#/khutah/photos', t:'كورس على خطاه ﷺ صور وفيديو الرحلة الختامية' }].concat(PAST.concat(MORE).map(function(a){ return { h:'#/album/'+a.id, t:a.t+' '+(a.s || '') }; })).filter(function(a){ return hit(a.t); }).map(function(a){ return '<a class="sri" href="'+a.h+'"><span class="sic">'+I.pic+'</span><b>'+e(a.t)+'</b><em>‹</em></a>'; }); if (AL.length) G.push(['الذكريات', AL]);
+  var AL = [{ h:'#/khutah/photos', t:'كورس على خطاه ﷺ صور وفيديو' }, { h:'#/khutah/trip', t:'الرحلة الختامية فبهداهم اقتده تغطية' }].concat(PAST.concat(MORE).map(function(a){ return { h:'#/album/'+a.id, t:a.t+' '+(a.s || '') }; })).filter(function(a){ return hit(a.t); }).map(function(a){ return '<a class="sri" href="'+a.h+'"><span class="sic">'+I.pic+'</span><b>'+e(a.t)+'</b><em>‹</em></a>'; }); if (AL.length) G.push(['الذكريات', AL]);
   var VD = []; Object.keys(VIDEOS).forEach(function(k){ VIDEOS[k].items.forEach(function(v){ if (hit(v.t)) VD.push('<a class="sri" href="#/videos/'+k+'"><span class="sic">'+TI.film2+'</span><b>'+e(v.t)+'</b><em>‹</em></a>'); }); });
   zVids().forEach(function(v){ if (hit(v.t)) VD.push('<a class="sri" href="#/me/videos"><span class="sic">'+TI.film2+'</span><b>'+e(v.t)+'</b><em>‹</em></a>'); }); if (VD.length) G.push(['الفيديوهات', VD.slice(0, 8)]);
   box.innerHTML = G.length ? G.map(function(g){ return '<div class="srg"><div class="srh">'+g[0]+' <i>'+ar(g[1].length)+'</i></div>'+g[1].join('')+'</div>'; }).join('') : '<div class="snone">لا توجد نتائج لـ«'+e(q)+'» · جرّب كلمة أخرى</div>'; }
@@ -2555,9 +2558,9 @@ function potdPool(){ var L = []; PAST.concat(MORE).concat(COURSE.parts.map(funct
 function potd(){ var L = potdPool(); if (!L.length) return null; return L[((zDay() * 7919) % L.length + L.length) % L.length]; }
 function potdHTML(){ var p = potd(); if (!p) return ''; return '<button type="button" class="potd" data-potd><span class="pdim"><img src="'+p.m.src+'" alt="" loading="lazy" decoding="async"></span><span class="pdt"><small>📸 لقطة اليوم</small><b>'+e(p.a.t)+'</b><em>اضغط للعرض ‹</em></span></button>'; }
 document.addEventListener('click', function(ev){ if (!ev.target.closest || !ev.target.closest('[data-potd]')) return; var p = potd(); if (p) try { vwOpenList(p.a.items, p.i); } catch(_){ location.hash = '#/album/'+p.a.id; } });
-function galleryPage(){
+function galleryPage(){ actPing('mem');
   var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
-  var A = [{ h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'الأحدث', n:kh ? mediaCount(kh.items) : '' }]
+  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP) }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
     .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
     .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
   var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
@@ -3554,7 +3557,7 @@ function zVidLib(){ var P = zPin(), V = zVids().filter(function(v){ return v !==
   if (P) out.push({ v:P, tag:'اليوم' });
   for (var k = 0; k < n; k++){ var v = V[((d - k) % n + n) % n]; out.push({ v:v, tag: P ? '' : k === 0 ? 'اليوم' : k === 1 ? 'أمس' : '' }); }
   ((CFG && CFG.vids) || []).filter(function(v){ return v.arc; }).forEach(function(v){ out.push({ v:v, tag:'' }); }); return out; }
-function vidsPage(){ var L = zVidLib();
+function vidsPage(){ actPing('vid'); var L = zVidLib();
   return '<div class="page">'+ptop('film','صفحتي','الفيديوهات المفيدة', L.length ? ar(L.length)+' فيديو' : '')+'<section class="band" style="padding-top:16px"><div class="wrap">'+
     (L.length ? '<div class="vlib">'+L.map(function(x){ var k = 'v:'+x.v.y; return '<div class="zcard zvid"><div class="zhd"><span class="zic">'+TI.film2+'</span><b>'+e(x.v.t || 'فيديو مفيد')+'</b>'+(x.tag ? '<small class="vtag">'+x.tag+'</small>' : '')+'</div>'+zVBox(x.v)+zActs(k)+'</div>'; }).join('')+'</div>' : emptyBox('بننزل الفيديوهات قريباً بإذن الله'))+
   backMe()+'</div></section></div>'; }
@@ -3707,9 +3710,9 @@ function savedPage(){ var L = zSaved();
 
 /* ===================== الأوسمة (محلية بتلفون الشخص) ===================== */
 /* نشاط صفحتي للمشرفين (بالاسم اللي اختاره الشاب) */
-function actPing(k){ try { var w = meWho(); if (!w) return; var tm = actPing.t = actPing.t || {}; if (tm[k] && Date.now() - tm[k] < 3000) return; tm[k] = Date.now();
+function actPing(k){ try { var w = meWho(); if (!w) return; var tm = actPing.t = actPing.t || {}; if (tm[k] && Date.now() - tm[k] < (/^(mem|srch|vid)$/.test(k) ? 6e5 : 3000)) return; tm[k] = Date.now();
   if (k === 'open'){ var d = kwDate(); if (store('actOpen') === d) return; store('actOpen', d); }
-  fetch(PUSH.api+'act', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ t:chTok(), n:w.n, r:w.role || '', k:k }), keepalive:true }).catch(function(){}); } catch(_){} }
+  fetch(PUSH.api+'act', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ t:chTok(), n:w.n, r:w.role || '', k:k, pwa: isStandalone() ? 1 : 0, pu: store('pushOn') ? 1 : 0 }), keepalive:true }).catch(function(){}); } catch(_){} }
 function adkMark(k){ actPing('adk'); var L = store('adkLog') || { n:{}, p:{}, d:{} }, pd = adkPeriod(k); if (L.p[k] === pd) return; L.p[k] = pd; L.n[k] = (L.n[k] || 0) + 1;
   var day = tkDay(); L.d[day] = L.d[day] || {}; L.d[day][k] = 1; Object.keys(L.d).sort(function(a,b){ return tkTs(b) - tkTs(a); }).slice(30).forEach(function(x){ delete L.d[x]; }); store('adkLog', L); setTimeout(function(){ bdgCheck(1); }, 400); }
 TI.medal = SV('<circle cx="12" cy="15" r="6"/><path d="M8.5 10.2 6 3h4l2 4 2-4h4l-2.5 7.2"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2L12 17l-1.8 1 .35-2L9.1 14.6l2-.3z" fill="currentColor" stroke="none"/>');
@@ -4271,7 +4274,10 @@ function sugShowReplies(w){ var box = w.querySelector('#sgRep'); if (!box) retur
 (function(){ try { var v = store('vid'); if (!v){ v = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^a-z0-9]/g, ''); store('vid', v); }
   var d = new Date(Date.now() + 3*3600e3).toISOString().slice(0, 10); if (store('vday') === d) return;
   setTimeout(function(){ fetch(PUSH.api + 'visit', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ v:v, pwa: isStandalone() ? 1 : 0 }) }).then(function(r){ if (r.ok) store('vday', d); }).catch(function(){}); }, 1500); } catch(_){} })();
+var NTO = /[?&]nt=1/.test(location.search);
 window.addEventListener('load', function(){ cfgLoad(); sugEP();
+  if (NTO){ actPing('ntf'); if (!/[?&](sug|slt)=1/.test(location.search)) try { history.replaceState(null, '', location.pathname + location.hash); } catch(_){} }
+  setTimeout(function(){ actPing('open'); }, 2000);
   if (/[?&]sug=1/.test(location.search)){ try { history.replaceState(null, '', location.pathname + location.hash); } catch(_){} setTimeout(sugOpen, 600); }
   else setTimeout(function(){ sugFetch(); }, 2500); });
 function sugOpen(){
