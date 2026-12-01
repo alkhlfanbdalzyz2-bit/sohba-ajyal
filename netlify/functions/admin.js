@@ -7,6 +7,7 @@ const { broadcast } = require('../lib/broadcast');
 const CH = require('../lib/chal');
 const AP = require('../lib/adminpush');
 const MD = require('../lib/media');
+const PL = require('../lib/poll');
 const H = 'ec8ba1457c7f0046ac9afbcde66cbf4bd48ad3f102e254bcaf38f86010264a0b';
 const URLOK = u => /^\.\/(\?sug=1)?(#\/[\w\/-]*)?$/.test(u);
 const kd = off => new Date(Date.now() + 3 * 3600e3 - off * 864e5).toISOString().slice(0, 10);
@@ -50,7 +51,8 @@ async function data(event){
       const m = actM[dev] = actM[dev] || { n: o.n, r: o.r || '', days: 0, k: {}, last: 0 }; m.days++; if (o.at > m.last){ m.last = o.at; m.n = o.n; m.r = o.r || ''; }
       Object.keys(o.k || {}).forEach(x => m.k[x] = (m.k[x] || 0) + o.k[x]); } }
   const active = Object.values(actM).map(m => Object.assign(m, { sc: m.days * 10 + Object.values(m.k).reduce((a, b) => a + b, 0) })).sort((a, b) => b.sc - a.sc);
-  return { active, media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
+  let poll = null; try { const p = await PL.cur(ps); poll = { cur: p ? Object.assign({}, p, { c: await PL.counts(ps, p) }) : null, hist: (await ps.get('poll-hist', { type: 'json' })) || [] }; } catch(_){}
+  return { poll, active, media: mx, vk, admN, chal, stats: { today: daily[29][1], week: week.size, all, subs }, daily, hours, pages, clicks, rem, remlog, items, trash, log, sched, cfg };
 }
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: CORS, body: '' };
@@ -139,6 +141,12 @@ exports.handler = async (event) => {
     if (a === 'vid-mv') { const i = V.findIndex(v => v.y === String(b.y || '')), j = i + (b.dir > 0 ? 1 : -1); if (i < 0 || j < 0 || j >= V.length) return J({}, 400); [V[i], V[j]] = [V[j], V[i]]; }
     await ps.setJSON('site-cfg', c); return J({ ok: true, vids: V });
   }
+  if (a === 'poll-set') { // تصويت جديد (يوقف القديم)
+    const q = String(b.q || '').trim().slice(0, 120), opts = (Array.isArray(b.opts) ? b.opts : []).map(x => String(x || '').trim().slice(0, 40)).filter(Boolean).slice(0, 4);
+    if (q.length < 3 || opts.length < 2) return J({ err: 'bad' }, 400);
+    const old = await PL.cur(ps); if (old){ const H = (await ps.get('poll-hist', { type: 'json' })) || []; H.unshift(Object.assign({}, old, { on: 0, c: await PL.counts(ps, old) })); await ps.setJSON('poll-hist', H.slice(0, 10)); }
+    const p = { id: Date.now().toString(36), q, opts, on: 1, at: Date.now() }; await ps.setJSON('poll-cur', p); return J({ ok: true, poll: p }); }
+  if (a === 'poll-on') { const p = await PL.cur(ps); if (!p) return J({}, 404); p.on = b.on ? 1 : 0; await ps.setJSON('poll-cur', p); return J({ ok: true }); }
   if (a === 'cfg') {
     const c = (await ps.get('site-cfg', { type: 'json' })) || {};
     if ('banner' in b) { const t = String(b.banner || '').trim().slice(0, 140); if (t) c.banner = { t, tone: b.tone === 'warn' ? 'warn' : 'info', at: Date.now() }; else delete c.banner; }

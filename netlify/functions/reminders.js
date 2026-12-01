@@ -17,6 +17,8 @@ async function seedVids(ps, day){ const c = (await ps.get('site-cfg', { type: 'j
   // شريط تنبيه ينحط مرة وحدة (بعدها يتحكم فيه بو عمر من اللوحة)
   const BANS = [{ id: 'ban-fbh', t: '🎥 جاري رفع تغطية رحلة «فبهداهم اقتده» 🔥 ترقّبوها قريب!' }, { id: 'ban-fbh2', t: '🎥 جاري رفع تغطية رحلة «فبهداهم اقتده» 🔥' }];
   c.seeded = c.seeded || []; for (const b of BANS){ if (!c.seeded.includes(b.id)){ c.banner = { t: b.t, tone: 'info', at: Date.now() }; c.seeded.push(b.id); ch = true; } }
+  if (!c.seeded.includes('poll-notif')){ c.seeded.push('poll-notif'); ch = true;
+    if (!(await ps.get('poll-cur'))) await ps.setJSON('poll-cur', { id: 'notif1201', q: 'شرايك بالإشعارات؟', opts: ['🔥 مفيدة وأبي أكثر', '👍 زينة جذي', '😅 كثيرة شوي', '🔕 مزعجة'], on: 1, at: Date.now() }); }
   if (ch) await ps.setJSON('site-cfg', c);
   PINV = V.find(x => x.d === day && !x.arc) || null; }
 // تذكير الصلوات (وقت الأذان) — نص يتغيّر كل يوم
@@ -39,6 +41,7 @@ const R = {
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
 const ONCE = [ // تذكير الورد: نسخة اليوم للتأكد إنه شغال (والتذكير اليومي يبدأ من باجر ١١ الصبح)
+  { id: 'poll-ann-1201', date: '2026-12-01', h: 19.5, title: '📊 نبي رأيك!', body: 'الإشعارات مفيدة لك ولا كثيرة؟ صوّت بضغطة وحدة 🤍', url: './#/' },
   { id: 'slt-ann-1201', date: '2026-12-01', h: 18, title: '🕌 ميزة جديدة: تذكير الصلوات', body: 'تبي يوصلك تنبيه وقت أذان كل صلاة؟ شغّله من صفحتي ← الإشعارات، واختار الصلوات اللي تبيها 🤍', url: './#/me/rem' },
   { id: 'rain-1201', date: '2026-12-01', h: 16.5, title: '🌧️ اللهم صيّباً نافعاً', body: 'كان ﷺ إذا رأى المطر قال: «اللهم صيّباً نافعاً» 🤍 قولها، وادعُ بما تحب، فالدعاء وقت المطر مستجاب', url: './' },
   { id: 'fbh-cov-1201', date: '2026-12-01', h: 11.5, title: '🎥 تغطية «فبهداهم اقتده» 🔥', body: 'جاري رفع تغطية الرحلة الختامية ترقبوا🔥', url: './' },

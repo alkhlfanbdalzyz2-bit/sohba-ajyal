@@ -1875,6 +1875,17 @@ html{touch-action:pan-x pan-y}
 .slp.on{background:linear-gradient(135deg,#3ecf8e,#159a6b);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(21,154,107,.35)}.slp.on small{color:rgba(255,255,255,.85)}
 .slp:active{transform:scale(.94)}
 .slw.flash{animation:slFl 1.6s ease 2}@keyframes slFl{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(62,207,142,.55),0 0 30px rgba(62,207,142,.35)}}
+.pl{margin:12px 0 0;padding:14px;border-radius:22px;background:radial-gradient(90% 80% at 100% 0,rgba(247,148,29,.16),transparent 60%),var(--card);border:1.5px solid rgba(247,148,29,.35);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.pl.inb{margin:0 0 14px}
+.plh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.plh b{flex:1;font-size:16px;font-family:var(--disp)}.plh small{font-size:11.5px;color:var(--t3);font-weight:700}
+.pli{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#ffb347,#f26a21);font-size:17px}
+.plo{display:grid;gap:7px}
+.plb{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;text-align:start;cursor:pointer;transition:transform .15s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.plb:active{transform:scale(.97)}
+.plb>span,.plb>em{position:relative}.plb>span{flex:1}.plb>em{font-style:normal;font-weight:900;font-size:13.5px;color:var(--or)}
+.plb>i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,rgba(247,148,29,.16),rgba(247,148,29,.3));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pl.done .plb{cursor:default}.plb.me{border-color:var(--or)}.plb.me>i{background:linear-gradient(90deg,rgba(247,148,29,.35),rgba(242,106,33,.55))}
+.plsug{display:block;width:100%;margin-top:10px;padding:11px;border-radius:14px;border:1px dashed rgba(247,148,29,.5);background:none;color:var(--or);font:inherit;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -2107,6 +2118,7 @@ function home(){
     '<div class="tags"><span>قرآني</span><span>تربوي</span><span>ترفيهي</span></div>'+
     '<figure class="grp"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"></figure></div></section>'+
   '<div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
+  '<div id="pollSlot" class="wrap">'+pollHome()+'</div>'+
   '<div class="wrap sugtop">'+sugBig()+'</div>'+
   '<div id="pushSlot" class="wrap"></div>'+
   tempBlock()+jumBlock()+
@@ -2710,6 +2722,7 @@ var CFG = {}, PROG0 = JSON.parse(JSON.stringify(PROG));
 function cfgBanner(){ var b = CFG.banner; if (!b || !b.t) return ''; return '<div class="cban '+(b.tone === 'warn' ? 'warn' : '')+'"><span class="cbi">'+(b.tone === 'warn' ? TI.alert : TI.mega)+'</span><p>'+e(b.t)+'</p></div>'; }
 function cfgApply(){ PROG = JSON.parse(JSON.stringify(PROG0)); var p = CFG.prog; if (p){ ['date','arrive','end','place','note'].forEach(function(k){ if (p[k]) PROG[k] = p[k]; }); }
   var bn = document.getElementById('cfgBan'); if (bn) bn.innerHTML = cfgBanner();
+  var ps = document.getElementById('pollSlot'); if (ps && !ps.querySelector('.pl.done')) ps.innerHTML = pollHome();
   var cd = document.getElementById('cdn'); if (cd){ cd.outerHTML = meetBlock(); var n = document.getElementById('cdn'); if (n) n.classList.add('in'); meetStart(); } }
 function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
  if (JSON.stringify(CFG.media || null) !== was){ mediaMerge(CFG.media); var h = location.hash; if (h === '' || h === '#/' || /^#\/(album|memories|khutah)/.test(h)){ var y = window.scrollY; routeNow(); window.scrollTo(0, y); } } }).catch(function(){}); }
@@ -2814,6 +2827,26 @@ function nwEmpty(){ var h = document.querySelector('#nsh .nwh'), l = document.qu
 function nwAgo(t){ var m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'قبل '+ar(Math.max(1, m))+' د' : m < 1440 ? 'قبل '+ar(Math.round(m/60))+' س' : m < 2880 ? 'أمس' : 'قبل '+ar(Math.round(m/1440))+' أيام'; }
 var BELLX = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/><path d="M3 3l18 18"/></svg>';
 var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/></svg>';
+/* ===================== التصويت (بدون اسم) ===================== */
+var PLC = {};
+function pollMy(){ var o = store('pv'); return o && typeof o === 'object' ? o : {}; }
+function pollHome(){ var P = (CFG || {}).poll; if (!P || pollMy()[P.id] != null) return ''; return pollBox(0); }
+function pollBox(inBell){ var P = (CFG || {}).poll; if (!P) return ''; var my = pollMy()[P.id], c = PLC[P.id], done = my != null;
+  if (done && !c){ pollFetch(P.id); }
+  var tot = c ? c.reduce(function(a, b){ return a + b; }, 0) : 0;
+  return '<div class="pl'+(done ? ' done' : '')+(inBell ? ' inb' : '')+'" data-plid="'+P.id+'"><div class="plh"><span class="pli">📊</span><b>'+e(P.q)+'</b>'+(done ? '<small>'+(c ? ar(tot)+' صوت' : '…')+'</small>' : '<small>بضغطة وحدة · بدون اسم</small>')+'</div><div class="plo">'+
+    P.opts.map(function(o, i){ var pc = c && tot ? Math.round(c[i] / tot * 100) : 0;
+      return '<button type="button" class="plb'+(my === i ? ' me' : '')+'" data-plv="'+i+'">'+(done ? '<i style="width:'+pc+'%"></i>' : '')+'<span>'+e(o)+'</span>'+(done ? '<em>'+(c ? ar(pc)+'٪' : '')+(my === i ? ' ✓' : '')+'</em>' : '')+'</button>'; }).join('')+'</div>'+
+    (done ? '<button type="button" class="plsug" data-plsug>✍️ عندك اقتراح؟ اكتبه لنا</button>' : '')+'</div>'; }
+function pollPaint(){ Array.prototype.forEach.call(document.querySelectorAll('.pl[data-plid]'), function(x){ var t = document.createElement('div'); t.innerHTML = pollBox(x.classList.contains('inb') ? 1 : 0); var n = t.firstChild; if (n){ n.classList.remove('rv'); x.replaceWith(n); } }); }
+function pollFetch(id){ if (PLC['_f' + id]) return; PLC['_f' + id] = 1; fetch(PUSH.api + 'poll?t=' + encodeURIComponent(sugTok()), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(d){ if (d.poll && d.poll.id === id && d.c){ PLC[id] = d.c; if (d.my != null){ var o = pollMy(); o[id] = d.my; store('pv', o); } pollPaint(); } }).catch(function(){}).then(function(){ PLC['_f' + id] = 0; }); }
+document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
+  var b = t.closest('[data-plv]'); if (b){ var w = b.closest('.pl'), id = w.getAttribute('data-plid'), i = +b.getAttribute('data-plv'), o = pollMy(); if (o[id] === i) return;
+    o[id] = i; store('pv', o); try { navigator.vibrate && navigator.vibrate(12); } catch(_){}
+    fetch(PUSH.api + 'poll', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ t: sugTok(), id: id, i: i }) }).then(function(r){ return r.json(); }).then(function(d){ if (d.c){ PLC[id] = d.c; pollPaint(); tkToast('🤍 شكراً على رأيك'); } else throw 0; })
+      .catch(function(){ var o2 = pollMy(); delete o2[id]; store('pv', o2); pollPaint(); tkToast('ما انحفظ صوتك، جرّب مرة ثانية'); });
+    pollPaint(); return; }
+  if (t.closest('[data-plsug]')){ var nb = document.getElementById('nsh'); if (nb){ nb.classList.remove('on'); setTimeout(function(){ nb.remove(); }, 250); } sugOpen(); setTimeout(function(){ var ta = document.getElementById('sgT'); if (ta) ta.placeholder = 'شنو الإشعار اللي تبيه أو ما تبيه؟ أو أي فكرة…'; }, 80); } });
 function bellOpen(){
   var st = pushState(), card;
   if (st === 'on') card = '';
@@ -2824,7 +2857,7 @@ function bellOpen(){
   var w = document.createElement('div'); w.className = 'nsh'; w.id = 'nsh';
   var N = nwList(), seen = +store('nwSeen') || 0, nu = nwUnread(), A = nwAll(); if (A[0]) store('nwSeen', Math.max(seen, A[0].at)); bellSync(); ibSync();
   var list = N.length ? '<div class="nwh"><span>الإشعارات'+(nu ? '<i>'+ar(nu)+' جديد</i>' : '')+'</span><button type="button" data-nwall>مسح الكل</button></div><div class="nwl">'+N.map(function(x){ var u = (x.u || '').replace(/^\.\//, ''); return '<div class="nww" data-at="'+x.at+'"><a class="nwi'+(x.at > seen ? ' new' : '')+'" href="'+(u.indexOf('#') > -1 ? u.slice(u.indexOf('#')) : '#/')+'" data-nshx><b>'+e(x.t)+'</b>'+(x.b ? '<span>'+e(x.b)+'</span>' : '')+'<small>'+nwAgo(x.at)+'</small></a><button type="button" class="nwd" data-nwd aria-label="مسح">✕</button></div>'; }).join('')+'</div>' : '<div class="nwe">📭 ما في إشعارات… أي جديد بيوصلك هني</div>';
-  w.innerHTML = '<div class="nsc" role="dialog" aria-label="الإشعارات"><span class="ngr"></span>'+card+list+'<button type="button" class="nx" data-nshx>إغلاق</button></div>';
+  w.innerHTML = '<div class="nsc" role="dialog" aria-label="الإشعارات"><span class="ngr"></span>'+card+pollBox(1)+list+'<button type="button" class="nx" data-nshx>إغلاق</button></div>';
   document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); });
 }
 /* تثبيت الصفحة اللي ورا النافذة (آيفون يتجاهل overflow:hidden) */
