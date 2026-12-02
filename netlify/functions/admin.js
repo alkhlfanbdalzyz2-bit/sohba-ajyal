@@ -153,6 +153,8 @@ exports.handler = async (event) => {
   if (a === 'poll-on') { const p = await PL.cur(ps); if (!p) return J({}, 404); p.on = b.on ? 1 : 0; await ps.setJSON('poll-cur', p); return J({ ok: true }); }
   if (a === 'cfg') {
     const c = (await ps.get('site-cfg', { type: 'json' })) || {};
+    if (b.tx && typeof b.tx === 'object'){ const T = c.tx || {}; ['heroP','crsT','crsS','chT','chS','moreT','moreS'].forEach(k => { if (k in b.tx){ const v = String(b.tx[k] || '').trim().slice(0, 140); if (v) T[k] = v; else delete T[k]; } }); c.tx = T; }
+    if (b.hide && typeof b.hide === 'object'){ const H = c.hide || {}; ['srch','about','more'].forEach(k => { if (k in b.hide){ if (b.hide[k]) H[k] = 1; else delete H[k]; } }); c.hide = H; }
     if ('banner' in b) { const t = String(b.banner || '').trim().slice(0, 140); if (t) c.banner = { t, tone: b.tone === 'warn' ? 'warn' : 'info', at: Date.now() }; else delete c.banner; }
     if ('prog' in b) { const p = b.prog;
       if (p && typeof p === 'object') { const tm = x => /^\d{2}:\d{2}$/.test(x || '') ? x : undefined;

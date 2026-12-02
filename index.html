@@ -2466,18 +2466,18 @@ function library(parts, hs){
 function home(){
   return '<div class="page">'+
   '<section class="hc"><span class="hcbg" style="background-image:url(assets/hero.webp)"></span><span class="hcsh"></span>'+
-    '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>نحو بناء جيل صالح بنفسه، مُصلح لغيره</p>'+
+    '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>'+TX('heroP', 'نحو بناء جيل صالح بنفسه، مُصلح لغيره')+'</p>'+
     '<figure class="hcph"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"><span class="hcgl"></span></figure>'+
     '<span class="hxt"><i>قرآني</i><i>تربوي</i><i>ترفيهي</i></span></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
-  '<div class="hxbody"><div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div><div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
+  '<div class="hxbody">'+(HID('srch') ? '' : '<div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div>')+'<div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
   '<div id="pushSlot" class="wrap"></div>'+tempBlock()+jumBlock()+
   (PROG_OFF ? '' : '<section class="band"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+
   (courseOn() ? '<section class="band"><div class="wrap">'+courseBlock()+'</div></section>' : '')+
   '<section class="band"><div class="wrap">'+bento()+'<div id="pollSlot">'+pollHome()+'</div></div></section>'+
-  '<section class="band" id="about"><div class="wrap">'+orh('من نحن')+
+  (HID('about') ? '' : '<section class="band" id="about"><div class="wrap">'+orh('من نحن')+
     '<div class="mission frame rv"><span class="lbl">رسالتنا</span><h2>نحو بناء جيل <em>صالح بنفسه</em><br>مُصلح لغيره</h2>'+
     '<div class="tags"><span>قرآني</span><span>تربوي</span><span>ترفيهي</span></div><p>للشباب من ١٤ إلى ١٧ سنة · القرين</p></div>'+
-  '</div></section></div></div>';
+  '</div></section>')+'</div></div>';
 }
 function ptop(icon, small, title, p, img){
   return '<section class="ptop px"><span class="pxg"></span><div class="wrap"><span class="pi">'+(img?'<img loading="lazy" decoding="async" src="'+img+'" alt="">':(I[icon] || TI[icon] || ''))+'</span><div class="pxt"><small>'+small+'</small><h1>'+title+'</h1>'+(p?'<p>'+p+'</p>':'')+'</div></div><i class="pxl"></i></section>';
@@ -2498,7 +2498,7 @@ function albumPage(id){ actPing('mem');
   var a = albumById(id); if (!a) return null;
   var sub = a.items.length ? mediaCount(a.items) : a.s;
   return '<div class="page">'+ptop(a.icon, a.course ? 'كورس على خطاه ﷺ' : 'الذكريات', a.t, sub)+
-    '<section class="band" style="padding-top:16px"><div class="wrap">'+(a.more ? '<div class="almore"><span>🎥</span><div><b>ترقّبوا التغطية كاملة</b><small>نضيف المزيد من الصور والفيديوهات قريبًا إن شاء الله</small></div><i></i></div>' : '')+(a.items.length ? grid(a) : emptyBox())+homeBtn()+'</div></section></div>';
+    '<section class="band" style="padding-top:16px"><div class="wrap">'+(a.more && !HID('more') ? '<div class="almore"><span>🎥</span><div><b>'+TX('moreT', 'ترقّبوا التغطية كاملة')+'</b><small>'+TX('moreS', 'نضيف المزيد من الصور والفيديوهات قريبًا إن شاء الله')+'</small></div><i></i></div>' : '')+(a.items.length ? grid(a) : emptyBox())+homeBtn()+'</div></section></div>';
 }
 
 /* ===================== لوحة نقاط حلقة القرآن الكريم ===================== */
@@ -2559,7 +2559,7 @@ function coursePage(){
   if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+
     '<div class="kend rv"><span class="kendg"></span><div class="kendp"><img loading="lazy" decoding="async" src="'+COURSE.poster+'" alt="كورس على خطاه ﷺ"><span class="sheen"></span></div>'+
     '<span class="kendt"><i></i>انتهى الكورس</span><h2>انتهى كورس على خطاه <small>ﷺ</small></h2><p>شكرًا لكل من حضر وشارك وتنافس 🤍</p>'+
-    '<div class="kendn"><b>وترقّبوا الكورس القادم 🔥</b><span>سنُعلمكم فور فتح التسجيل إن شاء الله</span></div>'+
+    '<div class="kendn"><b>'+TX('crsT', 'وترقّبوا الكورس القادم 🔥')+'</b><span>'+TX('crsS', 'سنُعلمكم فور فتح التسجيل إن شاء الله')+'</span></div>'+
     '<a class="kendm" href="#/khutah/photos"><span>📸</span><span><b>صور وفيديوهات الكورس</b><small>موجودة في الذكريات</small></span><em>‹</em></a>'+
     '<a class="kendm" href="#/khutah/trip"><span>🎥</span><span><b>الرحلة الختامية «فبهداهم اقتده»</b><small>تغطية الرحلة بالفيديو</small></span><em>‹</em></a></div>'+
     homeBtn()+'</div></section></div>';
@@ -2593,7 +2593,7 @@ function potdHTML(){ var p = potd(); if (!p) return ''; return '<button type="bu
 document.addEventListener('click', function(ev){ if (!ev.target.closest || !ev.target.closest('[data-potd]')) return; var p = potd(); if (p) try { vwOpenList(p.a.items, p.i); } catch(_){ location.hash = '#/album/'+p.a.id; } });
 function galleryPage(){ actPing('mem');
   var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
-  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP)+' · والمزيد قريبًا' }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
+  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP)+(HID('more') ? '' : ' · والمزيد قريبًا') }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
     .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
     .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
   var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
@@ -3110,7 +3110,9 @@ function cfgApply(){ PROG = JSON.parse(JSON.stringify(PROG0)); var p = CFG.prog;
   var ps = document.getElementById('pollSlot'); if (ps && !ps.querySelector('.pl.done')) ps.innerHTML = pollHome();
   var zs = document.getElementById('zadSlot'); if (zs && !zs.querySelector('.zlv') && zVid()) zs.innerHTML = zadLux();
   var cd = document.getElementById('cdn'); if (cd){ cd.outerHTML = meetBlock(); var n = document.getElementById('cdn'); if (n) n.classList.add('in'); meetStart(); } }
-function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
+function TX(k, d){ var t = CFG && CFG.tx && CFG.tx[k]; return t ? e(t) : d; }
+function HID(k){ return !!(CFG && CFG.hide && CFG.hide[k]); }
+function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null), wasT = JSON.stringify([(CFG || {}).tx || null, (CFG || {}).hide || null]); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); if (JSON.stringify([CFG.tx || null, CFG.hide || null]) !== wasT && /^#\/?(challenge|khutah(\/trip)?)?\/?$/.test(location.hash || '#/')){ var yt = window.scrollY; routeNow(); window.scrollTo(0, yt); } if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
  if (JSON.stringify(CFG.media || null) !== was){ mediaMerge(CFG.media); var h = location.hash; if (h === '' || h === '#/' || /^#\/(album|memories|khutah)/.test(h)){ var y = window.scrollY; routeNow(); window.scrollTo(0, y); } } }).catch(function(){}); }
 /* صور اللوحة: تنضاف للألبومات بدون نشر (ترتيبها حسب وقت التصوير) */
 function mStrip(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i].dyn) a.splice(i, 1); }
@@ -3899,7 +3901,7 @@ function chThanks(d){ var c = d.c, st = d.st, L = d.list.filter(function(x){ ret
     '<div class="cths"><div><b>'+ar(L.length)+'</b><small>رجال شاركونا</small></div></div>'+
     '<div class="ctd">'+chDate(st.days[0])+' ← '+chDate(st.days[st.days.length-1])+'</div></div>'+
     (L.length ? '<div class="cto"><div class="ctgh">🤍 شكرًا للرجال الذين شاركونا</div><div class="ctol">'+L.map(function(x){ return '<span><b>'+e(x.n)+'</b></span>'; }).join('')+'</div></div>' : '')+
-    '<div class="ctn"><span class="ctnq">؟</span><div><small>قريبًا إن شاء الله</small><b>ترقّبوا التحدي القادم 🔥</b><p>منافسة جديدة على الخير… استعدّوا</p></div></div>'; }
+    '<div class="ctn"><span class="ctnq">؟</span><div><small>قريبًا إن شاء الله</small><b>'+TX('chT', 'ترقّبوا التحدي القادم 🔥')+'</b><p>'+TX('chS', 'منافسة جديدة على الخير… استعدّوا')+'</p></div></div>'; }
 function chTable(d){ var st = d.st, L = chRank(d.list);
   return L.length ? '<div class="cxls">'+L.map(function(x){ return '<div class="cxr'+(x.me ? ' me' : '')+(x.r <= 3 && x.d.length ? ' t'+x.r : '')+'"><span class="cxrk">'+ar(x.r)+'</span><div class="cxn"><b>'+e(x.n)+(x.me ? ' <em>أنت</em>' : '')+'</b><span class="cxdots">'+st.days.map(function(k, i){
       var ok = x.d.indexOf(k) >= 0, cls = ok ? 'ok' : (st.ended || i < st.idx || (i === st.idx && !st.open && !ok && new Date(Date.now()+3*3600e3).getUTCHours() >= 12)) ? 'no' : i === st.idx ? 'td' : '';
