@@ -58,6 +58,7 @@ input[type=file]{display:none!important}
 .strip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:8px}.strip i{height:8px;border-radius:3px;background:#ffffff14}.strip i.on{background:var(--g)}
 .ppk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ppk span{font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--c2);color:var(--m)}
 .tgl{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:8px;padding:13px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--m);font:inherit;font-size:14px}.tgl b{font-size:12.5px;padding:4px 10px;border-radius:99px;background:#ffffff14}.tgl.on{color:#fff}.tgl.on b{background:var(--ok);color:#04220f}
+.evr{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--ln)}.evr div{flex:1;min-width:0}.evr b{display:block;font-size:14.5px}.evr small{color:var(--m);font-size:12px}.evr .btn{padding:7px 10px;font-size:12.5px}
 </style></head><body>
 <header><div class="hd"><div><h1>🎛️ لوحة التحكم</h1><small>صحبة أجيال · كل شي هني بدون نشر · <button class="out" id="lo">خروج</button></small></div><button class="rf" id="rf">↻ تحديث</button></div>
 <nav id="nav"><button data-s="home" class="on">📊 الرئيسية</button><button data-s="ppl">👥 الشباب</button><button data-s="sug">📮 الاقتراحات</button><button data-s="push">🔔 الإشعارات</button><button data-s="stats">📈 الإحصائيات</button><button data-s="media">🖼️ الصور</button><button data-s="chal">🏆 التحدي</button><button data-s="site">⚙️ الموقع</button></nav></header>
@@ -212,6 +213,24 @@ function pollCard(){var P=D.poll||{},c=P.cur,H=P.hist||[];
  (H.length?'<details style="margin-top:10px"><summary>🗂️ التصويتات السابقة ('+ar(H.length)+')</summary>'+H.map(function(h){return'<div style="margin-top:10px"><div class="plq">'+esc(h.q)+'</div>'+plBars(h.opts,h.c)+'</div>'}).join('')+'</details>':'')+'</div>'}
 var TXF=[['heroP','🏠 الرئيسية · الجملة تحت «صحبة أجيال القرآن»','نحو بناء جيل صالح بنفسه، مُصلح لغيره'],['crsT','📚 الكورس · العنوان بعد ما ينتهي','وترقّبوا الكورس القادم 🔥'],['crsS','📚 الكورس · السطر اللي تحته','سنُعلمكم فور فتح التسجيل إن شاء الله'],['chT','🏆 التحدي · العنوان لما ما فيه تحدي','ترقّبوا التحدي القادم 🔥'],['chS','🏆 التحدي · السطر اللي تحته','منافسة جديدة على الخير… استعدّوا'],['moreT','🎥 ألبوم الرحلة الختامية · العنوان فوق الصور','ترقّبوا التغطية كاملة'],['moreS','🎥 ألبوم الرحلة الختامية · السطر اللي تحته','نضيف المزيد من الصور والفيديوهات قريبًا إن شاء الله']];
 var HDF=[['srch','🔍 مربع البحث بالرئيسية'],['about','ℹ️ قسم «من نحن» بالرئيسية'],['more','🎥 بطاقة «ترقّبوا التغطية» بألبوم الرحلة']];
+var PINT=[['#/khutah/trip','🎥','الرحلة الختامية «فبهداهم اقتده»','تغطية الرحلة بالفيديو'],['#/memories','🖼️','الذكريات','ألبومات الصحبة'],['#/challenge','🏆','التحدي الأسبوعي','نتنافس على الخير'],['#/calendar','📅','التقويم','مواعيد الصحبة القادمة'],['#/me/videos','🎬','الفيديوهات المفيدة','دروس ومقاطع نافعة'],['#/khutah','📚','كورس على خطاه ﷺ','']];
+function pinCard(){var p=D.cfg.pin||{},on=!!p.t;
+ return '<div class="card"><h3>📌 مثبّت بالرئيسية</h3><div class="mut">بطاقة فخمة تطلع تحت مربع البحث، تودّي لأي صفحة تختارها'+(on?' · <b style="color:var(--ok)">شغّالة الحين</b>':'')+'</div>'+
+ '<label>اختر بسرعة</label><div class="tpls">'+PINT.map(function(x,i){return'<button class="chip" data-pint="'+i+'">'+x[1]+' '+x[2].split(' «')[0]+'</button>'}).join('')+'</div>'+
+ '<div class="row"><div style="width:70px"><label>إيموجي</label><input id="pi_e" maxlength="4" value="'+esc(p.e||'📌')+'"></div><div class="sp"><label>العنوان</label><input id="pi_t" maxlength="60" value="'+esc(p.t||'')+'" placeholder="مثال: تغطية الرحلة الختامية"></div></div>'+
+ '<label>سطر صغير تحته (اختياري)</label><input id="pi_s" maxlength="90" value="'+esc(p.s||'')+'">'+
+ '<label>يودّي على</label><input id="pi_h" value="'+esc(p.h||'#/khutah/trip')+'" dir="ltr" placeholder="#/memories أو رابط https">'+
+ '<label>ينشال بروحه بعد (اختياري)</label><input type="date" id="pi_u" value="'+esc(p.until||'')+'">'+
+ '<div class="row" style="margin-top:12px"><button class="btn sp" id="pisave">حفظ وتثبيت</button>'+(on?'<button class="btn dl" id="piclr">شيله</button>':'')+'</div></div>'}
+function evCard(){var E=(D.cfg.events||[]).slice(),td=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);E=E.filter(function(x){return x.date>=td});
+ return '<div class="card"><h3>📅 التقويم</h3><div class="mut">المواعيد تطلع للشباب بصفحة «التقويم»، والموعد الأقرب يطلع بالرئيسية. إذا فعّلت التذكير يوصلهم إشعار قبلها بيوم الساعة ٨ بالليل.</div>'+
+ (E.length?E.map(function(x){return'<div class="evr"><div><b>'+esc(x.t)+'</b><small>'+x.date+(x.time?' · '+x.time:'')+(x.place?' · '+esc(x.place):'')+(x.rem?' · 🔔':'')+'</small></div><button class="btn gh" data-eved="'+x.id+'">تعديل</button><button class="btn dl" data-evdel="'+x.id+'">حذف</button></div>'}).join(''):'<div class="empty">ما فيه مواعيد جاية</div>')+
+ '<h3 style="margin-top:16px;font-size:15px" id="ev_h">➕ موعد جديد</h3><input type="hidden" id="ev_id"><label>اسم الموعد</label><input id="ev_t" maxlength="60" placeholder="مثال: رحلة البر، برنامج الأربعاء">'+
+ '<div class="row"><div class="sp"><label>اليوم</label><input type="date" id="ev_d"></div><div style="width:120px"><label>الساعة</label><input type="time" id="ev_tm"></div></div>'+
+ '<label>المكان (اختياري)</label><input id="ev_p" maxlength="50"><label>ملاحظة (اختياري)</label><input id="ev_n" maxlength="140">'+
+ '<label>تذكير قبلها بيوم</label><div class="seg" id="ev_r"><button data-r="1" class="on">🔔 ذكّرهم</button><button data-r="0">بدون تذكير</button></div>'+
+ '<button class="btn big" id="evsave" style="margin-top:12px">حفظ الموعد</button></div>'}
+function wkCard(){return '<div class="card"><h3>📊 التقرير الأسبوعي</h3><div class="mut">كل جمعة الساعة ٨ بالليل يوصلك إشعار فيه: كم واحد دخل، الأنشط، الاقتراحات الجديدة، والغايبين. يوصل بس للأجهزة اللي مفعّلة إشعارات اللوحة.</div><button class="btn gh sp" id="wktest" style="margin-top:10px;width:100%">أرسل لي التقرير الحين (تجربة)</button></div>'}
 function txCard(){var T=D.cfg.tx||{},H=D.cfg.hide||{};
  return '<div class="card"><h3>📝 نصوص الموقع</h3><div class="mut">غيّر أي نص واضغط حفظ، ويتغير بالموقع خلال دقيقة. خلّه فاضي يرجع النص الأصلي.</div>'+
  TXF.map(function(f){return'<label>'+f[1]+'</label><input data-tx="'+f[0]+'" maxlength="140" value="'+esc(T[f[0]]||'')+'" placeholder="'+esc(f[2])+'">'}).join('')+
@@ -219,7 +238,7 @@ function txCard(){var T=D.cfg.tx||{},H=D.cfg.hide||{};
  '<div class="card"><h3>👁️ إظهار وإخفاء</h3><div class="mut">اضغط على أي واحد يتبدّل بين ظاهر ومخفي</div>'+
  HDF.map(function(f){var off=!!H[f[0]];return'<button class="tgl'+(off?'':' on')+'" data-hd="'+f[0]+'"><span>'+f[1]+'</span><b>'+(off?'مخفي':'ظاهر ✓')+'</b></button>'}).join('')+'</div>'}
 function vSite(){var b=D.cfg.banner||{},p=D.cfg.prog||{};
- return pollCard()+vidCard()+txCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
+ return pinCard()+evCard()+wkCard()+pollCard()+vidCard()+txCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
  '<div class="seg" id="btone"><button data-t="info" class="'+(b.tone!=='warn'?'on':'')+'">💙 عادي</button><button data-t="warn" class="'+(b.tone==='warn'?'on':'')+'">⚠️ مهم</button></div>'+
  '<div class="row" style="margin-top:10px"><button class="btn sp" id="bsave">حفظ ونشره</button>'+(b.t?'<button class="btn dl" id="bclr">شيله</button>':'')+'</div></div>'+
  '<div class="card"><h3>🕐 تعديل وقت البرنامج</h3><div class="mut">يغيّر الوقت والمكان بخانة البرنامج القادم بدون نشر. اتركه فاضي عشان يرجع للأصلي.</div>'+
@@ -235,6 +254,14 @@ function pv(){$('#pvt').textContent=$('#pt').value||'العنوان';$('#pvb').t
 function go(s){SEC=s;try{sessionStorage.setItem('sec',s)}catch(_){}render();scrollTo(0,0)}
 document.addEventListener('click',function(e){var t=e.target;
  var nb=t.closest('#nav button');if(nb){go(nb.dataset.s);return}
+ var pt=t.closest('[data-pint]');if(pt){var x=PINT[+pt.dataset.pint];$('#pi_h').value=x[0];$('#pi_e').value=x[1];$('#pi_t').value=x[2];$('#pi_s').value=x[3];return}
+ if(t.closest('#pisave')){if(!$('#pi_t').value.trim()){toast('اكتب العنوان');return}api({a:'cfg',pin:{t:$('#pi_t').value,s:$('#pi_s').value,e:$('#pi_e').value,h:$('#pi_h').value,until:$('#pi_u').value}}).then(function(){toast('📌 انثبت ✅ يطلع خلال دقيقة');return load()}).catch(function(){toast('صار خطأ')});return}
+ if(t.closest('#piclr')){api({a:'cfg',pin:null}).then(function(){toast('انشال ✅');return load()});return}
+ var er=t.closest('#ev_r button');if(er){Array.prototype.forEach.call(er.parentNode.children,function(c){c.classList.toggle('on',c===er)});return}
+ var ee=t.closest('[data-eved]');if(ee){var x=(D.cfg.events||[]).filter(function(v){return v.id===ee.dataset.eved})[0];if(!x)return;$('#ev_id').value=x.id;$('#ev_t').value=x.t;$('#ev_d').value=x.date;$('#ev_tm').value=x.time||'';$('#ev_p').value=x.place||'';$('#ev_n').value=x.note||'';Array.prototype.forEach.call($('#ev_r').children,function(c){c.classList.toggle('on',c.dataset.r===(x.rem?'1':'0'))});$('#ev_h').textContent='✏️ تعديل الموعد';$('#ev_t').scrollIntoView({block:'center'});return}
+ var ed=t.closest('[data-evdel]');if(ed){if(!ed.dataset.ok){ed.dataset.ok=1;ed.textContent='متأكد؟';return}api({a:'cfg',evDel:ed.dataset.evdel}).then(function(){toast('انحذف');return load()});return}
+ if(t.closest('#evsave')){if(!$('#ev_t').value.trim()){toast('اكتب اسم الموعد');return}if(!$('#ev_d').value){toast('اختار اليوم');return}api({a:'cfg',evAdd:{id:$('#ev_id').value,t:$('#ev_t').value,date:$('#ev_d').value,time:$('#ev_tm').value,place:$('#ev_p').value,note:$('#ev_n').value,rem:($('#ev_r .on')||{dataset:{}}).dataset.r==='1'?1:0}}).then(function(){toast('📅 انحفظ ✅');return load()}).catch(function(){toast('صار خطأ')});return}
+ if(t.closest('#wktest')){var wb=$('#wktest');wb.disabled=true;api({a:'wk-test'}).then(function(r){wb.disabled=false;toast(r.n?'وصلك ✅':'ما فيه جهاز مفعّل إشعارات اللوحة')}).catch(function(){wb.disabled=false;toast('صار خطأ')});return}
  if(t.closest('#txsave')){var tx={};Array.prototype.forEach.call(document.querySelectorAll('[data-tx]'),function(i){tx[i.dataset.tx]=i.value});api({a:'cfg',tx:tx}).then(function(){toast('انحفظ ✅ يتغير خلال دقيقة');return load()}).catch(function(){toast('صار خطأ')});return}
  var hd=t.closest('[data-hd]');if(hd){var o={};o[hd.dataset.hd]=hd.classList.contains('on')?1:0;hd.disabled=true;api({a:'cfg',hide:o}).then(function(){toast(o[hd.dataset.hd]?'انخفى ✅':'رجع ظاهر ✅');return load()}).catch(function(){hd.disabled=false;toast('صار خطأ')});return}
  var pf=t.closest('[data-pf]');if(pf){PF=pf.dataset.pf;render();return}
