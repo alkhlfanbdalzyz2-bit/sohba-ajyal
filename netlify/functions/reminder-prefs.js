@@ -13,7 +13,7 @@ exports.handler = async (event) => {
     // أوقات يختارها الشخص (دقايق من نص الليل بتوقيت الكويت) — اللي ما يختاره يرجع للافتراضي
     const t = {}; TKEYS.forEach(x => { const v = b.t && b.t[x]; if (typeof v === 'string' && /^\d{1,2}:\d{2}$/.test(v)){ const [hh, mm] = v.split(':').map(Number); if (hh < 24 && mm < 60) t[x] = hh * 60 + mm; } });
     const old = (await s.get('pref/' + k, { type: 'json' })) || {}, keepT = b.t === undefined ? (old.t || {}) : t;
-    const rec = Object.assign({ v: 2, k: KEYS }, p); if (Object.keys(keepT).length) rec.t = keepT;
+    const rec = Object.assign({ v: 2, k: KEYS }, p, { slv: 1 }); if (Object.keys(keepT).length) rec.t = keepT;
     await s.setJSON('pref/' + k, rec); // v:2 = الشخص اختار بنفسه
     try { const ix = (await s.get('pref-t', { type: 'json' })) || {}; if (Object.keys(keepT).length) ix[k] = keepT; else delete ix[k]; await s.setJSON('pref-t', ix); } catch(_){}
     return J(200, { ok: true, p, t: keepT });
