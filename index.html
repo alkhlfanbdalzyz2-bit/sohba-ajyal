@@ -166,7 +166,7 @@ function mUpload(files){var al=MSEL;files=Array.prototype.slice.call(files,0,40)
  var one=function(i){if(i>=MQ.length){toast('✅ انرفعت '+ar(ok)+' من '+ar(MQ.length));setTimeout(function(){MQ=[];load()},400);return}var q=MQ[i],f=q.f;q.st='يجهّز…';render();
   f.arrayBuffer().then(function(buf){var at=exifAt(buf)||f.lastModified||Date.now();return mDecode(f).then(function(d){var F=mScale(d,1800,.84),T=mScale(d,480,.72);URL.revokeObjectURL(d.u);q.st='يرفع…';render();return api({a:'m-up',alb:al,full:F.b64,th:T.b64,at:at,w:F.w,h:F.h})})})
   .then(function(){ok++;q.st='✅'}).catch(function(){q.st='❌ ما انرفعت'}).then(function(){render();one(i+1)})};one(0)}
-var TPLC=[['رجال الفجر','صليت الفجر بوقتها','','fajr'],['وردي اليومي','قرأت وردي اليوم','اقرأ وردك من القرآن كل يوم وسجّله هني','day'],['صلاة الضحى','صليت الضحى اليوم','صلِّ الضحى كل يوم وسجّلها هني','day'],['السنن الرواتب','صليت السنن الرواتب','حافظ على السنن الرواتب كل يوم وسجّلها هني','day'],['قيام الليل','صليت من الليل','صلِّ ولو ركعتين من الليل وسجّلها هني','day']];
+var TPLC=[['رجال الفجر','صليت الفجر بوقتها','','fajr'],['أذكار الصباح','قرأت أذكار الصباح','حصّن يومك بأذكار الصباح وسجّلها هني','day'],['أذكار المساء','قرأت أذكار المساء','حصّن ليلتك بأذكار المساء وسجّلها هني','day'],['بر الوالدين','بررت والديّ اليوم','سوِّ شي يفرّح والديك كل يوم وسجّله هني','day'],['سورة الملك','قرأت سورة الملك','اقرأ سورة الملك كل ليلة قبل النوم','day'],['الصدقة اليومية','تصدّقت اليوم','ولو بشي بسيط، تصدّق كل يوم','day'],['وردي اليومي','قرأت وردي اليوم','اقرأ وردك من القرآن كل يوم وسجّله هني','day'],['صلاة الضحى','صليت الضحى اليوم','صلِّ الضحى كل يوم وسجّلها هني','day'],['السنن الرواتب','صليت السنن الرواتب','حافظ على السنن الرواتب كل يوم وسجّلها هني','day'],['قيام الليل','صليت من الليل','صلِّ ولو ركعتين من الليل وسجّلها هني','day']];
 var WDA=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 function chd(k){var a=k.split('-');return ar(+a[2])+'/'+ar(+a[1])}
 function tmr(){var t=new Date(Date.now()+3*3600e3+864e5);return t.toISOString().slice(0,10)}
@@ -184,6 +184,7 @@ function vChal(){var C=D.chal||{c:{},st:{days:[]},list:[]},c=C.c,st=C.st,N=st.da
  '<label>اسم التحدي</label><input id="cn_t" maxlength="40" placeholder="مثال: رجال الفجر"><label>نص الزر اللي يضغطه الشباب</label><input id="cn_a" maxlength="40" placeholder="مثال: صليت الفجر بوقتها"><label>الوصف</label><input id="cn_d" maxlength="160" placeholder="جملة قصيرة تشرح التحدي">'+
  '<div class="row"><div class="sp"><label>يبدأ يوم</label><input type="date" id="cn_f" value="'+tmr()+'"></div><div style="width:90px"><label>كم يوم</label><input type="number" id="cn_n" min="1" max="30" value="7"></div></div>'+
  '<label>وقت التسجيل</label><div class="seg" id="cn_w"><button data-w="fajr" class="on">🌅 من الفجر لين الظهر</button><button data-w="day">☀️ طول اليوم</button></div>'+
+ '<label>🎁 ليلة الكشف</label><div class="seg" id="cn_h"><button data-h="0" class="on">الاسم ظاهر من الحين</button><button data-h="1">اخفِ الاسم لين يبدأ «؟»</button></div><div class="mut" style="margin-top:6px">إذا خفيته: يشوف الشباب «؟ التحدي القادم» مع عدّ تنازلي، ويطلع الاسم يوم البداية</div>'+
  '<button class="btn big" id="cnsave">ابدأ التحدي الجديد</button></div>'}
 function zDay(){var t=new Date(Date.now()+3*3600e3);return Math.floor((Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-Date.UTC(2026,0,1))/864e5)}
 function vidCard(){var V=((D.cfg||{}).vids)||[],AV=V.filter(function(v){return !v.arc}),ati=AV.length?((zDay()%AV.length)+AV.length)%AV.length:-1,ti=ati<0?-1:V.indexOf(AV[ati]);
@@ -248,6 +249,7 @@ document.addEventListener('click',function(e){var t=e.target;
   bb.disabled=true;$('#pst').textContent='...';
   api(o2).then(function(d){toast(PM==='now'?'✅ انرسل لـ '+ar(d.sent)+' جهاز':'⏰ انجدول ✅');return load()}).catch(function(err){bb.disabled=false;bb.classList.remove('sure');$('#pst').textContent=err&&err.err==='time'?'الوقت لازم يكون بالمستقبل':'صار خطأ، جرّب مرة ثانية'});return}
  var tc=t.closest('[data-tplc]');if(tc){var x=TPLC[+tc.dataset.tplc];$('#cn_t').value=x[0];$('#cn_a').value=x[1];$('#cn_d').value=x[2];Array.prototype.forEach.call($('#cn_w').children,function(c){c.classList.toggle('on',c.dataset.w===x[3])});return}
+ var chh=t.closest('#cn_h button');if(chh){Array.prototype.forEach.call(chh.parentNode.children,function(c){c.classList.toggle('on',c===chh)});return}
  var cw=t.closest('#cn_w button');if(cw){Array.prototype.forEach.call(cw.parentNode.children,function(c){c.classList.toggle('on',c===cw)});return}
  var cy=t.closest('[data-chdy]');if(cy){var bx=cy.closest('.lg').querySelector('.chdy');bx.hidden=!bx.hidden;return}
  var dd=t.closest('.chdd');if(dd&&!dd.disabled){dd.classList.toggle('on');dd.querySelector('i').textContent=dd.classList.contains('on')?'✓':'✕';return}
@@ -258,7 +260,7 @@ document.addEventListener('click',function(e){var t=e.target;
  if(t.closest('#cesave')){var c0=D.chal.c;api({a:'chal-set',keep:1,t:$('#ce_t').value,act:$('#ce_a').value,desc:$('#ce_d').value,from:c0.from,days:c0.days,win:c0.win}).then(function(){toast('انحفظ ✅');return load()}).catch(function(){toast('صار خطأ، تأكد من الاسم')});return}
  if(t.closest('#cnsave')){var nb=$('#cnsave');if(!$('#cn_t').value.trim()){toast('اكتب اسم التحدي');return}if(!$('#cn_f').value){toast('اختار يوم البداية');return}
   if(!nb.classList.contains('sure')){nb.classList.add('sure');nb.textContent='متأكد؟ الترتيب الحالي بيروح · اضغط مرة ثانية';setTimeout(function(){if(document.body.contains(nb)){nb.classList.remove('sure');nb.textContent='ابدأ التحدي الجديد'}},4000);return}
-  nb.disabled=true;api({a:'chal-set',t:$('#cn_t').value,act:$('#cn_a').value,desc:$('#cn_d').value,from:$('#cn_f').value,days:+$('#cn_n').value||7,win:($('#cn_w .on')||{dataset:{}}).dataset.w}).then(function(){toast('🏆 بدأ التحدي الجديد');return load()}).catch(function(){nb.disabled=false;toast('صار خطأ')});return}
+  nb.disabled=true;api({a:'chal-set',t:$('#cn_t').value,act:$('#cn_a').value,desc:$('#cn_d').value,from:$('#cn_f').value,days:+$('#cn_n').value||7,win:($('#cn_w .on')||{dataset:{}}).dataset.w,hide:($('#cn_h .on')||{dataset:{}}).dataset.h==='1'?1:0}).then(function(){toast('🏆 بدأ التحدي الجديد');return load()}).catch(function(){nb.disabled=false;toast('صار خطأ')});return}
  var ms=t.closest('[data-msel]');if(ms){MSEL=ms.dataset.msel;MQ=[];render();scrollTo(0,0);return}
  if(t.closest('#mback')){MSEL=null;render();return}
  var mv=t.closest('[data-mmv]');if(mv){api({a:'m-mv',alb:MSEL,id:mv.dataset.id,dir:+mv.dataset.mmv}).then(load).catch(function(){toast('صار خطأ')});return}
