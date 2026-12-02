@@ -121,7 +121,7 @@ exports.handler = async (event) => {
   if (a === 'chal-set') { const t = String(b.t || '').trim().slice(0, 40), from = String(b.from || ''), days = Math.max(1, Math.min(30, +b.days || 7));
     if (!t || !/^\d{4}-\d{1,2}-\d{1,2}$/.test(from)) return J({ err: 'bad' }, 400);
     const chs = CH.cs(), old = await CH.cur(chs), f = from.split('-').map(Number).join('-');
-    const c = { id: b.keep ? old.id : 'c' + Date.now().toString(36), t, from: f, days, act: String(b.act || '').trim().slice(0, 40) || 'أنجزتها اليوم', desc: String(b.desc || '').trim().slice(0, 160), win: b.win === 'day' ? 'day' : 'fajr' };
+    const c = { id: b.keep ? old.id : 'c' + Date.now().toString(36), t, from: f, days, act: String(b.act || '').trim().slice(0, 40) || 'أنجزتها اليوم', desc: String(b.desc || '').trim().slice(0, 160), win: b.win === 'day' ? 'day' : 'fajr' }; if (b.keep ? old.hide : b.hide) c.hide = 1;
     await chs.setJSON('cur', c); return J({ ok: true, c }); }
   if (a === 'v-chunk') { const id = String(b.id || ''), n = +b.n, buf = MD.toBuf(b.d);
     if (!MD.ID.test(id) || !(n >= 0 && n < MD.VMAXN) || !buf || !buf.length || buf.length > MD.VCS) return J({ err: 'bad' }, 400);

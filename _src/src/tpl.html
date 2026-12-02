@@ -2196,7 +2196,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cthg{position:absolute;inset:-40% -20% auto;height:120%;background:repeating-conic-gradient(from 0deg at 50% 100%,rgba(243,212,138,.08) 0 6deg,transparent 6deg 18deg);pointer-events:none}
 .cthc{position:relative;display:grid;place-items:center;width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#ffd27a,#f29a1d);box-shadow:0 0 0 6px rgba(243,212,138,.18),0 10px 30px rgba(247,148,29,.5)}.cthc svg{width:36px;height:36px;stroke:#fff}
 .cth small{position:relative;display:block;color:#f3d48a;font-weight:800;font-size:12.5px;letter-spacing:.3px}.cth h2{position:relative;margin:4px 0 6px;font-family:var(--disp);font-size:30px}.cth p{position:relative;margin:0;color:#d5def5;font-size:14.5px;line-height:1.9}
-.cth .ctv{font-family:'Amiri Quran','Amiri',serif;font-size:21px;color:#ffd27a;margin:2px 0 8px}.cths{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}.cths div{padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.cths b{display:block;font-size:22px;color:#ffd27a}.cths small{color:#c9d3ee;font-size:11px;letter-spacing:0}
+.cth .ctv{font-family:'Amiri Quran','Amiri',serif;font-size:21px;color:#ffd27a;margin:2px 0 8px}.cths{position:relative;display:grid;grid-template-columns:1fr;max-width:200px;margin-inline:auto;gap:8px;margin-top:16px}.cths div{padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.cths b{display:block;font-size:22px;color:#ffd27a}.cths small{color:#c9d3ee;font-size:11px;letter-spacing:0}
 .ctd{position:relative;margin-top:12px;font-size:12px;color:#9fb0d6}
 .ctme{margin-top:12px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid rgba(247,148,29,.4);font-size:14px;text-align:center}
 .ctg,.cto{margin-top:16px}.ctgh{font-family:var(--disp);font-weight:800;font-size:17px;margin:0 4px 10px}
@@ -2208,6 +2208,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .ctn small{color:#f3d48a;font-size:12px;font-weight:800}.ctn b{display:block;font-family:var(--disp);font-size:19px;margin:2px 0}.ctn p{margin:0;color:#c9d3ee;font-size:13px}
 .ctdet{margin-top:16px}
 .almore{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#0b2058,#163a82);border:1px solid rgba(243,212,138,.45)}.almore>span{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.1)}.almore b{display:block;font-family:var(--disp);font-size:17px}.almore small{color:#c9d3ee;font-size:12.5px}.almore i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(100%);animation:alsh 3s ease-in-out infinite}@keyframes alsh{to{transform:translateX(-100%)}}
+
+.cthc em{font-style:normal;font-size:40px;font-weight:900;color:#fff;animation:ctq 2.4s ease-in-out infinite}
+.ccd{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;direction:rtl}.ccd span{padding:10px 2px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(243,212,138,.25)}.ccd b{display:block;font-size:24px;color:#ffd27a;font-variant-numeric:tabular-nums}.ccd small{color:#c9d3ee;font-size:11px}
+.csn.mys{background:radial-gradient(80% 60% at 50% 0,rgba(177,151,252,.35),transparent 70%),linear-gradient(165deg,#1d2a6e,#101a4a 55%,#070f30)}
+.cpep{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 15px;border-radius:20px;background:linear-gradient(135deg,rgba(255,210,122,.2),rgba(242,154,29,.06));border:1px solid rgba(242,154,29,.4)}.cpep>span{font-size:26px}.cpep b{display:block;font-size:15px}.cpep small{color:var(--t2);font-size:12.5px}
+.ccel{padding-bottom:18px}.ccel .cth{padding-top:8px}
 </style>
 </head>
 <body>
@@ -3816,7 +3822,7 @@ function chTok(){ var t = store('chTok'); if (!t || !/^[A-Za-z0-9]{16,64}$/.test
 function chDate(k, wd){ var a = k.split('-').map(Number), t = new Date(Date.UTC(a[0], a[1]-1, a[2])); return (wd ? DAYN[t.getUTCDay()]+' ' : '')+ar(a[2])+' '+MON[a[1]-1]; }
 function chHM(h){ var x = Math.round(h*60), H = Math.floor(x/60) % 12 || 12; return ar(H)+':'+ar(String(x % 60).padStart(2,'0')); }
 function chApi(b){ return fetch(PUSH.api+'chal', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(Object.assign({ t:chTok() }, b)) }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }
-function chLoad(){ return fetch(PUSH.api+'chal?t='+chTok(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(d){ CHD = d; store('chT', d.c.t); store('chE', d.st.ended ? 1 : 0); chPaint(); bdgCheck(1); chLink(); }).catch(function(){ var b = document.getElementById('chBox'); if (b && !CHD) b.innerHTML = '<div class="tknote">ما قدرنا نحمّل التحدي، تأكد من النت وارجع</div>'; }); }
+function chLoad(){ return fetch(PUSH.api+'chal?t='+chTok(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(d){ CHD = d; store('chT', d.c.t); store('chE', d.st.ended ? 1 : 0); chPaint(); chCelebrate(d); bdgCheck(1); chLink(); }).catch(function(){ var b = document.getElementById('chBox'); if (b && !CHD) b.innerHTML = '<div class="tknote">ما قدرنا نحمّل التحدي، تأكد من النت وارجع</div>'; }); }
 var CHLINKED = 0;
 function chLink(){ if (CHLINKED || !CHD || !CHD.joined) return; CHLINKED = 1; try { sugEP().then(function(ep){ if (ep) chApi({ a:'link', ep:ep }).catch(function(){}); }).catch(function(){}); } catch(_){} }
 function chPaint(){ var b = document.getElementById('chBox'); if (b && CHD) b.innerHTML = chHTML(CHD); }
@@ -3824,7 +3830,7 @@ function chRank(L){ var o = L.slice().sort(function(a,b){ return b.d.length - a.
   o.forEach(function(x, i){ if (x.d.length !== prev){ r = i + 1; prev = x.d.length; } x.r = r; }); return o; }
 function chThanks(d){ var c = d.c, st = d.st, L = d.list.filter(function(x){ return x.d.length; }).slice().sort(function(a, b){ return a.n.localeCompare(b.n, 'ar'); });
   return '<div class="cth"><i class="cthg"></i><span class="cthc">'+TI.trophy+'</span><small>انتهى التحدي بحمد الله</small><h2>'+e(c.t)+'</h2><p class="ctv">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p><p>شكرًا لكل من شاركنا 🤍<br>تقبّل الله منكم، وجعلها في ميزان حسناتكم</p>'+
-    '<div class="cths"><div><b>'+ar(L.length)+'</b><small>رجال شاركونا</small></div><div><b>'+ar(L.reduce(function(a, x){ return a + x.d.length; }, 0))+'</b><small>'+(c.win === 'fajr' || /فجر/.test(c.t) ? 'فجر صلّيناه معًا' : 'يوم أنجزناه معًا')+'</small></div></div>'+
+    '<div class="cths"><div><b>'+ar(L.length)+'</b><small>رجال شاركونا</small></div></div>'+
     '<div class="ctd">'+chDate(st.days[0])+' ← '+chDate(st.days[st.days.length-1])+'</div></div>'+
     (L.length ? '<div class="cto"><div class="ctgh">🤍 شكرًا للرجال الذين شاركونا</div><div class="ctol">'+L.map(function(x){ return '<span><b>'+e(x.n)+'</b></span>'; }).join('')+'</div></div>' : '')+
     '<div class="ctn"><span class="ctnq">؟</span><div><small>قريبًا إن شاء الله</small><b>ترقّبوا التحدي القادم 🔥</b><p>منافسة جديدة على الخير… استعدّوا</p></div></div>'; }
@@ -3832,20 +3838,42 @@ function chTable(d){ var st = d.st, L = chRank(d.list);
   return L.length ? '<div class="cxls">'+L.map(function(x){ return '<div class="cxr'+(x.me ? ' me' : '')+(x.r <= 3 && x.d.length ? ' t'+x.r : '')+'"><span class="cxrk">'+ar(x.r)+'</span><div class="cxn"><b>'+e(x.n)+(x.me ? ' <em>أنت</em>' : '')+'</b><span class="cxdots">'+st.days.map(function(k, i){
       var ok = x.d.indexOf(k) >= 0, cls = ok ? 'ok' : (st.ended || i < st.idx || (i === st.idx && !st.open && !ok && new Date(Date.now()+3*3600e3).getUTCHours() >= 12)) ? 'no' : i === st.idx ? 'td' : '';
       return '<i class="'+cls+'">'+(ok ? '✓' : '')+'</i>'; }).join('')+'</span></div><span class="cxc">'+ar(x.d.length)+'<small>/'+ar(st.days.length)+'</small></span></div>'; }).join('')+'</div>' : '<div class="tknote">كن أول المشاركين 💪</div>'; }
+function chStartMs(st){ var a = st.days[0].split('-').map(Number); return Date.UTC(a[0], a[1]-1, a[2]) - 3*3600e3; }
+function chCdTxt(ms){ var t = Math.max(0, ms - Date.now()), D = Math.floor(t/864e5), H = Math.floor(t/36e5) % 24, M = Math.floor(t/6e4) % 60, S = Math.floor(t/1e3) % 60;
+  return [[D,'يوم'],[H,'ساعة'],[M,'دقيقة'],[S,'ثانية']].map(function(x){ return '<span><b>'+ar(String(x[0]).padStart(2,'0'))+'</b><small>'+x[1]+'</small></span>'; }).join(''); }
+setInterval(function(){ var el = document.getElementById('chCd'); if (el && CHD) el.innerHTML = chCdTxt(chStartMs(CHD.st)); }, 1000);
+function chSoon(d){ var c = d.c, st = d.st, m = c.mys;
+  return '<div class="cth csn'+(m ? ' mys' : '')+'"><i class="cthg"></i><span class="cthc">'+(m ? '<em>؟</em>' : TI.trophy)+'</span><small>'+(m ? 'التحدي القادم · يُكشف قريبًا 🎁' : 'التحدي القادم')+'</small><h2>'+(m ? 'ما هو التحدي؟' : e(c.t))+'</h2>'+
+    '<p>'+(m ? 'سيُكشف اسم التحدي مع بدايته… استعدّوا 🔥' : (c.desc ? e(c.desc) : 'استعدّوا… المنافسة على الخير قريبة 🔥'))+'</p>'+
+    '<div class="ccd" id="chCd">'+chCdTxt(chStartMs(st))+'</div><div class="ctd">يبدأ '+chDate(st.days[0], 1)+' إن شاء الله · '+ar(st.days.length)+' أيام</div></div>'; }
+function chStreak(me, st){ var n = 0, i = st.idx; if (i < 0) return 0; if (me.d.indexOf(st.days[i]) < 0) i--; for (; i >= 0 && me.d.indexOf(st.days[i]) >= 0; i--) n++; return n; }
+function chPep(me, st){ var N = st.days.length, left = N - st.idx - 1, done = me.d.indexOf(st.today) >= 0, sk = chStreak(me, st), missY = st.idx > 0 && me.d.indexOf(st.days[st.idx-1]) < 0, msg;
+  if (!done && missY) msg = ['💪', 'فاتك أمس؟ لا بأس', 'المهم تكمّل اليوم، والعبرة بالاستمرار'];
+  else if (sk >= 2) msg = ['🔥', 'سلسلتك '+ar(sk)+' أيام متتالية', left > 0 ? 'لا تقطعها… باقي '+(left === 1 ? 'يوم واحد' : left === 2 ? 'يومان' : ar(left)+' أيام')+' على نهاية التحدي' : 'آخر يوم… ختامها مسك 🤍'];
+  else if (left === 0) msg = ['🤍', 'اليوم آخر يوم في التحدي', 'ختامها مسك إن شاء الله'];
+  else msg = ['🌱', 'كل يوم خطوة', 'باقي '+(left + 1 === 2 ? 'يومان' : ar(left + 1)+' أيام')+'، استمر واستعن بالله'];
+  return '<div class="cpep"><span>'+msg[0]+'</span><div><b>'+msg[1]+'</b><small>'+msg[2]+'</small></div></div>'; }
+function chCelebrate(d){ var me = d.list.filter(function(x){ return x.me; })[0]; if (!d.st.ended || !me || !me.d.length || store('chCel') === d.c.id || document.getElementById('chCel')) return; store('chCel', d.c.id);
+  var w = document.createElement('div'); w.className = 'onb'; w.id = 'chCel';
+  w.innerHTML = '<div class="obx ccel"><div class="cth" style="border:0;box-shadow:none;background:none"><i class="cthg"></i><span class="cthc">'+TI.trophy+'</span><small>انتهى التحدي بحمد الله</small><h2>'+e(d.c.t)+'</h2><p class="ctv">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p><p>شكرًا لمشاركتك يا '+e(me.n.split(' ').slice(0, /^(بو|أبو|ابو)$/.test(me.n.split(' ')[0]) ? 2 : 1).join(' '))+' 🤍<br>تقبّل الله منك</p></div><div style="padding:0 18px"><button type="button" class="obnx" style="width:100%" data-celx>آمين 🤍</button></div></div>';
+  document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); setTimeout(function(){ try { tkBoom(w.querySelector('.cthc')); setTimeout(function(){ tkBoom(w.querySelector('.cthc')); }, 600); } catch(_){} }, 300); });
+  w.addEventListener('click', function(ev){ if (ev.target.closest('[data-celx]') || ev.target === w){ w.classList.remove('on'); setTimeout(function(){ w.remove(); }, 350); } }); }
 function chHTML(d){ if (d.st.ended) return chThanks(d); var c = d.c, st = d.st, L = chRank(d.list), me = L.filter(function(x){ return x.me; })[0], doneToday = me && me.d.indexOf(st.today) >= 0, N = st.days.length;
   var status = st.before ? 'يبدأ '+chDate(st.days[0], 1)+' إن شاء الله' : st.ended ? 'انتهى التحدي · هذه النتائج' : 'اليوم '+ar(st.idx+1)+' من '+ar(N);
   var h = '<div class="tkhero chhero"><div class="chtop"><span class="chic">'+TI.trophy+'</span><div><small>التحدي الأسبوعي</small><h2>'+e(c.t)+'</h2></div></div>'+
     '<p class="chv">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p>'+(c.desc ? '<p class="chd">'+e(c.desc)+'</p>' : '')+
     '<div class="tkst2"><div><b>'+ar(L.length)+'</b><small>مشارك</small></div><div><b>'+(st.ended ? '✓' : st.before ? '—' : ar(st.idx+1)+'/'+ar(N))+'</b><small>'+(st.ended ? 'انتهى' : 'اليوم')+'</small></div><div><b>'+(me ? ar(me.d.length)+'/'+ar(N) : '—')+'</b><small>رصيدك</small></div></div>'+
     '<div class="tkmsg">'+status+' · '+chDate(st.days[0])+' ← '+chDate(st.days[N-1])+'</div></div>';
+  if (st.before) h = chSoon(d);
   var DL = ['ح','ن','ث','ر','خ','ج','س'];
   if (me && !st.before) h += '<div class="chwk"><div class="chwkh"><b>أسبوعك</b><small>'+ar(me.d.length)+' من '+ar(N)+' أيام</small></div><div class="chwkd">'+st.days.map(function(k, i){ var a = k.split('-').map(Number), dw = new Date(Date.UTC(a[0], a[1]-1, a[2])).getUTCDay(), ok = me.d.indexOf(k) >= 0, past = st.ended || i < st.idx;
       return '<span class="'+(ok ? 'ok' : i === st.idx && !st.ended ? 'td' : past ? 'no' : '')+'"><small>'+DL[dw]+'</small><i>'+(ok ? '✓' : past ? '×' : ar(a[2]))+'</i></span>'; }).join('')+'</div></div>';
-  h += '<details class="chhow"'+(me ? '' : ' open')+'><summary>💡 كيف يعمل التحدي؟</summary><ol>'+
+  if (me && !st.before && st.idx >= 0) h += chPep(me, st);
+  if (!c.mys) h += '<details class="chhow"'+(me ? '' : ' open')+'><summary>💡 كيف يعمل التحدي؟</summary><ol>'+
     '<li><b>اكتب اسمك مرة واحدة</b><small>يظهر اسمك في الترتيب مع الشباب</small></li>'+
-    '<li><b>صلّ الفجر بوقتها</b><small>وبعدها اضغط «'+e(c.act || 'صلّيت الفجر في وقتها')+'» — يُفتح من أذان الفجر حتى نهاية اليوم</small></li>'+
+    (/فجر/.test(c.t) ? '<li><b>صلّ الفجر بوقتها</b><small>وبعدها اضغط «'+e(c.act || 'صلّيت الفجر في وقتها')+'» — يُفتح من أذان الفجر حتى نهاية اليوم</small></li>' : '<li><b>أنجز التحدي كل يوم</b><small>ثم اضغط «'+e(c.act || 'أنجزتها اليوم')+'» لتسجّله'+(st.win === 'day' ? ' · مفتوح طوال اليوم' : '')+'</small></li>')+
     '<li><b>تابع ترتيبك</b><small>صاحب الأيام الأكثر يظهر في الأعلى · ✓ صلّاها · × فاتته</small></li>'+
-    '<li><b>يصلك تذكير</b><small>بعد الأذان بـ٤٠ دقيقة إن لم تسجّل</small></li></ol></details>';
+    (/فجر/.test(c.t) ? '<li><b>يصلك تذكير</b><small>بعد الأذان بـ٤٠ دقيقة إن لم تسجّل</small></li>' : '')+'</ol></details>';
   if (!me && !st.ended) h += '<div class="chjoin"><b>شارك معنا في التحدي 💪</b><small>اكتب اسمك ليظهر في الترتيب مع الشباب</small><input id="chN" maxlength="30" placeholder="اسمك…" autocomplete="name" value="'+e((meWho() || {}).n || '')+'"><button type="button" class="tkab" data-chjoin>'+TI.plus+' شارك معنا</button>'+(CHMSG ? '<div class="chm">'+CHMSG+'</div>' : '')+'</div>';
   if (me && !st.ended){ var act;
     if (doneToday) act = '<div class="chdone">'+TI.check+'<div><b>سجّلناها لك اليوم، تقبّل الله 🤍</b><small>'+ar(me.d.length)+' من '+ar(N)+' أيام</small></div>'+(st.open ? '<button type="button" class="chundo" data-chtick="0">تراجع</button>' : '')+'</div>';

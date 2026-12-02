@@ -11,7 +11,8 @@ exports.handler = async (event) => {
   const view = async (tok) => { const P = await people(s, c), me = tok && TOK.test(tok) ? th(tok) : '';
     const list = P.map(p => ({ n: p.n, d: st.days.filter(k => has(p, k)), me: p.h === me ? 1 : 0 }));
     const mine = list.find(x => x.me) || null;
-    return { c: { t: c.t, from: c.from, days: c.days, act: c.act, desc: c.desc, id: c.id, win: c.win === 'day' ? 'day' : 'fajr' }, st, list: list.map(x => ({ n: x.n, d: x.d, me: x.me })), joined: mine ? 1 : 0 }; };
+    const mys = c.hide && st.before ? 1 : 0; // ليلة الكشف: اسم التحدي مخفي لين يبدأ
+    return { c: { t: mys ? 'التحدي القادم' : c.t, from: c.from, days: c.days, act: mys ? '' : c.act, desc: mys ? '' : c.desc, id: c.id, win: c.win === 'day' ? 'day' : 'fajr', mys }, st, list: list.map(x => ({ n: x.n, d: x.d, me: x.me })), joined: mine ? 1 : 0 }; };
   if (event.httpMethod === 'GET') return J(await view((event.queryStringParameters || {}).t));
   if (event.httpMethod !== 'POST') return J({}, 405);
   let b; try { b = JSON.parse(event.body || '{}'); } catch(_){ return J({}, 400); }

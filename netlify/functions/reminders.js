@@ -131,7 +131,7 @@ async function chalFajr(s, date){
   const mark = 'rem-sent/chfajr/' + date; if (await s.get(mark)) return 'already'; await s.set(mark, '1');
   const P = await CH.people(cs, c), want = new Set(P.filter(p => p.pk && !CH.has(p, st.today)).map(p => p.pk));
   if (!want.size) return 'none';
-  const payload = JSON.stringify({ title: '🌅 يا رجال الفجر', body: 'صليت الفجر؟ لا تنسى تحط صح بالتحدي 💪 وحافظ عليها', url: './#/challenge', tag: 'chfajr-' + date });
+  const fj = /فجر/.test(c.t), payload = JSON.stringify(fj ? { title: '🌅 يا رجال الفجر', body: 'صليت الفجر؟ لا تنسى تحط صح بالتحدي 💪 وحافظ عليها', url: './#/challenge', tag: 'chfajr-' + date } : { title: '🏆 ' + c.t, body: 'لا تنسى تسجّل اليوم بالتحدي 💪 كل يوم خطوة', url: './#/challenge', tag: 'chfajr-' + date });
   const r = await broadcast(s, payload, async key => want.has(key));
   try { const lg = (await s.get('rem-log', { type: 'json' })) || []; lg.unshift({ k: 'chfajr', at: Date.now(), sent: (r && r.sent) || 0 }); await s.setJSON('rem-log', lg.slice(0, 40)); } catch(_){}
   return r;
