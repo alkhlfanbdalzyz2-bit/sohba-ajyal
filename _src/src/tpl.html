@@ -1735,7 +1735,7 @@ html{touch-action:pan-x pan-y}
 /* ===== المزيد (صفحتي) بالأولوية ===== */
 #more .mo-p{padding-bottom:calc(128px + var(--safeB))}
 :is(#more.me .mo-g,.mmx){grid-template-columns:repeat(6,1fr);gap:9px}
-#more.m3 .mo-g{grid-template-columns:repeat(6,1fr);gap:10px}#more.m3 .mo-g a{min-height:100px;grid-column:span 2}#more.m3 .mo-g a:nth-child(n+4){grid-column:span 3;min-height:84px}
+#more.m3 .mo-g{grid-template-columns:repeat(6,1fr);gap:10px}#more.m3 .mo-g a{min-height:100px;grid-column:span 2}
 :is(#more.me .mo-g,.mmx)>a{grid-column:span 2}
 :is(#more.me .mo-g,.mmx)>a.mmw{grid-column:span 3;flex-direction:row;justify-content:flex-start;gap:10px;min-height:74px;padding:10px 12px;text-align:start}
 :is(#more.me .mo-g,.mmx)>a.mmw span{flex:none}
@@ -2214,6 +2214,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .csn.mys{background:radial-gradient(80% 60% at 50% 0,rgba(177,151,252,.35),transparent 70%),linear-gradient(165deg,#1d2a6e,#101a4a 55%,#070f30)}
 .cpep{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 15px;border-radius:20px;background:linear-gradient(135deg,rgba(255,210,122,.2),rgba(242,154,29,.06));border:1px solid rgba(242,154,29,.4)}.cpep>span{font-size:26px}.cpep b{display:block;font-size:15px}.cpep small{color:var(--t2);font-size:12.5px}
 .ccel{padding-bottom:18px}.ccel .cth{padding-top:8px}
+
+.pinc,.evn{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#163a82,#0b2058);border:1px solid rgba(243,212,138,.45);box-shadow:0 14px 30px -16px rgba(7,20,52,.55)}
+.pine{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.1)}
+.pinc div,.evn div{flex:1;min-width:0}.pinc small,.evn small{display:block;color:#f3d48a;font-size:11.5px;font-weight:800}.pinc b,.evn b{display:block;font-family:var(--disp);font-size:16.5px;margin:2px 0}.pinc em,.evn em{font-style:normal;color:#c9d3ee;font-size:12.5px}.pinc>i,.evn>i{font-style:normal;color:#f3d48a;font-size:20px}
+.evn{background:var(--card);color:var(--ink);border-color:var(--line2);box-shadow:none}.evn small{color:var(--or)}.evn em{color:var(--t3)}.evn>i{color:var(--t3)}
+.evd{flex:none;width:52px;height:56px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffb347,#f26a21);color:#fff}.evd b{font-size:22px;line-height:1}.evd small{font-size:10.5px;color:#fff!important;margin-top:2px}
+.evl{display:grid;gap:10px}.evc{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line2)}.evc.nx{border-color:rgba(247,148,29,.55);box-shadow:0 10px 24px -14px rgba(247,148,29,.5)}
+.evb{flex:1;min-width:0}.evb small{color:var(--or);font-size:12px;font-weight:800}.evb b{display:block;font-family:var(--disp);font-size:17px;margin:2px 0 4px}.evb p{margin:0;color:var(--t2);font-size:13px}.evb .evnt{margin-top:4px;color:var(--t3)}
+.evem{text-align:center;padding:40px 16px;border-radius:22px;background:var(--card);border:1px dashed var(--line2)}.evem span{font-size:40px}.evem b{display:block;font-family:var(--disp);font-size:18px;margin:8px 0 4px}.evem small{color:var(--t3)}
+.mtools .q-b span{background:linear-gradient(135deg,#4dabf7,#1c6fd1)}
 </style>
 </head>
 <body>
@@ -2403,7 +2413,7 @@ function home(){
     '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>'+TX('heroP', 'نحو بناء جيل صالح بنفسه، مُصلح لغيره')+'</p>'+
     '<figure class="hcph"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"><span class="hcgl"></span></figure>'+
     '<span class="hxt"><i>قرآني</i><i>تربوي</i><i>ترفيهي</i></span></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
-  '<div class="hxbody">'+(HID('srch') ? '' : '<div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div>')+'<div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
+  '<div class="hxbody">'+(HID('srch') ? '' : '<div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div>')+'<div id="pinSlot" class="wrap">'+pinHTML()+'</div><div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
   '<div id="pushSlot" class="wrap"></div>'+tempBlock()+jumBlock()+
   (PROG_OFF ? '' : '<section class="band"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+
   (courseOn() ? '<section class="band"><div class="wrap">'+courseBlock()+'</div></section>' : '')+
@@ -2502,7 +2512,7 @@ function coursePage(){
 /* ===================== البحث الشامل ===================== */
 var SRCHI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
 function nrm(t){ return String(t || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase(); }
-var SFEAT = [['وردي','#/me/wird','book'],['حفظي','#/me/hifz','mic'],['أذكاري','#/adhkar','beads'],['التذكيرات والإشعارات','#/me/rem','bell'],['الإعدادات','#/me/settings','gear'],['أوسمتي','#/me/badges','medal'],['محفوظاتي','#/me/saved','bookmark'],['التحدي الأسبوعي رجال الفجر','#/challenge','trophy'],['منصة التتويج','#/awards','crown'],['المفضلة','#/favs','heart'],['الذكريات','#/memories','pic'],['الفيديوهات المفيدة','#/me/videos','film2'],['صفحتي','#/me','user'],['يومي المهام','#/me/tasks','target']];
+var SFEAT = [['التقويم والمواعيد','#/calendar','cal'],['وردي','#/me/wird','book'],['حفظي','#/me/hifz','mic'],['أذكاري','#/adhkar','beads'],['التذكيرات والإشعارات','#/me/rem','bell'],['الإعدادات','#/me/settings','gear'],['أوسمتي','#/me/badges','medal'],['محفوظاتي','#/me/saved','bookmark'],['التحدي الأسبوعي رجال الفجر','#/challenge','trophy'],['منصة التتويج','#/awards','crown'],['المفضلة','#/favs','heart'],['الذكريات','#/memories','pic'],['الفيديوهات المفيدة','#/me/videos','film2'],['صفحتي','#/me','user'],['يومي المهام','#/me/tasks','target']];
 function searchPage(){ TI.search = SRCHI; setTimeout(function(){ var i = document.getElementById('sQ'); if (i){ i.focus(); srRun(i.value); } }, 60);
   return '<div class="page">'+ptop('search','صحبة أجيال','البحث','')+'<section class="band" style="padding-top:8px"><div class="wrap">'+
     '<label class="sbox">'+SRCHI+'<input id="sQ" type="search" placeholder="اكتب كلمة… مثل: الكرسي، الصبر، النوم" autocomplete="off" enterkeyhint="search"></label>'+
@@ -3044,9 +3054,27 @@ function cfgApply(){ PROG = JSON.parse(JSON.stringify(PROG0)); var p = CFG.prog;
   var ps = document.getElementById('pollSlot'); if (ps && !ps.querySelector('.pl.done')) ps.innerHTML = pollHome();
   var zs = document.getElementById('zadSlot'); if (zs && !zs.querySelector('.zlv') && zVid()) zs.innerHTML = zadLux();
   var cd = document.getElementById('cdn'); if (cd){ cd.outerHTML = meetBlock(); var n = document.getElementById('cdn'); if (n) n.classList.add('in'); meetStart(); } }
+/* ===================== المثبّت بالرئيسية + التقويم (من لوحة التحكم) ===================== */
+function kwToday(){ return new Date(Date.now()+3*3600e3).toISOString().slice(0, 10); }
+function evDays(d){ return Math.round((Date.parse(d) - Date.parse(kwToday()))/864e5); }
+function evWhen(d){ var n = evDays(d); return n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد يومين' : n <= 10 ? 'بعد '+ar(n)+' أيام' : 'بعد '+ar(n)+' يومًا'; }
+function evTime(t){ if (!/^\d{2}:\d{2}$/.test(t || '')) return ''; var a = t.split(':').map(Number); return ar((a[0] % 12 || 12)+':'+String(a[1]).padStart(2, '0'))+(a[0] < 12 ? ' صباحًا' : ' مساءً'); }
+function evList(){ var t = kwToday(); return ((CFG && CFG.events) || []).filter(function(x){ return x && x.date >= t; }).sort(function(a, b){ return (a.date+(a.time || '')).localeCompare(b.date+(b.time || '')); }); }
+function evDate(d){ var a = d.split('-').map(Number), t = new Date(Date.UTC(a[0], a[1]-1, a[2])); return DAYN[t.getUTCDay()]+' '+ar(a[2])+' '+MON[a[1]-1]; }
+function pinHTML(){ var p = CFG && CFG.pin, h = '';
+  if (p && p.t && (!p.until || p.until >= kwToday())) h += '<a class="pinc" href="'+e(p.h || '#/')+'"'+(/^https?:/.test(p.h || '') ? ' target="_blank" rel="noopener"' : '')+'><span class="pine">'+e(p.e || '📌')+'</span><div><small>📌 مثبّت</small><b>'+e(p.t)+'</b>'+(p.s ? '<em>'+e(p.s)+'</em>' : '')+'</div><i>‹</i></a>';
+  var E = evList()[0]; if (E && evDays(E.date) <= 14) h += '<a class="evn" href="#/calendar"><span class="evd"><b>'+ar(+E.date.split('-')[2])+'</b><small>'+MON[+E.date.split('-')[1]-1]+'</small></span><div><small>📅 الموعد القادم · '+evWhen(E.date)+'</small><b>'+e(E.t)+'</b>'+(E.time || E.place ? '<em>'+[evTime(E.time), e(E.place || '')].filter(Boolean).join(' · ')+'</em>' : '')+'</div><i>‹</i></a>';
+  return h; }
+function calPage(){ var L = evList();
+  return '<div class="page">'+ptop('cal','صحبة أجيال','التقويم','مواعيد الصحبة القادمة')+'<section class="band" style="padding-top:12px"><div class="wrap">'+
+    (L.length ? '<div class="evl">'+L.map(function(x, i){ var a = x.date.split('-').map(Number);
+      return '<div class="evc'+(i === 0 ? ' nx' : '')+'"><span class="evd"><b>'+ar(a[2])+'</b><small>'+MON[a[1]-1]+'</small></span><div class="evb"><small>'+evDate(x.date)+' · '+evWhen(x.date)+'</small><b>'+e(x.t)+'</b>'+
+        (x.time || x.place ? '<p>'+(x.time ? '🕐 '+evTime(x.time) : '')+(x.time && x.place ? ' · ' : '')+(x.place ? '📍 '+e(x.place) : '')+'</p>' : '')+(x.note ? '<p class="evnt">'+e(x.note)+'</p>' : '')+'</div></div>'; }).join('')+'</div>'
+      : '<div class="evem"><span>📅</span><b>لا توجد مواعيد قادمة حاليًا</b><small>ترقّبوا، وسنضيفها هنا أولًا بأول 🤍</small></div>')+
+    homeBtn()+'</div></section></div>'; }
 function TX(k, d){ var t = CFG && CFG.tx && CFG.tx[k]; return t ? e(t) : d; }
 function HID(k){ return !!(CFG && CFG.hide && CFG.hide[k]); }
-function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null), wasT = JSON.stringify([(CFG || {}).tx || null, (CFG || {}).hide || null]); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); if (JSON.stringify([CFG.tx || null, CFG.hide || null]) !== wasT && /^#\/?(challenge|khutah(\/trip)?)?\/?$/.test(location.hash || '#/')){ var yt = window.scrollY; routeNow(); window.scrollTo(0, yt); } if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
+function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null), wasT = JSON.stringify([(CFG || {}).tx || null, (CFG || {}).hide || null]); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); var pS = document.getElementById('pinSlot'); if (pS) pS.innerHTML = pinHTML(); if (/^#\/calendar/.test(location.hash)) routeNow(); if (JSON.stringify([CFG.tx || null, CFG.hide || null]) !== wasT && /^#\/?(challenge|khutah(\/trip)?)?\/?$/.test(location.hash || '#/')){ var yt = window.scrollY; routeNow(); window.scrollTo(0, yt); } if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
  if (JSON.stringify(CFG.media || null) !== was){ mediaMerge(CFG.media); var h = location.hash; if (h === '' || h === '#/' || /^#\/(album|memories|khutah)/.test(h)){ var y = window.scrollY; routeNow(); window.scrollTo(0, y); } } }).catch(function(){}); }
 /* صور اللوحة: تنضاف للألبومات بدون نشر (ترتيبها حسب وقت التصوير) */
 function mStrip(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i].dyn) a.splice(i, 1); }
@@ -4009,7 +4037,7 @@ function qa(L){ return '<nav class="qa6 stg" aria-label="وصول سريع">'+L.
 document.addEventListener('click', function(ev){ var a = ev.target.closest && ev.target.closest('.qa6 a'); if (a && navigator.vibrate) try { navigator.vibrate(8); } catch(_){} }, true);
 var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 function moreOpen(L, H){ var m = document.getElementById('more'), g = document.getElementById('moG'); m.classList.toggle('me', !!H); m.classList.toggle('m3', !H && !L);
-  g.innerHTML = H || (L || [['pk','#/favs',HEART,'المفضلة'],['g','#/awards',TI.crown,'التتويج'],['pu','#/me/settings',TI.gear,'الإعدادات'],['rd','#/',MAILI,'الاقتراحات','data-sug'],['gr','https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"']]).map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
+  g.innerHTML = H || (L || [['pk','#/favs',HEART,'المفضلة'],['g','#/awards',TI.crown,'التتويج'],['b','#/calendar',TI.cal,'التقويم'],['pu','#/me/settings',TI.gear,'الإعدادات'],['rd','#/',MAILI,'الاقتراحات','data-sug'],['gr','https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"']]).map(function(x){ return '<a class="q-'+x[0]+'" href="'+x[1]+'"'+(x[4] ? ' '+x[4] : '')+' data-mox><span>'+x[2]+'</span><b>'+x[3]+'</b></a>'; }).join('');
   m.hidden = false; requestAnimationFrame(function(){ m.classList.add('on'); }); }
 function moreClose(){ var m = document.getElementById('more'); if (!m || m.hidden) return; m.classList.remove('on'); setTimeout(function(){ m.hidden = true; }, 260); }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
@@ -4354,6 +4382,7 @@ function routeNow(){
   else if (id === 'challenge'){ html = chalPage(); title = 'التحدي الأسبوعي'; }
   else if (id === 'me/rem'){ html = remPage(); title = 'التذكيرات'; tab = 'me'; }
   else if (id === 'search'){ html = searchPage(); title = 'البحث'; }
+  else if (id === 'calendar'){ html = calPage(); title = 'التقويم'; }
   else if (id === 'me/settings'){ html = setPage(); title = 'الإعدادات'; tab = 'me'; }
   else if (id.indexOf('adhkar/') === 0){ html = adhkarPage(id.slice(7)); tab = 'me'; if (html) title = ADHKAR[id.slice(7)].t; }
   else if (id === 'me'){ html = mePage(); title = 'صفحتي'; tab = 'me'; }

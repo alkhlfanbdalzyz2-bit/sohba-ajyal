@@ -112,6 +112,7 @@ exports.handler = async (event) => {
   if (/^(m-|alb-)/.test(a)) { const r = await MD.act(a, b); if (r) return J(r[1], r[0]); }
   if (a === 'adm-sub') { const ok = await AP.addAdmin(event, b.sub); if (!ok) return J({}, 400); const n = await AP.notifyAdmins(event, '✅ تم تفعيل الإشعارات', 'بيوصلك إشعار هني كل ما يوصل اقتراح جديد', 'https://sohba-admin.netlify.app/?s=sug', 'adm-test'); return J({ ok: true, sent: n }); }
   if (a === 'adm-unsub') { await AP.delAdmin(event, b.ep); return J({ ok: true }); }
+  if (a === 'wk-test') { const r = await require('../lib/weekly').report(); const n = await AP.notifyAdmins(event, r.title, r.body, 'https://sohba-admin.netlify.app/', 'adm-wk'); return J({ ok: true, n, r }); }
   if (a === 'adm-test') { const n = await AP.notifyAdmins(event, '🔔 تجربة', 'الإشعارات شغالة 👍', 'https://sohba-admin.netlify.app/?s=sug', 'adm-test'); return J({ ok: true, sent: n }); }
   if (a === 'chal-kick') { const h = String(b.h || ''); if (!/^[0-9a-f]{32}$/.test(h)) return J({}, 400); const chs = CH.cs(), c = await CH.cur(chs); await chs.delete('p/' + c.id + '/' + h); return J({ ok: true }); }
   if (a === 'chal-days') { const h = String(b.h || ''); if (!/^[0-9a-f]{32}$/.test(h) || !Array.isArray(b.d)) return J({}, 400); const chs = CH.cs(), c = await CH.cur(chs), st = CH.state(c), key = 'p/' + c.id + '/' + h, rec = await chs.get(key, { type: 'json' }); if (!rec) return J({}, 404);
@@ -153,6 +154,11 @@ exports.handler = async (event) => {
   if (a === 'poll-on') { const p = await PL.cur(ps); if (!p) return J({}, 404); p.on = b.on ? 1 : 0; await ps.setJSON('poll-cur', p); return J({ ok: true }); }
   if (a === 'cfg') {
     const c = (await ps.get('site-cfg', { type: 'json' })) || {};
+    if ('pin' in b){ const p = b.pin; if (p && typeof p === 'object' && String(p.t || '').trim()){ const h = String(p.h || '').trim().slice(0, 300); c.pin = { t: String(p.t).trim().slice(0, 60), s: String(p.s || '').trim().slice(0, 90), e: String(p.e || '📌').trim().slice(0, 4), h: /^(#\/|https:\/\/)/.test(h) ? h : '#/', until: /^\d{4}-\d{2}-\d{2}$/.test(p.until || '') ? p.until : undefined, at: Date.now() }; } else delete c.pin; }
+    if (b.evAdd && typeof b.evAdd === 'object'){ const v = b.evAdd; if (/^\d{4}-\d{2}-\d{2}$/.test(v.date || '') && String(v.t || '').trim()){ const E = c.events = (c.events || []).filter(x => x.date >= new Date(Date.now() + 3 * 3600e3 - 30 * 864e5).toISOString().slice(0, 10));
+      const ev = { id: v.id && E.some(x => x.id === v.id) ? String(v.id) : 'e' + Date.now().toString(36), t: String(v.t).trim().slice(0, 60), date: v.date, time: /^\d{2}:\d{2}$/.test(v.time || '') ? v.time : undefined, place: String(v.place || '').trim().slice(0, 50) || undefined, note: String(v.note || '').trim().slice(0, 140) || undefined, rem: v.rem ? 1 : 0 };
+      const i = E.findIndex(x => x.id === ev.id); if (i >= 0) E[i] = ev; else E.push(ev); E.sort((x, y) => (x.date + (x.time || '')).localeCompare(y.date + (y.time || ''))); } }
+    if (b.evDel){ c.events = (c.events || []).filter(x => x.id !== String(b.evDel)); }
     if (b.tx && typeof b.tx === 'object'){ const T = c.tx || {}; ['heroP','crsT','crsS','chT','chS','moreT','moreS'].forEach(k => { if (k in b.tx){ const v = String(b.tx[k] || '').trim().slice(0, 140); if (v) T[k] = v; else delete T[k]; } }); c.tx = T; }
     if (b.hide && typeof b.hide === 'object'){ const H = c.hide || {}; ['srch','about','more'].forEach(k => { if (k in b.hide){ if (b.hide[k]) H[k] = 1; else delete H[k]; } }); c.hide = H; }
     if ('banner' in b) { const t = String(b.banner || '').trim().slice(0, 140); if (t) c.banner = { t, tone: b.tone === 'warn' ? 'warn' : 'info', at: Date.now() }; else delete c.banner; }

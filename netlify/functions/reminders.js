@@ -88,6 +88,15 @@ exports.handler = async (event) => {
   const n = kwNow(), t = times(n.y, n.m, n.d), date = n.y + '-' + n.m + '-' + n.d;
   try { await seedVids(store(event), n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('seedv', String(e)); }
   try { if (n.y === 2026 && n.m === 12 && n.d === 2){ const CH = require('../lib/chal'), chs = CH.cs(); if (!(await chs.get('end-once-1202'))){ const c = await CH.cur(chs); if (!c.end){ c.end = Date.now(); await chs.setJSON('cur', c); } await chs.set('end-once-1202', '1'); } } } catch(e){ console.log('chal end', String(e)); } // إنهاء تحدي رجال الفجر اليوم بطلب بو عمر
+  // التقرير الأسبوعي: الجمعة ٨ بالليل لجهاز بو عمر بس
+  try { if (n.dow === 5 && n.h >= 20 && n.h < 21){ const ps = store(event), mk = 'rem-sent/wk/' + date; if (!(await ps.get(mk))){ await ps.set(mk, '1'); const W = require('../lib/weekly'), r = await W.report(); await require('../lib/adminpush').notifyAdmins(event, r.title, r.body, 'https://sohba-admin.netlify.app/', 'adm-wk'); } } } catch(e){ console.log('weekly', String(e)); }
+  // تذكير مواعيد التقويم: قبل الموعد بيوم الساعة ٨ بالليل (للموعد اللي مفعّل له التذكير)
+  try { if (n.h >= 20 && n.h < 21){ const ps = store(event), c = (await ps.get('site-cfg', { type: 'json' })) || {}, tmr = require('../lib/weekly').kd(-1);
+    for (const ev of (c.events || [])){ if (!ev.rem || ev.date !== tmr) continue; const mk = 'rem-sent/ev/' + ev.id; if (await ps.get(mk)) continue; await ps.set(mk, '1');
+      const tm = /^\d{2}:\d{2}$/.test(ev.time || '') ? (() => { const [h, m] = ev.time.split(':').map(Number); return '🕐 الساعة ' + ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' الصبح' : ''); })() : '';
+      const body = [tm, ev.place ? '📍 ' + ev.place : ''].filter(Boolean).join(' · ') + (tm || ev.place ? ' ' : '') + 'لا تفوتكم 🤍';
+      const r = await broadcast(ps, JSON.stringify({ title: '📅 بكرة: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id }));
+      const log = (await ps.get('admin-log', { type: 'json' })) || []; log.unshift({ title: '📅 بكرة: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id, at: Date.now(), sent: r.sent, sched: 1 }); await ps.setJSON('admin-log', log.slice(0, 40)); } } } catch(e){ console.log('ev rem', String(e)); }
   try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
   let TIX = {}; try { TIX = (await store(event).get('pref-t', { type: 'json' })) || {}; await runCustom(store(event), n, date, TIX); } catch(e){ console.log('custom err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة
