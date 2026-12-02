@@ -57,6 +57,7 @@ input[type=file]{display:none!important}
 .pp .mut{margin-top:6px;font-size:12.5px}.pp .mut b{color:#fff}
 .strip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:8px}.strip i{height:8px;border-radius:3px;background:#ffffff14}.strip i.on{background:var(--g)}
 .ppk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ppk span{font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--c2);color:var(--m)}
+.tgl{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:8px;padding:13px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--m);font:inherit;font-size:14px}.tgl b{font-size:12.5px;padding:4px 10px;border-radius:99px;background:#ffffff14}.tgl.on{color:#fff}.tgl.on b{background:var(--ok);color:#04220f}
 </style></head><body>
 <header><div class="hd"><div><h1>🎛️ لوحة التحكم</h1><small>صحبة أجيال · كل شي هني بدون نشر · <button class="out" id="lo">خروج</button></small></div><button class="rf" id="rf">↻ تحديث</button></div>
 <nav id="nav"><button data-s="home" class="on">📊 الرئيسية</button><button data-s="ppl">👥 الشباب</button><button data-s="sug">📮 الاقتراحات</button><button data-s="push">🔔 الإشعارات</button><button data-s="stats">📈 الإحصائيات</button><button data-s="media">🖼️ الصور</button><button data-s="chal">🏆 التحدي</button><button data-s="site">⚙️ الموقع</button></nav></header>
@@ -209,8 +210,16 @@ function pollCard(){var P=D.poll||{},c=P.cur,H=P.hist||[];
  '<details style="margin-top:12px"><summary>➕ تصويت جديد</summary><div class="mut">يوقف التصويت الحالي وينحفظ بالسجل. يطلع للشباب بالرئيسية وبالجرس.</div><label>السؤال</label><input id="plq" maxlength="120" placeholder="مثلاً: وين الرحلة الجاية؟">'+
  [1,2,3,4].map(function(i){return'<input class="plop" maxlength="40" placeholder="خيار '+ar(i)+(i>2?' (اختياري)':'')+'" style="margin-top:6px">'}).join('')+'<div class="row" style="margin-top:10px"><button class="btn sp" id="plnew">ابدأ التصويت</button></div></details>'+
  (H.length?'<details style="margin-top:10px"><summary>🗂️ التصويتات السابقة ('+ar(H.length)+')</summary>'+H.map(function(h){return'<div style="margin-top:10px"><div class="plq">'+esc(h.q)+'</div>'+plBars(h.opts,h.c)+'</div>'}).join('')+'</details>':'')+'</div>'}
+var TXF=[['heroP','🏠 الرئيسية · الجملة تحت «صحبة أجيال القرآن»','نحو بناء جيل صالح بنفسه، مُصلح لغيره'],['crsT','📚 الكورس · العنوان بعد ما ينتهي','وترقّبوا الكورس القادم 🔥'],['crsS','📚 الكورس · السطر اللي تحته','سنُعلمكم فور فتح التسجيل إن شاء الله'],['chT','🏆 التحدي · العنوان لما ما فيه تحدي','ترقّبوا التحدي القادم 🔥'],['chS','🏆 التحدي · السطر اللي تحته','منافسة جديدة على الخير… استعدّوا'],['moreT','🎥 ألبوم الرحلة الختامية · العنوان فوق الصور','ترقّبوا التغطية كاملة'],['moreS','🎥 ألبوم الرحلة الختامية · السطر اللي تحته','نضيف المزيد من الصور والفيديوهات قريبًا إن شاء الله']];
+var HDF=[['srch','🔍 مربع البحث بالرئيسية'],['about','ℹ️ قسم «من نحن» بالرئيسية'],['more','🎥 بطاقة «ترقّبوا التغطية» بألبوم الرحلة']];
+function txCard(){var T=D.cfg.tx||{},H=D.cfg.hide||{};
+ return '<div class="card"><h3>📝 نصوص الموقع</h3><div class="mut">غيّر أي نص واضغط حفظ، ويتغير بالموقع خلال دقيقة. خلّه فاضي يرجع النص الأصلي.</div>'+
+ TXF.map(function(f){return'<label>'+f[1]+'</label><input data-tx="'+f[0]+'" maxlength="140" value="'+esc(T[f[0]]||'')+'" placeholder="'+esc(f[2])+'">'}).join('')+
+ '<button class="btn sp" id="txsave" style="margin-top:12px;width:100%">حفظ النصوص</button></div>'+
+ '<div class="card"><h3>👁️ إظهار وإخفاء</h3><div class="mut">اضغط على أي واحد يتبدّل بين ظاهر ومخفي</div>'+
+ HDF.map(function(f){var off=!!H[f[0]];return'<button class="tgl'+(off?'':' on')+'" data-hd="'+f[0]+'"><span>'+f[1]+'</span><b>'+(off?'مخفي':'ظاهر ✓')+'</b></button>'}).join('')+'</div>'}
 function vSite(){var b=D.cfg.banner||{},p=D.cfg.prog||{};
- return pollCard()+vidCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
+ return pollCard()+vidCard()+txCard()+'<div class="card"><h3>📢 شريط تنبيه فوق الموقع</h3><div class="mut">يطلع للكل فوق الصفحة الرئيسية، مثل: «البرنامج اليوم تأجل»</div><label>نص التنبيه</label><input id="bt" maxlength="140" value="'+esc(b.t||'')+'" placeholder="اكتب التنبيه…">'+
  '<div class="seg" id="btone"><button data-t="info" class="'+(b.tone!=='warn'?'on':'')+'">💙 عادي</button><button data-t="warn" class="'+(b.tone==='warn'?'on':'')+'">⚠️ مهم</button></div>'+
  '<div class="row" style="margin-top:10px"><button class="btn sp" id="bsave">حفظ ونشره</button>'+(b.t?'<button class="btn dl" id="bclr">شيله</button>':'')+'</div></div>'+
  '<div class="card"><h3>🕐 تعديل وقت البرنامج</h3><div class="mut">يغيّر الوقت والمكان بخانة البرنامج القادم بدون نشر. اتركه فاضي عشان يرجع للأصلي.</div>'+
@@ -226,6 +235,8 @@ function pv(){$('#pvt').textContent=$('#pt').value||'العنوان';$('#pvb').t
 function go(s){SEC=s;try{sessionStorage.setItem('sec',s)}catch(_){}render();scrollTo(0,0)}
 document.addEventListener('click',function(e){var t=e.target;
  var nb=t.closest('#nav button');if(nb){go(nb.dataset.s);return}
+ if(t.closest('#txsave')){var tx={};Array.prototype.forEach.call(document.querySelectorAll('[data-tx]'),function(i){tx[i.dataset.tx]=i.value});api({a:'cfg',tx:tx}).then(function(){toast('انحفظ ✅ يتغير خلال دقيقة');return load()}).catch(function(){toast('صار خطأ')});return}
+ var hd=t.closest('[data-hd]');if(hd){var o={};o[hd.dataset.hd]=hd.classList.contains('on')?1:0;hd.disabled=true;api({a:'cfg',hide:o}).then(function(){toast(o[hd.dataset.hd]?'انخفى ✅':'رجع ظاهر ✅');return load()}).catch(function(){hd.disabled=false;toast('صار خطأ')});return}
  var pf=t.closest('[data-pf]');if(pf){PF=pf.dataset.pf;render();return}
  var g=t.closest('[data-go]');if(g){go(g.dataset.go);return}
  if(t.closest('#lo')){KEY='';try{localStorage.removeItem('k')}catch(_){}login();return}
