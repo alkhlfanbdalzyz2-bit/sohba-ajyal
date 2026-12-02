@@ -86,6 +86,7 @@ exports.handler = async (event) => {
   try { await runSched(store(event)); } catch(_){}
   const n = kwNow(), t = times(n.y, n.m, n.d), date = n.y + '-' + n.m + '-' + n.d;
   try { await seedVids(store(event), n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('seedv', String(e)); }
+  try { if (n.y === 2026 && n.m === 12 && n.d === 2){ const CH = require('../lib/chal'), chs = CH.cs(); if (!(await chs.get('end-once-1202'))){ const c = await CH.cur(chs); if (!c.end){ c.end = Date.now(); await chs.setJSON('cur', c); } await chs.set('end-once-1202', '1'); } } } catch(e){ console.log('chal end', String(e)); } // إنهاء تحدي رجال الفجر اليوم بطلب بو عمر
   try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
   let TIX = {}; try { TIX = (await store(event).get('pref-t', { type: 'json' })) || {}; await runCustom(store(event), n, date, TIX); } catch(e){ console.log('custom err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة

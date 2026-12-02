@@ -117,6 +117,7 @@ exports.handler = async (event) => {
   if (a === 'chal-days') { const h = String(b.h || ''); if (!/^[0-9a-f]{32}$/.test(h) || !Array.isArray(b.d)) return J({}, 400); const chs = CH.cs(), c = await CH.cur(chs), st = CH.state(c), key = 'p/' + c.id + '/' + h, rec = await chs.get(key, { type: 'json' }); if (!rec) return J({}, 404);
     const want = new Set(b.d.map(String).filter(k => st.days.includes(k))), D = rec.d || {}; for (const k of st.days){ if (want.has(k)){ if (!CH.has(rec, k)) D[k] = 'adm'; } else delete D[k]; }
     rec.d = D; delete rec.left; await chs.setJSON(key, rec); return J({ ok: true }); }
+  if (a === 'chal-end') { const chs = CH.cs(), c = await CH.cur(chs); if (b.undo) delete c.end; else c.end = Date.now(); await chs.setJSON('cur', c); return J({ ok: true, c }); }
   if (a === 'chal-set') { const t = String(b.t || '').trim().slice(0, 40), from = String(b.from || ''), days = Math.max(1, Math.min(30, +b.days || 7));
     if (!t || !/^\d{4}-\d{1,2}-\d{1,2}$/.test(from)) return J({ err: 'bad' }, 400);
     const chs = CH.cs(), old = await CH.cur(chs), f = from.split('-').map(Number).join('-');
