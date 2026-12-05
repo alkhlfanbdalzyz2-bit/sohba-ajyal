@@ -2337,6 +2337,15 @@ h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 .hm-lsgo{color:var(--t3)}.hm-lsgo svg{width:18px;height:18px}
 .hmv{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .hmv.in{opacity:1;transform:none}
+
+.hm-fa{display:block;text-decoration:none;color:var(--ink);border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line2);box-shadow:0 20px 44px -22px rgba(0,0,0,.75)}
+.hm-fai{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}.hm-fai img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hm-fai em{position:absolute;top:12px;right:12px;font-style:normal;font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--gBtn);color:#2a1200}
+.hm-fax{display:flex;align-items:center;gap:12px;padding:13px 16px 15px}.hm-fax>span:first-child{flex:1;display:grid;gap:1px}
+.hm-fax small{color:var(--or);font-weight:800;font-size:12px}.hm-fax b{font-family:var(--disp);font-size:19px}.hm-fax i{font-style:normal;color:var(--t3);font-size:12.5px}
+.hm-fago{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gBtn);color:#2a1200}.hm-fago svg{width:18px;height:18px}
+.hm-tlx b{font-size:14.5px;line-height:1.45}.hm-tlx small{color:var(--t3)!important;font-weight:500!important;font-size:11.5px!important}
+.hm-stc{margin-top:18px}
 </style>
 </head>
 <body>
@@ -4092,18 +4101,17 @@ document.addEventListener('change', function(ev){ var inp = ev.target; if (!inp.
 document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('[data-avrm]')){ store('av', null); tkToast('أُزيلت الصورة'); route(); } });
 function homeX(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر', en = store('chE');
   var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
-  var NW = [['#/khutah/trip','gal/tt59.webp','جديد','الرحلة الختامية «فبهداهم اقتده»', mediaCount(KTRIP)],['#/awards','assets/cv-awards.webp','','منصة التتويج', ar(AW.length)+' تتويج'],['#/dir3','assets/cv-dir3.webp','','الدرع الحصين ١٠','تغطية المسابقة'],['#/khutah/photos','assets/cv-khutah-ph.webp','','كورس على خطاه ﷺ','صور وفيديو الكورس']];
-  var TL = [['#/khutah','assets/cv-khutah.webp','الكورسات','كورس على خطاه ﷺ'],['#/album/rattil','assets/cv-rattil.webp','الكورسات','كورس ورتّل'],['#/album/designs','assets/cv-designs.webp','الإبداع','تصاميم النادي'],['#/me/videos','assets/cv-group.webp','للفائدة','الفيديوهات المفيدة']];
-  var LS = [['#/adhkar',I.beads,'أذكاري','الصباح والمساء والنوم وبعد الصلاة'],['#/calendar',TI.cal,'التقويم','مواعيد الصحبة القادمة'],['#/favs',HEART,'المفضلة','ما حفظته من آيات وأذكار'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي','إنجازاتك في الصحبة']];
+  var mc = function(L){ return ar(mediaCount(L || [])); };
+  var kp = (COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0] || {}).items || [];
+  var AL = [['#/khutah/photos','assets/cv-khutah-ph.webp','كورس على خطاه ﷺ', mc(kp)]].concat(PAST.concat(MORE).map(function(x){ return ['#/album/'+x.id, x.cover, x.t, mc(x.items)]; }));
+  var LS = [['#/awards',TI.trophy,'منصة التتويج',ar(AW.length)+' تتويج'],['#/adhkar',I.beads,'أذكاري','الصباح والمساء والنوم وبعد الصلاة'],['#/me/videos',TI.film2,'الفيديوهات المفيدة','دروس ومقاطع نافعة'],['#/calendar',TI.cal,'التقويم','مواعيد الصحبة القادمة'],['#/favs',HEART,'المفضلة','ما حفظته من آيات وأذكار'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي','إنجازاتك في الصحبة']];
   return sugLux()+
     '<a class="bt bt-me lux" href="#/me"><span class="btring'+(store('av') ? ' hasav' : '')+'" style="--p:'+d.pc+'">'+(store('av') ? '<img loading="lazy" decoding="async" src="'+store('av')+'" alt=""><em>'+ar(d.pc)+'٪</em>' : '<b>'+ar(d.pc)+'٪</b><small>يومك</small>')+'</span><span class="btx"><small>'+(hr < 12 ? 'صباح الخير' : 'مساء الخير')+(w ? ' يا '+e(w.first) : '')+'</small><b>صفحتي</b><span>🕌 '+np.n+' '+np.at+' · '+np.left+'</span>'+(sk ? '<em>🔥 '+ar(sk)+' يوم متتالي</em>' : '<em>أذكارك ووردك ومهامك</em>')+'</span><span class="btgo">‹</span></a>'+
-    '<div class="hm-hxh"><h2>جديد الصحبة</h2><a href="#/memories">الكل ‹</a></div>'+
-    '<div class="hm-nwr">'+NW.map(function(x){ return '<a class="hm-nwc hmv" href="'+x[0]+'"><span class="hm-nwi"><img loading="lazy" decoding="async" src="'+x[1]+'" alt="">'+(x[2] ? '<em>'+x[2]+'</em>' : '')+'<i>'+GO+'</i></span><b>'+x[3]+'</b><small>'+x[4]+'</small></a>'; }).join('')+'</div>'+
     '<div class="hm-hxh"><h2>زاد اليوم</h2><small>آية · حديث · فيديو</small></div><div id="zadSlot">'+zadLux()+'</div>'+
-    '<div class="hm-hxh"><h2>الأقسام</h2></div>'+
-    '<a class="hm-ftc hmv" href="#/memories"><span class="hm-ftrings"></span><span class="hm-ftx"><small>الذكريات</small><b>لحظات الصحبة<br>في مكان واحد</b><span class="hm-ftb">'+TI.play+' تصفّح الصور والفيديوهات</span></span><span class="hm-ftic">'+I.pic+'</span></a>'+
+    '<div class="hm-hxh"><h2>الذكريات</h2><a href="#/memories">الكل ‹</a></div>'+
+    '<a class="hm-fa hmv" href="#/khutah/trip"><span class="hm-fai"><img loading="lazy" decoding="async" src="gal/tp59.jpg" alt=""><em>جديد</em></span><span class="hm-fax"><span><small>الرحلة الختامية</small><b>«فبهداهم اقتده»</b><i>'+mc(KTRIP)+'</i></span><span class="hm-fago">'+GO+'</span></span></a>'+
+    '<div class="hm-tlg">'+AL.map(function(x){ return '<a class="hm-tlc hmv" href="'+x[0]+'"><span class="hm-tli"><img loading="lazy" decoding="async" src="'+x[1]+'" alt=""></span><span class="hm-tlx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'; }).join('')+'</div>'+
     '<a class="hm-stc hmv" href="#/challenge"><span class="hm-stic">'+TI.trophy+'</span><span class="hm-stx"><small>'+(en ? 'انتهى التحدي · ترقّبوا القادم' : 'التحدي الأسبوعي')+'</small><b>'+e(ch)+'</b></span><span class="hm-stgo">'+GO+'</span></a>'+
-    '<div class="hm-tlg">'+TL.map(function(x){ return '<a class="hm-tlc hmv" href="'+x[0]+'"><span class="hm-tli"><img loading="lazy" decoding="async" src="'+x[1]+'" alt=""></span><span class="hm-tlx"><small>'+x[2]+'</small><b>'+x[3]+'</b></span></a>'; }).join('')+'</div>'+
     '<div class="hm-lsg hmv">'+LS.map(function(x){ return '<a class="hm-lsr" href="'+x[0]+'"><span class="hm-lsi">'+x[1]+'</span><span class="hm-lsx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><span class="hm-lsgo">'+GO+'</span></a>'; }).join('')+'</div>'; }
 function bento(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر';
   return sugLux()+
