@@ -20,7 +20,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp">
 <script>
 (function(){
@@ -2232,6 +2232,24 @@ a,button{-webkit-tap-highlight-color:transparent}
 .ptop .pi{position:relative}.ptop .pi::after{content:"";position:absolute;inset:-9px;background:var(--star) center/contain no-repeat;opacity:.55;pointer-events:none}
 .hc::after,.cth::after{content:"";position:absolute;width:220px;height:220px;left:-70px;top:40px;z-index:0;background:var(--star) center/contain no-repeat;opacity:.10;pointer-events:none}
 h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
+
+/* المدخل كما كان */
+#splash,#splash *{font-family:"El Messiri","Amiri","Tajawal",system-ui,sans-serif}
+/* أقوى: نقشة النجوم بالخلفية مثل النفيس */
+:root[data-theme="dark"]{--bg:#020c22;--bg2:#03112c;--card:#061a42;--card2:#08214f;--line2:rgba(247,148,29,.26)}
+:root[data-theme="dark"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' fill='none' stroke='%23F7941D' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/64px 64px}
+:root[data-theme="light"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' fill='none' stroke='%23F7941D' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/64px 64px}
+.hc::after{width:300px;height:300px;left:50%;top:6px;margin-left:-150px;opacity:.16}
+/* صورتي داخل نجمة */
+.mhav.big{position:relative}.mhav.big::after{content:"";position:absolute;inset:-12px;background:var(--star) center/contain no-repeat;opacity:.9;pointer-events:none;animation:stSpin 40s linear infinite}
+@keyframes stSpin{to{transform:rotate(360deg)}}
+/* البطاقات الكبيرة: لمسة نجمة */
+.sgl,.adhero,.cth,.ctn{position:relative;overflow:hidden}
+.adc{border:1px solid rgba(247,148,29,.22)}
+.adc.moon{background:radial-gradient(110% 80% at 100% 0,rgba(247,148,29,.22),transparent 60%),linear-gradient(160deg,#0b2a66,#04122e)!important}
+.adc.bed{background:radial-gradient(110% 80% at 0 0,rgba(39,170,225,.22),transparent 60%),linear-gradient(160deg,#1d2a6e,#070f30)!important}
+.adc::after{content:"";position:absolute;width:120px;height:120px;left:-36px;bottom:-40px;background:var(--star) center/contain no-repeat;opacity:.18;pointer-events:none}
+.adc{position:relative;overflow:hidden}
 </style>
 </head>
 <body>
