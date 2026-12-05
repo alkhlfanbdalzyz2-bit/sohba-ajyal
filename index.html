@@ -2297,9 +2297,31 @@ h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 .orh b{background:linear-gradient(180deg,#fff,#FFD9A8);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme="light"] .orh b{background:none;color:var(--ink)}
 /* الأزرار الأساسية */
-.btn,.zplay,.sply,.obnx{background:var(--gBtn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(242,106,33,.35)!important}
+.btn,.zplay:not([data-qadk]),.sply,.obnx{background:var(--gBtn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(242,106,33,.35)!important}
 /* البطاقات: حد علوي ذهبي-برتقالي */
 .sgl,.adhero,.cth,.ctn,.pinc,.evc.nx{box-shadow:inset 0 1px 0 rgba(255,193,107,.25),0 18px 40px -18px rgba(0,0,0,.6)}
+.bt-aw{min-height:196px}.bt-aw .btbg{background-size:auto 118%!important;background-position:53% 0!important}
+.bt-aw::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(2,12,34,.92) 100%)}
+.bt-aw .btx b{font-size:16px}.bt-aw .btx{flex:none;margin-top:auto;align-content:end}
+
+/* ===== بدل النجمة: لمسة شعار النادي (النقاط والحلقات بالبرتقالي والسماوي) ===== */
+:root[data-theme="dark"] body::before{opacity:.09;background:radial-gradient(circle,#F7941D 1.1px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+:root[data-theme="light"] body::before{opacity:.10;background:radial-gradient(circle,#F7941D 1.1px,transparent 1.7px) 0 0/26px 26px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+.orh span::before,.orh span::after{width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFD9A8,#F7941D 60%,#E2700F);filter:drop-shadow(0 0 6px rgba(247,148,29,.8))}
+.orh span::after{background:radial-gradient(circle at 35% 35%,#BDEBFF,#27AAE1 60%,#1C75BC);filter:drop-shadow(0 0 6px rgba(39,170,225,.8))}
+/* الميداليات: مربعات ناعمة لامعة */
+.qa6 a span,.mtools a span,.mo-g a span,.sic,.chic,.btic,.stg-ic,.ptop .pi{-webkit-mask:none!important;mask:none!important;border-radius:18px!important;background:var(--gBtn)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -3px 8px rgba(160,60,0,.25),0 8px 20px rgba(242,106,33,.38)!important}
+.qa6 a span{width:50px!important;height:50px!important;border-radius:16px!important}.mtools a span,.mo-g a span{width:44px!important;height:44px!important;border-radius:14px!important}
+.ptop .pi{width:58px!important;height:58px!important;filter:none;outline:1px solid rgba(247,148,29,.35);outline-offset:5px}
+/* حلقات متدرجة (برتقالي → سماوي) بدل النجمة */
+.brand .lg::before{inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#F7941D,#FFC16B,#27AAE1,#1C75BC,#F7941D);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:stSpin 8s linear infinite}
+.brand .lg{box-shadow:none}
+.mhav.big::after{inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,#F7941D,#FFC16B,#27AAE1,#1C75BC,#F7941D);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));opacity:1;animation:stSpin 8s linear infinite}
+.tme svg{-webkit-mask:none;mask:none;border-radius:50%;padding:14px;margin-top:-36px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(247,148,29,.55),0 12px 26px rgba(242,106,33,.5)}
+.tme{filter:none}
+/* زخرفة خلفية الهيدر والبطاقات: حلقات دائرية مثل الشعار */
+.hc::after,.cth::after{background:radial-gradient(circle,transparent 46%,rgba(247,148,29,.9) 46.5%,transparent 47.5%,transparent 58%,rgba(39,170,225,.8) 58.5%,transparent 59.5%,transparent 70%,rgba(247,148,29,.6) 70.5%,transparent 71.5%)!important;opacity:.22;width:340px;height:340px;margin-left:-170px;top:-30px}
+.adc::after{background:radial-gradient(circle,transparent 52%,rgba(255,255,255,.9) 53%,transparent 55%,transparent 68%,rgba(255,255,255,.6) 69%,transparent 71%)!important;opacity:.16;width:150px;height:150px;left:-50px;bottom:-55px}
 </style>
 </head>
 <body>
