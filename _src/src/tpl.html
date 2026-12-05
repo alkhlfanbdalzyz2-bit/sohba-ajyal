@@ -2338,7 +2338,7 @@ var BASIRA = [];
 var RATTIL = [];
 'v1,v2,v3,i409,i410,i411,i412,i413,i414,i415,i416,i417,i418,i419,i421,i422,i423,i424,i425,i426,i427,i428,i429,i430,i431,i432,i433,i434,i435,i436,i437,v4,v5'.split(',').forEach(function(x){ var n = x.slice(1); RATTIL.push(x[0]==='i' ? { type:'img', src:'gal/p'+n+'.jpg', th:'gal/t'+n+'.webp' } : { type:'video', src:'media/rv'+n+'.mp4', poster:'media/rv'+n+'.webp' }); });
 
-var KTRIP = []; ['v1-39','v40','v41','p1-7','p8','p10','p9','p11','v42-48'].forEach(function(g){ var t = g[0], r = g.slice(1).split('-'), a = +r[0], b = +(r[1] || r[0]); for (var ti = a; ti <= b; ti++) KTRIP.push(t === 'v' ? { type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' } : { type:'img', src:'gal/tp'+ti+'.jpg', th:'gal/tt'+ti+'.webp' }); });
+var KTRIP = []; ['v1-39','v40','v41','p1-7','p8','p10','p9','p11','v42-52','p12','p13','v53-66'].forEach(function(g){ var t = g[0], r = g.slice(1).split('-'), a = +r[0], b = +(r[1] || r[0]); for (var ti = a; ti <= b; ti++) KTRIP.push(t === 'v' ? { type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' } : { type:'img', src:'gal/tp'+ti+'.jpg', th:'gal/tt'+ti+'.webp' }); });
 var COURSE = { id:'khutah', t:'كورس على خطاه', poster:'assets/khutah.webp', parts:[
   { id:'photos', t:'صور وفيديو الكورس', s:'لحظات كورس على خطاه', icon:'pic', items:KPH },
   { id:'trip', t:'الرحلة الختامية «فبهداهم اقتده»', s:'تغطية الرحلة الختامية للكورس', icon:'pic', items:KTRIP, more:1 },
