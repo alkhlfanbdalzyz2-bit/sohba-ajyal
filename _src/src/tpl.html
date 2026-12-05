@@ -2338,10 +2338,10 @@ var BASIRA = [];
 var RATTIL = [];
 'v1,v2,v3,i409,i410,i411,i412,i413,i414,i415,i416,i417,i418,i419,i421,i422,i423,i424,i425,i426,i427,i428,i429,i430,i431,i432,i433,i434,i435,i436,i437,v4,v5'.split(',').forEach(function(x){ var n = x.slice(1); RATTIL.push(x[0]==='i' ? { type:'img', src:'gal/p'+n+'.jpg', th:'gal/t'+n+'.webp' } : { type:'video', src:'media/rv'+n+'.mp4', poster:'media/rv'+n+'.webp' }); });
 
-var KTRIP = []; ['v1-39','v40','v41','p1-7','p8','p10','p9','p11','v42-52','p12','p13','v53-101','p14-18','v102-108','p19','v109-115','p20','p21','v116','p22','p23','p24','p25','v117-130','p26-29','v131-132','p30','v133-148','p31','v149-154','p32','p33','v155-156','p34','p35','v157','p36','p37','v158','p38','p39','v159','p40-43','v160','p44','p45','v161','p46-48','v162','p49-51','v163','p52','v164-165','p53','v166'].forEach(function(g){ var t = g[0], r = g.slice(1).split('-'), a = +r[0], b = +(r[1] || r[0]); for (var ti = a; ti <= b; ti++) KTRIP.push(t === 'v' ? { type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' } : { type:'img', src:'gal/tp'+ti+'.jpg', th:'gal/tt'+ti+'.webp' }); });
+var KTRIP = []; ['v1-39','v40','v41','p1-7','p8','p10','p9','p11','v42-52','p12','p13','v53-101','p14-18','v102-108','p19','v109-115','p20','p21','v116','p22','p23','p24','p25','v117-130','p26-29','v131-132','p30','v133-148','p31','v149-154','p32','p33','v155-156','p34','p35','v157','p36','p37','v158','p38','p39','v159','p40-43','v160','p44','p45','v161','p46-48','v162','p49-51','v163','p52','v164-165','p53','v166','p54','v167-168','p55','v169','p56','v170','p57-59'].forEach(function(g){ var t = g[0], r = g.slice(1).split('-'), a = +r[0], b = +(r[1] || r[0]); for (var ti = a; ti <= b; ti++) KTRIP.push(t === 'v' ? { type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' } : { type:'img', src:'gal/tp'+ti+'.jpg', th:'gal/tt'+ti+'.webp' }); });
 var COURSE = { id:'khutah', t:'كورس على خطاه', poster:'assets/khutah.webp', parts:[
   { id:'photos', t:'صور وفيديو الكورس', s:'لحظات كورس على خطاه', icon:'pic', items:KPH },
-  { id:'trip', t:'الرحلة الختامية «فبهداهم اقتده»', s:'تغطية الرحلة الختامية للكورس', icon:'pic', items:KTRIP, more:1 },
+  { id:'trip', t:'الرحلة الختامية «فبهداهم اقتده»', s:'تغطية الرحلة الختامية للكورس', icon:'pic', items:KTRIP },
   { id:'halaqat', t:'لوحة نقاط حلقة القرآن الكريم', s:'درجات الحلقات كل أسبوع', icon:'board', items:[] },
   { id:'challenges', t:'لوحة تحديات الكورس', s:'أبطال التحديات', icon:'flag', items:[] }
 ]};
@@ -2537,7 +2537,7 @@ function potdHTML(){ var p = potd(); if (!p) return ''; return '<button type="bu
 document.addEventListener('click', function(ev){ if (!ev.target.closest || !ev.target.closest('[data-potd]')) return; var p = potd(); if (p) try { vwOpenList(p.a.items, p.i); } catch(_){ location.hash = '#/album/'+p.a.id; } });
 function galleryPage(){ actPing('mem');
   var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
-  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP)+(HID('more') ? '' : ' · والمزيد قريبًا') }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
+  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP) }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
     .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
     .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
   var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
