@@ -30,7 +30,7 @@ async function data(event){
   (await vs.list({ prefix: 'pv/' })).blobs.forEach(b => { const p = b.key.split('/'); if (p[2] >= from7) pages[p[1]] = (pages[p[1]] || 0) + 1; });
   const clicks = {}; (await vs.list({ prefix: 'clk/' })).blobs.forEach(b => { const t = b.key.split('/')[1]; clicks[t] = (clicks[t] || 0) + 1; });
   const rem = {}; await Promise.all((await ps.list({ prefix: 'sub/' })).blobs.map(async b => { const p = eff(await ps.get('pref/' + b.key.slice(4), { type: 'json' })); Object.keys(p).forEach(k => rem[k] = (rem[k] || 0) + 1); }));
-  const items = (await loadAll(ss, 'm/')).sort((a, b) => b.t - a.t).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, rt: i.rt || null, reach: !!i.th, push: !!i.pk, et: i.et || null, c: i.c || [], ua: i.ua || null }));
+  const items = (await loadAll(ss, 'm/')).sort((a, b) => b.t - a.t).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, rt: i.rt || null, reach: !!i.th, push: !!i.pk, et: i.et || null, c: i.c || [], ua: i.ua || null, nr: i.nr || null }));
   const trash = (await loadAll(ss, 'd/')).sort((a, b) => ((b.del && b.del.at) || 0) - ((a.del && a.del.at) || 0)).map(i => ({ id: i.id, m: i.m, t: i.t, r: i.r || null, del: i.del, h: i.h || [] }));
   const log = (await ps.get('admin-log', { type: 'json' })) || [];
   const remlog = (await ps.get('rem-log', { type: 'json' })) || [];
@@ -92,7 +92,7 @@ exports.handler = async (event) => {
     if (i === -1){ if (!rec.r) return J({}, 404); rec.r = r; } else { const c = (rec.c || [])[i]; if (!c || c.by !== 'a') return J({}, 404); c.m = r; c.et = Date.now(); }
     await ss.setJSON('m/' + sid, rec); return J({ ok: true });
   }
-  if (a === 'seen') { if (!idOk) return J({}, 400); const rec = await ss.get('m/' + sid, { type: 'json' }); if (rec && rec.ua){ delete rec.ua; await ss.setJSON('m/' + sid, rec); } return J({ ok: true }); }
+  if (a === 'seen') { if (!idOk) return J({}, 400); const rec = await ss.get('m/' + sid, { type: 'json' }); if (rec){ if (b.undo) delete rec.nr; else { delete rec.ua; if (!rec.r) rec.nr = Date.now(); } await ss.setJSON('m/' + sid, rec); } return J({ ok: true }); }
   if (a === 'del' || a === 'restore') {
     if (!idOk) return J({}, 400); const from = a === 'del' ? 'm/' : 'd/', to = a === 'del' ? 'd/' : 'm/';
     const rec = await ss.get(from + sid, { type: 'json' }); if (!rec) return J({}, 404);
