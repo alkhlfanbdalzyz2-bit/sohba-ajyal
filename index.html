@@ -2273,6 +2273,33 @@ h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 .adc.bed{background:radial-gradient(110% 80% at 0 0,rgba(39,170,225,.22),transparent 60%),linear-gradient(160deg,#1d2a6e,#070f30)!important}
 .adc::after{content:"";position:absolute;width:120px;height:120px;left:-36px;bottom:-40px;background:var(--star) center/contain no-repeat;opacity:.18;pointer-events:none}
 .adc{position:relative;overflow:hidden}
+
+/* ===== أقوى ما يكون 🔥 ===== */
+:root{--starF:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' fill='%23000'/%3E%3C/svg%3E");--gBtn:linear-gradient(180deg,#FFC16B 0%,#F7941D 55%,#E2700F 100%)}
+/* الميداليات بشكل النجمة الثمانية (مثل النفيس) */
+.qa6 a span,.mtools a span,.mo-g a span,.sic,.chic,.btic,.stg-ic,.ptop .pi{border-radius:0!important;-webkit-mask:var(--starF) center/contain no-repeat;mask:var(--starF) center/contain no-repeat;background:var(--gBtn)!important;box-shadow:none!important}
+.qa6 a span{width:54px!important;height:54px!important}.mtools a span,.mo-g a span{width:48px!important;height:48px!important}
+.ptop .pi{width:62px!important;height:62px!important}
+.ptop .pi::after{display:none}
+.ptop .pi{filter:drop-shadow(0 8px 18px rgba(247,148,29,.45))}
+/* الشعار بالهيدر داخل نجمة تدور */
+.brand .lg{position:relative;box-shadow:0 0 0 2px var(--or)}
+.brand .lg::before{content:"";position:absolute;inset:-9px;background:var(--star) center/contain no-repeat;animation:stSpin 30s linear infinite;pointer-events:none}
+/* زر صفحتي بالشريط: نجمة */
+.tme svg{border-radius:0;-webkit-mask:var(--starF) center/contain no-repeat;mask:var(--starF) center/contain no-repeat;background:var(--gBtn);padding:17px;margin-top:-40px;box-shadow:none}
+.tme{filter:drop-shadow(0 10px 18px rgba(242,106,33,.5))}
+/* صورة الهيدر: إطار متدرّج + لمعة */
+.hcph{border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#FFC16B,#F7941D 40%,#27AAE1) border-box}
+.hcph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,220,.22) 50%,transparent 65%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,60%{background-position:130% 0}100%{background-position:-30% 0}}
+/* عناوين الأقسام: نجمة أكبر بتوهّج */
+.orh span::before,.orh span::after{width:16px;height:16px;margin-top:-8px;filter:drop-shadow(0 0 6px rgba(247,148,29,.7))}
+.orh b{background:linear-gradient(180deg,#fff,#FFD9A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .orh b{background:none;color:var(--ink)}
+/* الأزرار الأساسية */
+.btn,.zplay,.sply,.obnx{background:var(--gBtn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(242,106,33,.35)!important}
+/* البطاقات: حد علوي ذهبي-برتقالي */
+.sgl,.adhero,.cth,.ctn,.pinc,.evc.nx{box-shadow:inset 0 1px 0 rgba(255,193,107,.25),0 18px 40px -18px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
