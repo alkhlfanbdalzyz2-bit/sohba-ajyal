@@ -2299,6 +2299,44 @@ h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 /* زخرفة خلفية الهيدر والبطاقات: حلقات دائرية مثل الشعار */
 .hc::after,.cth::after{background:radial-gradient(circle,transparent 46%,rgba(247,148,29,.9) 46.5%,transparent 47.5%,transparent 58%,rgba(39,170,225,.8) 58.5%,transparent 59.5%,transparent 70%,rgba(247,148,29,.6) 70.5%,transparent 71.5%)!important;opacity:.22;width:340px;height:340px;margin-left:-170px;top:-30px}
 .adc::after{background:radial-gradient(circle,transparent 52%,rgba(255,255,255,.9) 53%,transparent 55%,transparent 68%,rgba(255,255,255,.6) 69%,transparent 71%)!important;opacity:.16;width:150px;height:150px;left:-50px;bottom:-55px}
+
+/* ===== الرئيسية بأسلوب النفيس/البشر + لمسة سينمائية ===== */
+.hm-hcta{display:flex;gap:10px;justify-content:center;margin-top:16px;position:relative;z-index:2}
+.hm-hcbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;background:var(--gBtn);color:#2a1200;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px rgba(242,106,33,.45)}
+.hm-hcbtn svg{width:18px;height:18px}
+.hm-hcbell{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(247,148,29,.45);color:#fff;backdrop-filter:blur(8px)}
+.hm-hcbell svg{width:21px;height:21px}
+.hcbg{animation:kb 22s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18) translateY(-2%)}}
+.hm-hxh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:30px 2px 12px}
+.hm-hxh h2{font-family:var(--disp);font-weight:800;font-size:22px;margin:0;color:var(--ink)}
+.hm-hxh a{color:var(--or);font-weight:800;font-size:13.5px;text-decoration:none}.hm-hxh small{color:var(--t3);font-size:12.5px}
+.hm-nwr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.hm-nwr::-webkit-scrollbar{display:none}
+.hm-nwc{flex:0 0 78%;max-width:330px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.hm-nwi{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2);box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+.hm-nwi img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.hm-nwc:active .hm-nwi img{transform:scale(1.05)}
+.hm-nwi em{position:absolute;top:10px;right:10px;font-style:normal;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--gBtn);color:#2a1200}
+.hm-nwi i{position:absolute;bottom:10px;left:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gBtn);color:#2a1200;box-shadow:0 8px 18px rgba(0,0,0,.4)}.hm-nwi i svg{width:18px;height:18px}
+.hm-nwc b{display:block;margin:10px 4px 2px;font-family:var(--disp);font-size:16px;line-height:1.5}.hm-nwc small{display:block;margin:0 4px;color:var(--t3);font-size:12.5px}
+.hm-ftc{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:22px 20px;border-radius:26px;text-decoration:none;color:#fff;background:radial-gradient(120% 90% at 0 100%,rgba(39,170,225,.28),transparent 55%),radial-gradient(100% 80% at 100% 0,rgba(247,148,29,.30),transparent 60%),linear-gradient(160deg,#0b2a66,#04122e);border:1px solid rgba(247,148,29,.35);box-shadow:inset 0 1px 0 rgba(255,193,107,.25),0 22px 46px -22px rgba(0,0,0,.8)}
+.hm-ftrings{position:absolute;width:260px;height:260px;left:-80px;top:-60px;background:radial-gradient(circle,transparent 46%,rgba(247,148,29,.9) 46.5%,transparent 47.5%,transparent 58%,rgba(39,170,225,.8) 58.5%,transparent 59.5%,transparent 70%,rgba(247,148,29,.6) 70.5%,transparent 71.5%);opacity:.25;animation:stSpin 60s linear infinite}
+.hm-ftx{position:relative;flex:1;display:grid;gap:6px}.hm-ftx small{color:#FFC16B;font-weight:800;font-size:12.5px}.hm-ftx b{font-family:var(--disp);font-size:24px;line-height:1.35}
+.hm-ftb{justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:9px 16px;border-radius:99px;background:var(--gBtn);color:#2a1200;font-weight:800;font-size:13px}.hm-ftb svg{width:14px;height:14px}
+.hm-ftic{position:relative;flex:none;width:86px;height:86px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(247,148,29,.4);color:#FFC16B}.hm-ftic svg{width:40px;height:40px;stroke:#FFC16B}
+.hm-stc{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:22px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,rgba(21,154,107,.22),rgba(21,154,107,.06)),var(--card);border:1px solid rgba(62,207,142,.35)}
+.hm-stic{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--gBtn);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 18px rgba(242,106,33,.35)}.hm-stic svg{width:24px;height:24px;stroke:#fff}
+.hm-stx{flex:1;display:grid}.hm-stx small{color:#3ecf8e;font-weight:800;font-size:12px}.hm-stx b{font-family:var(--disp);font-size:18px}
+.hm-stgo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gBtn);color:#2a1200}.hm-stgo svg{width:18px;height:18px}
+.hm-tlg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.hm-tlc{display:block;text-decoration:none;color:var(--ink);border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hm-tli{display:block;aspect-ratio:16/11;overflow:hidden}.hm-tli img{width:100%;height:100%;object-fit:cover}
+.hm-tlx{display:grid;gap:1px;padding:10px 12px 12px}.hm-tlx small{color:var(--or);font-weight:800;font-size:11.5px}.hm-tlx b{font-family:var(--disp);font-size:15px}
+.hm-lsg{margin-top:12px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hm-lsr{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}.hm-lsr:first-child{border-top:0}
+.hm-lsi{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--gBtn);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5)}.hm-lsi svg{width:20px;height:20px;stroke:#fff;color:#fff}
+.hm-lsx{flex:1;display:grid}.hm-lsx b{font-size:15.5px}.hm-lsx small{color:var(--t3);font-size:12.5px}
+.hm-lsgo{color:var(--t3)}.hm-lsgo svg{width:18px;height:18px}
+.hmv{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.hmv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -2487,12 +2525,12 @@ function home(){
   '<section class="hc"><span class="hcbg" style="background-image:url(assets/hero.webp)"></span><span class="hcsh"></span>'+
     '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>'+TX('heroP', 'نحو بناء جيل صالح بنفسه، مُصلح لغيره')+'</p>'+
     '<figure class="hcph"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"><span class="hcgl"></span></figure>'+
-    '<span class="hxt"><i>قرآني</i><i>تربوي</i><i>ترفيهي</i></span></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
+    '<div class="hm-hcta"><a class="hm-hcbtn" href="#/khutah/trip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد جديد الصحبة</a><a class="hm-hcbell" href="#/me/rem" aria-label="التذكيرات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a></div></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
   '<div class="hxbody">'+(HID('srch') ? '' : '<div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div>')+'<div id="pinSlot" class="wrap">'+pinHTML()+'</div><div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
   '<div id="pushSlot" class="wrap"></div>'+tempBlock()+jumBlock()+
   (PROG_OFF ? '' : '<section class="band"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+
   (courseOn() ? '<section class="band"><div class="wrap">'+courseBlock()+'</div></section>' : '')+
-  '<section class="band"><div class="wrap">'+bento()+'<div id="pollSlot">'+pollHome()+'</div></div></section>'+
+  '<section class="band"><div class="wrap">'+homeX()+'<div id="pollSlot">'+pollHome()+'</div></div></section>'+
   (HID('about') ? '' : '<section class="band" id="about"><div class="wrap">'+orh('من نحن')+
     '<div class="mission frame rv"><span class="lbl">رسالتنا</span><h2>نحو بناء جيل <em>صالح بنفسه</em><br>مُصلح لغيره</h2>'+
     '<div class="tags"><span>قرآني</span><span>تربوي</span><span>ترفيهي</span></div><p>للشباب من ١٤ إلى ١٧ سنة · القرين</p></div>'+
@@ -2958,7 +2996,8 @@ function count(el){
   if (RM){ el.textContent = ar(to); return; }
   var t0 = performance.now(); (function f(t){ var k = Math.min(1,(t-t0)/1300); el.textContent = ar(Math.round(to*(1-Math.pow(1-k,3)))); if (k<1) requestAnimationFrame(f); })(t0);
 }
-function reveal(){
+function cineObs(){ var els = document.querySelectorAll('.hmv:not(.in)'); if (!('IntersectionObserver' in window)){ Array.prototype.forEach.call(els, function(x){ x.classList.add('in'); }); return; } var io = cineObs.io || (cineObs.io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin:'0px 0px -6% 0px' })); Array.prototype.forEach.call(els, function(x){ io.observe(x); }); }
+function reveal(){ setTimeout(cineObs, 30);
   var els = document.querySelectorAll('#app .rv, #app .stg');
   if (RM || !('IntersectionObserver' in window)){ Array.prototype.forEach.call(els, function(x){ x.classList.add('in'); }); Array.prototype.forEach.call(document.querySelectorAll('#app .cnt'), count); return; }
   if (RV) RV.disconnect();
@@ -4051,6 +4090,21 @@ document.addEventListener('change', function(ev){ var inp = ev.target; if (!inp.
       tkToast('🤍 تم حفظ صورتك'); try { navigator.vibrate && navigator.vibrate(10); } catch(_){} route(); };
     im.onerror = function(){ tkToast('تعذّر قراءة الصورة، جرّب صورة أخرى'); }; im.src = rd.result; }; rd.readAsDataURL(f); inp.value = ''; });
 document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('[data-avrm]')){ store('av', null); tkToast('أُزيلت الصورة'); route(); } });
+function homeX(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر', en = store('chE');
+  var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  var NW = [['#/khutah/trip','gal/tt59.webp','جديد','الرحلة الختامية «فبهداهم اقتده»', mediaCount(KTRIP)],['#/awards','assets/cv-awards.webp','','منصة التتويج', ar(AW.length)+' تتويج'],['#/dir3','assets/cv-dir3.webp','','الدرع الحصين ١٠','تغطية المسابقة'],['#/khutah/photos','assets/cv-khutah-ph.webp','','كورس على خطاه ﷺ','صور وفيديو الكورس']];
+  var TL = [['#/khutah','assets/cv-khutah.webp','الكورسات','كورس على خطاه ﷺ'],['#/album/rattil','assets/cv-rattil.webp','الكورسات','كورس ورتّل'],['#/album/designs','assets/cv-designs.webp','الإبداع','تصاميم النادي'],['#/me/videos','assets/cv-group.webp','للفائدة','الفيديوهات المفيدة']];
+  var LS = [['#/adhkar',I.beads,'أذكاري','الصباح والمساء والنوم وبعد الصلاة'],['#/calendar',TI.cal,'التقويم','مواعيد الصحبة القادمة'],['#/favs',HEART,'المفضلة','ما حفظته من آيات وأذكار'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي','إنجازاتك في الصحبة']];
+  return sugLux()+
+    '<a class="bt bt-me lux" href="#/me"><span class="btring'+(store('av') ? ' hasav' : '')+'" style="--p:'+d.pc+'">'+(store('av') ? '<img loading="lazy" decoding="async" src="'+store('av')+'" alt=""><em>'+ar(d.pc)+'٪</em>' : '<b>'+ar(d.pc)+'٪</b><small>يومك</small>')+'</span><span class="btx"><small>'+(hr < 12 ? 'صباح الخير' : 'مساء الخير')+(w ? ' يا '+e(w.first) : '')+'</small><b>صفحتي</b><span>🕌 '+np.n+' '+np.at+' · '+np.left+'</span>'+(sk ? '<em>🔥 '+ar(sk)+' يوم متتالي</em>' : '<em>أذكارك ووردك ومهامك</em>')+'</span><span class="btgo">‹</span></a>'+
+    '<div class="hm-hxh"><h2>جديد الصحبة</h2><a href="#/memories">الكل ‹</a></div>'+
+    '<div class="hm-nwr">'+NW.map(function(x){ return '<a class="hm-nwc hmv" href="'+x[0]+'"><span class="hm-nwi"><img loading="lazy" decoding="async" src="'+x[1]+'" alt="">'+(x[2] ? '<em>'+x[2]+'</em>' : '')+'<i>'+GO+'</i></span><b>'+x[3]+'</b><small>'+x[4]+'</small></a>'; }).join('')+'</div>'+
+    '<div class="hm-hxh"><h2>زاد اليوم</h2><small>آية · حديث · فيديو</small></div><div id="zadSlot">'+zadLux()+'</div>'+
+    '<div class="hm-hxh"><h2>الأقسام</h2></div>'+
+    '<a class="hm-ftc hmv" href="#/memories"><span class="hm-ftrings"></span><span class="hm-ftx"><small>الذكريات</small><b>لحظات الصحبة<br>في مكان واحد</b><span class="hm-ftb">'+TI.play+' تصفّح الصور والفيديوهات</span></span><span class="hm-ftic">'+I.pic+'</span></a>'+
+    '<a class="hm-stc hmv" href="#/challenge"><span class="hm-stic">'+TI.trophy+'</span><span class="hm-stx"><small>'+(en ? 'انتهى التحدي · ترقّبوا القادم' : 'التحدي الأسبوعي')+'</small><b>'+e(ch)+'</b></span><span class="hm-stgo">'+GO+'</span></a>'+
+    '<div class="hm-tlg">'+TL.map(function(x){ return '<a class="hm-tlc hmv" href="'+x[0]+'"><span class="hm-tli"><img loading="lazy" decoding="async" src="'+x[1]+'" alt=""></span><span class="hm-tlx"><small>'+x[2]+'</small><b>'+x[3]+'</b></span></a>'; }).join('')+'</div>'+
+    '<div class="hm-lsg hmv">'+LS.map(function(x){ return '<a class="hm-lsr" href="'+x[0]+'"><span class="hm-lsi">'+x[1]+'</span><span class="hm-lsx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><span class="hm-lsgo">'+GO+'</span></a>'; }).join('')+'</div>'; }
 function bento(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر';
   return sugLux()+
     '<a class="bt bt-me lux" href="#/me"><span class="btring'+(store('av') ? ' hasav' : '')+'" style="--p:'+d.pc+'">'+(store('av') ? '<img loading="lazy" decoding="async" src="'+store('av')+'" alt=""><em>'+ar(d.pc)+'٪</em>' : '<b>'+ar(d.pc)+'٪</b><small>يومك</small>')+'</span><span class="btx"><small>'+(hr < 12 ? 'صباح الخير' : 'مساء الخير')+(w ? ' يا '+e(w.first) : '')+'</small><b>صفحتي</b><span>🕌 '+np.n+' '+np.at+' · '+np.left+'</span>'+(sk ? '<em>🔥 '+ar(sk)+' يوم متتالي</em>' : '<em>أذكارك ووردك ومهامك</em>')+'</span><span class="btgo">‹</span></a>'+
