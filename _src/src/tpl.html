@@ -2346,6 +2346,11 @@ h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 .hm-fago{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gBtn);color:#2a1200}.hm-fago svg{width:18px;height:18px}
 .hm-tlx b{font-size:14.5px;line-height:1.45}.hm-tlx small{color:var(--t3)!important;font-weight:500!important;font-size:11.5px!important}
 .hm-stc{margin-top:18px}
+.hm-vg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hm-vc{display:block;text-decoration:none;color:var(--ink);border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.hm-vi{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;background:#000}.hm-vi img{width:100%;height:100%;object-fit:cover}
+.hm-vi i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gBtn);box-shadow:0 8px 20px rgba(0,0,0,.45)}.hm-vi i svg{width:20px;height:20px;margin-inline-start:-2px}
+.hm-vi em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--gBtn);color:#2a1200}
 </style>
 </head>
 <body>
@@ -4108,6 +4113,9 @@ function homeX(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPray
   return sugLux()+
     '<a class="bt bt-me lux" href="#/me"><span class="btring'+(store('av') ? ' hasav' : '')+'" style="--p:'+d.pc+'">'+(store('av') ? '<img loading="lazy" decoding="async" src="'+store('av')+'" alt=""><em>'+ar(d.pc)+'٪</em>' : '<b>'+ar(d.pc)+'٪</b><small>يومك</small>')+'</span><span class="btx"><small>'+(hr < 12 ? 'صباح الخير' : 'مساء الخير')+(w ? ' يا '+e(w.first) : '')+'</small><b>صفحتي</b><span>🕌 '+np.n+' '+np.at+' · '+np.left+'</span>'+(sk ? '<em>🔥 '+ar(sk)+' يوم متتالي</em>' : '<em>أذكارك ووردك ومهامك</em>')+'</span><span class="btgo">‹</span></a>'+
     '<div class="hm-hxh"><h2>زاد اليوم</h2><small>آية · حديث · فيديو</small></div><div id="zadSlot">'+zadLux()+'</div>'+
+    '<div class="hm-hxh"><h2>الدروس والفلوقات</h2><a href="#/memories">الكل ‹</a></div>'+
+    '<div class="hm-vg">'+['lessons','vlogs'].map(function(k){ var v = VIDEOS[k], po = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster, nw = v.items.some(isNew);
+      return '<a class="hm-vc hmv" href="#/videos/'+k+'"><span class="hm-vi">'+(po ? '<img loading="lazy" decoding="async" src="'+po+'" alt="">' : '')+(nw ? '<em>جديد</em>' : '')+'<i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#2a1200"/></svg></i></span><span class="hm-tlx"><b>'+v.t+'</b><small>'+ar(v.items.length)+' فيديو</small></span></a>'; }).join('')+'</div>'+
     '<div class="hm-hxh"><h2>الذكريات</h2><a href="#/memories">الكل ‹</a></div>'+
     '<a class="hm-fa hmv" href="#/khutah/trip"><span class="hm-fai"><img loading="lazy" decoding="async" src="gal/tp59.jpg" alt=""><em>جديد</em></span><span class="hm-fax"><span><small>الرحلة الختامية</small><b>«فبهداهم اقتده»</b><i>'+mc(KTRIP)+'</i></span><span class="hm-fago">'+GO+'</span></span></a>'+
     '<div class="hm-tlg">'+AL.map(function(x){ return '<a class="hm-tlc hmv" href="'+x[0]+'"><span class="hm-tli"><img loading="lazy" decoding="async" src="'+x[1]+'" alt=""></span><span class="hm-tlx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'; }).join('')+'</div>'+
