@@ -20,7 +20,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp">
 <script>
 (function(){
@@ -38,9 +38,9 @@
   --gO:linear-gradient(135deg,#fbb03b,#f7941d 50%,#f26b1d);
   --gG:linear-gradient(135deg,#f3d48a,#d6a54a 55%,#a97a26);
   --arc:linear-gradient(90deg,#f7941d,#c46b6b 45%,#5a4a9a 70%,#1c75bc 88%,#27aae1);
-  --disp:"El Messiri","Amiri","Tajawal",system-ui,sans-serif;
-  --cal:"El Messiri","Amiri","Tajawal",serif;
-  --body:"Tajawal","Amiri",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --disp:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --cal:"Alexandria","Amiri",serif;
+  --body:"IBM Plex Sans Arabic",-apple-system,"Geeza Pro",system-ui,sans-serif;
   --safeT:env(safe-area-inset-top,0px); --safeB:env(safe-area-inset-bottom,0px);
   --ease:cubic-bezier(.2,.8,.2,1); --tab:0px;
 }
@@ -2081,7 +2081,7 @@ html.introOut .hc{animation:hcIn 1s cubic-bezier(.2,.8,.2,1) both}
 .orh{display:flex;align-items:center;gap:12px;margin:26px 4px 14px}
 .orh i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(243,212,138,.55))}.orh i:last-child{background:linear-gradient(90deg,rgba(243,212,138,.55),transparent)}
 .orh span{display:grid;justify-items:center;text-align:center;position:relative;padding:0 22px}
-.orh span::before,.orh span::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;transform:rotate(45deg);background:linear-gradient(135deg,#ffd08a,#f7941d)}.orh span::before{right:0}.orh span::after{left:0}
+.orh span::before,.orh span::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--star) center/contain no-repeat}.orh span::before{right:0}.orh span::after{left:0}
 .orh b{font-family:var(--cal);font-weight:700;font-size:24px;line-height:1.3;color:var(--ink)}.orh small{font-size:11.5px;font-weight:700;color:var(--t3);letter-spacing:.3px}
 /* صندوق الاقتراحات الفخم */
 .slx{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:12px;width:100%;margin-top:14px;padding:18px;border-radius:26px;font:inherit;text-align:start;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 18px 40px rgba(0,8,30,.25)}
@@ -2247,6 +2247,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 .evb{flex:1;min-width:0}.evb small{color:var(--or);font-size:12px;font-weight:800}.evb b{display:block;font-family:var(--disp);font-size:17px;margin:2px 0 4px}.evb p{margin:0;color:var(--t2);font-size:13px}.evb .evnt{margin-top:4px;color:var(--t3)}
 .evem{text-align:center;padding:40px 16px;border-radius:22px;background:var(--card);border:1px dashed var(--line2)}.evem span{font-size:40px}.evem b{display:block;font-family:var(--disp);font-size:18px;margin:8px 0 4px}.evem small{color:var(--t3)}
 .mtools .q-b span{background:linear-gradient(135deg,#4dabf7,#1c6fd1)}
+
+/* ===== نفس روح هوية النفيس/البشر بألوان النادي: الخطوط + النجمة الثمانية + الميداليات ===== */
+:root{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' fill='none' stroke='%23F7941D' stroke-width='3'/%3E%3C/svg%3E")}
+.qa6 a span,.mtools a span,.mo-g a span,.sic,.ptop .pi,.chic,.btic,.stg-ic{background:var(--gO)!important;box-shadow:0 6px 18px rgba(247,148,29,.28)!important}
+.qa6 a span svg,.mtools a span svg,.mo-g a span svg,.sic svg,.ptop .pi svg,.chic svg,.btic svg,.stg-ic svg{stroke:#fff!important;color:#fff!important}
+.ptop .pi{position:relative}.ptop .pi::after{content:"";position:absolute;inset:-9px;background:var(--star) center/contain no-repeat;opacity:.55;pointer-events:none}
+.hc::after,.cth::after{content:"";position:absolute;width:220px;height:220px;left:-70px;top:40px;z-index:0;background:var(--star) center/contain no-repeat;opacity:.10;pointer-events:none}
+h1,h2,.orh b,.srh,.ctgh{letter-spacing:0}
 </style>
 </head>
 <body>
@@ -3741,16 +3749,16 @@ function zImage(it){ return new Promise(function(res){ var c = document.createEl
   var g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#0b2a66'); g.addColorStop(.6, '#061a45'); g.addColorStop(1, '#03102c'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
   var rg = x.createRadialGradient(900, 120, 10, 900, 120, 700); rg.addColorStop(0, 'rgba(247,148,29,.35)'); rg.addColorStop(1, 'rgba(247,148,29,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1080, 1350);
   x.strokeStyle = 'rgba(247,148,29,.85)'; x.lineWidth = 5; x.beginPath(); x.moveTo(110, 1240); x.lineTo(110, 420); x.arc(540, 420, 430, Math.PI, 0); x.lineTo(970, 1240); x.stroke();
-  x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#ffd36e'; x.font = '700 46px "El Messiri", Tajawal, sans-serif';
+  x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#ffd36e'; x.font = '700 46px "Alexandria", "IBM Plex Sans Arabic", sans-serif';
   x.fillText(it.type === 'a' ? 'آية اليوم' : 'حديث اليوم', 540, 250);
   var txt = it.type === 'a' ? '﴿ '+it.a[3].join(' ۝ ')+' ﴾' : (it.h[2] ? it.h[0] : '«'+it.h[0]+'»');
   var size = it.type === 'a' ? 62 : 50, fam = it.type === 'a' ? '"Amiri Quran", Amiri, serif' : 'Amiri, serif', lines;
   for (;;){ x.font = (it.type === 'a' ? '' : '700 ')+size+'px '+fam; lines = zWrap(x, txt, 760); if (lines.length * size * 1.75 < 640 || size < 30) break; size -= 4; }
   var lh = size * 1.75, y0 = 740 - (lines.length - 1) * lh / 2; x.fillStyle = '#fff';
-  if (it.type === 'h' && !it.h[2]){ x.font = '700 38px "El Messiri", Tajawal, sans-serif'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('قال رسول الله ﷺ', 540, y0 - lh); x.fillStyle = '#fff'; x.font = '700 '+size+'px '+fam; }
+  if (it.type === 'h' && !it.h[2]){ x.font = '700 38px "Alexandria", "IBM Plex Sans Arabic", sans-serif'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('قال رسول الله ﷺ', 540, y0 - lh); x.fillStyle = '#fff'; x.font = '700 '+size+'px '+fam; }
   lines.forEach(function(l, i){ x.fillText(l, 540, y0 + i * lh); });
-  x.font = '700 36px Tajawal, sans-serif'; x.fillStyle = '#ffd36e'; x.fillText(it.type === 'a' ? zAyRef(it.a) : it.h[1], 540, Math.min(1150, y0 + lines.length * lh + 30));
-  x.font = '700 32px "El Messiri", Tajawal, sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('صحبة أجيال القرآن الكريم', 540, 1300);
+  x.font = '700 36px "IBM Plex Sans Arabic", sans-serif'; x.fillStyle = '#ffd36e'; x.fillText(it.type === 'a' ? zAyRef(it.a) : it.h[1], 540, Math.min(1150, y0 + lines.length * lh + 30));
+  x.font = '700 32px "Alexandria", "IBM Plex Sans Arabic", sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('صحبة أجيال القرآن الكريم', 540, 1300);
   var im = new Image(); im.onload = function(){ x.save(); x.beginPath(); x.arc(540, 1240, 0, 0, 7); x.restore(); x.drawImage(im, 480, 60, 120, 120); c.toBlob(res, 'image/png'); }; im.onerror = function(){ c.toBlob(res, 'image/png'); }; im.src = 'assets/ajyal.webp'; }); }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
   var pl = t.closest('[data-zplay]'); if (pl){ zPlay(pl); return; }
@@ -3763,7 +3771,7 @@ document.addEventListener('click', function(ev){ var t = ev.target; if (!t.close
     sh2.classList.add('busy'); var go = function(){ zImage(it2).then(function(b){ sh2.classList.remove('busy'); var f = new File([b], (it2.type === 'a' ? 'aya' : 'hadith')+'-ajyal.png', { type:'image/png' });
       if (navigator.canShare && navigator.canShare({ files:[f] })) navigator.share({ files:[f], text:zCopyText(it2) }).catch(function(){});
       else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); tkToast('<b>حُفظت الصورة ✅</b>'); } }); };
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('62px "Amiri Quran"'), document.fonts.load('700 50px Amiri'), document.fonts.load('700 46px "El Messiri"')]).then(go, go); else go(); return; } });
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('62px "Amiri Quran"'), document.fonts.load('700 50px Amiri'), document.fonts.load('700 46px "Alexandria"')]).then(go, go); else go(); return; } });
 function savedPage(){ var L = zSaved();
   return '<div class="page">'+ptop('bookmark','صفحتي','محفوظاتي','الآيات والأحاديث والمقاطع التي حفظتها')+'<section class="band" style="padding-top:16px"><div class="wrap">'+
     (L.length ? L.map(function(x){ var it = zItem(x.k); if (!it) return ''; if (it.type === 'a') return '<div class="zcard zay"><div class="zhd"><span class="zic">'+TI.book+'</span><b>آية</b><small>'+zAyRef(it.a)+'</small></div><p class="ztx q">'+zAyText(it.a)+'</p>'+zActs(x.k)+'</div>';
