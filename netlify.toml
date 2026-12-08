@@ -29,4 +29,4 @@
     Cache-Control = "no-store"
 
 [functions."reminders"]
-  schedule = "*/10 * * * *"
+  schedule = "* * * * *"

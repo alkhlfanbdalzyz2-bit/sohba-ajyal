@@ -121,8 +121,13 @@ exports.handler = async (event) => {
   const lastThird = t.fajr - (t.fajr + 24 - t.maghrib) / 3; // بداية الثلث الأخير (بعد نص الليل)
   if (win(lastThird)) due.push('witr');
   const chDue = win(t.fajr + 40/60); // تحدي رجال الفجر: بعد الأذان بـ٤٠ دقيقة للمشاركين اللي ما سجّلوا يومهم
-  if (!due.length && !chDue) return { statusCode: 200, body: 'nothing' };
   const s = store(event), out = {};
+  // يشتغل كل دقيقة عشان أوقات الصلاة والثلث الأخير تكون دقيقة — فنشيل اللي انرسل قبل ما نحمّل المشتركين
+  const markOf = (k) => 'rem-sent/' + k + '/' + date + (k === 'salawat' ? '/' + sh : '');
+  const pending = [];
+  for (const k of due) if (!(await s.get(markOf(k)))) pending.push(k);
+  due.length = 0; due.push(...pending);
+  if (!due.length && !chDue) return { statusCode: 200, body: 'nothing' };
   const { blobs } = await s.list({ prefix: 'pref/' });
   const prefs = {}; await Promise.all(blobs.map(async b => { prefs[b.key.slice(5)] = (await s.get(b.key, { type: 'json' })) || {}; }));
   for (const k of due) {
