@@ -2467,8 +2467,7 @@ var RATTIL = [];
 
 var KTRIP = []; ['v1-39','v40','v41','p1-7','p8','p10','p9','p11','v42-52','p12','p13','v53-101','p14-18','v102-108','p19','v109-115','p20','p21','v116','p22','p23','p24','p25','v117-130','p26-29','v131-132','p30','v133-148','p31','v149-154','p32','p33','v155-156','p34','p35','v157','p36','p37','v158','p38','p39','v159','p40-43','v160','p44','p45','v161','p46-48','v162','p49-51','v163','p52','v164-165','p53','v166','p54','v167-168','p55','v169','p56','v170','p57-59'].forEach(function(g){ var t = g[0], r = g.slice(1).split('-'), a = +r[0], b = +(r[1] || r[0]); for (var ti = a; ti <= b; ti++) KTRIP.push(t === 'v' ? { type:'video', src:'media/tv'+ti+'.mp4', poster:'media/tv'+ti+'.webp' } : { type:'img', src:'gal/tp'+ti+'.jpg', th:'gal/tt'+ti+'.webp' }); });
 var COURSE = { id:'khutah', t:'كورس على خطاه', poster:'assets/khutah.webp', parts:[
-  { id:'photos', t:'صور وفيديو الكورس', s:'لحظات كورس على خطاه', icon:'pic', items:KPH },
-  { id:'trip', t:'الرحلة الختامية «فبهداهم اقتده»', s:'تغطية الرحلة الختامية للكورس', icon:'pic', items:KTRIP },
+  { id:'photos', t:'كورس على خطاه ﷺ', s:'صور وفيديو الكورس والرحلة الختامية «فبهداهم اقتده»', icon:'pic', items:KPH.concat(KTRIP) },
   { id:'halaqat', t:'لوحة نقاط حلقة القرآن الكريم', s:'درجات الحلقات كل أسبوع', icon:'board', items:[] },
   { id:'challenges', t:'لوحة تحديات الكورس', s:'أبطال التحديات', icon:'flag', items:[] }
 ]};
@@ -2491,7 +2490,7 @@ var VIDEOS = {
     { t:'برنامج دوانية أجيال', date:'١٠-١١-٢٠٢٦ م · ٣٠ جمادى الأولى ١٤٤٨ هـ', d:'6:58', yt:'aStwy4Nh0CU', poster:'assets/vlog-diwaniya.webp', new:'2026-11-15' }
   ] }
 };
-function albumById(id){ if (id === 'favs') return favAlbum(); var L = PAST.concat(MORE).concat(COURSE.parts.map(function(p){ return { id:'khutah-'+p.id, t:p.t, s:p.s, icon:p.icon, items:p.items, course:true, more:p.more }; })); return L.filter(function(a){ return a.id===id; })[0]; }
+function albumById(id){ if (id === 'favs') return favAlbum(); if (id === 'khutah-trip') id = 'khutah-photos'; var L = PAST.concat(MORE).concat(COURSE.parts.map(function(p){ return { id:'khutah-'+p.id, t:p.t, s:p.s, icon:p.icon, items:p.items, course:true, more:p.more }; })); return L.filter(function(a){ return a.id===id; })[0]; }
 function countOf(list, t){ return list.filter(function(m){ return m.type===t; }).length; }
 function isNew(a){ return false; if (!a.new) return false; var d = (Date.now() - new Date(a.new).getTime())/864e5; return d >= 0 && d < 14; }
 
@@ -2539,7 +2538,7 @@ function home(){
   '<section class="hc"><span class="hcbg" style="background-image:url(assets/hero.webp)"></span><span class="hcsh"></span>'+
     '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>'+TX('heroP', 'نحو بناء جيل صالح بنفسه، مُصلح لغيره')+'</p>'+
     '<figure class="hcph"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"><span class="hcgl"></span></figure>'+
-    '<div class="hm-hcta"><a class="hm-hcbtn" href="#/khutah/trip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد جديد الصحبة</a><a class="hm-hcbell" href="#/me/rem" aria-label="التذكيرات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a></div></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
+    '<div class="hm-hcta"><a class="hm-hcbtn" href="#/memories"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد الذكريات</a><a class="hm-hcbell" href="#/me/rem" aria-label="التذكيرات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a></div></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
   '<div class="hxbody">'+(HID('srch') ? '' : '<div class="wrap"><a class="srch" href="#/search">'+SRCHI+'<span>ابحث في الآيات والأحاديث والأذكار والذكريات…</span></a></div>')+'<div id="pinSlot" class="wrap">'+pinHTML()+'</div><div id="cfgBan" class="wrap">'+cfgBanner()+'</div>'+
   '<div id="pushSlot" class="wrap"></div>'+tempBlock()+jumBlock()+
   (PROG_OFF ? '' : '<section class="band"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+
@@ -2627,13 +2626,7 @@ function challengesPage(){
     }).join('')+'</div>'+homeBtn()+'</div></section></div>';
 }
 function coursePage(){
-  if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+
-    '<div class="kend rv"><span class="kendg"></span><div class="kendp"><img loading="lazy" decoding="async" src="'+COURSE.poster+'" alt="كورس على خطاه ﷺ"><span class="sheen"></span></div>'+
-    '<span class="kendt"><i></i>انتهى الكورس</span><h2>انتهى كورس على خطاه <small>ﷺ</small></h2><p>شكرًا لكل من حضر وشارك وتنافس 🤍</p>'+
-    '<div class="kendn"><b>'+TX('crsT', 'وترقّبوا الكورس القادم 🔥')+'</b><span>'+TX('crsS', 'سنُعلمكم فور فتح التسجيل إن شاء الله')+'</span></div>'+
-    '<a class="kendm" href="#/khutah/photos"><span>📸</span><span><b>صور وفيديوهات الكورس</b><small>موجودة في الذكريات</small></span><em>‹</em></a>'+
-    '<a class="kendm" href="#/khutah/trip"><span>🎥</span><span><b>الرحلة الختامية «فبهداهم اقتده»</b><small>تغطية الرحلة بالفيديو</small></span><em>‹</em></a></div>'+
-    homeBtn()+'</div></section></div>';
+  if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+emptyBox('ترقّبوا الكورس القادم إن شاء الله')+homeBtn()+'</div></section></div>';
   return '<div class="page">'+ptop('book','كورس سابق','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+homeBtn()+'</div></section></div>';
 }
 /* ===================== البحث الشامل ===================== */
@@ -2651,7 +2644,7 @@ function srRun(q){ var box = document.getElementById('sR'); if (!box) return; va
   var AD = []; Object.keys(ADHKAR).forEach(function(k){ ADHKAR[k].items.forEach(function(it){ if (AD.length < 8 && hit(it[0])) AD.push('<a class="sri tx" href="#/adhkar/'+k+'"><small>'+ADHKAR[k].t+'</small><p>'+e(it[0].length > 140 ? it[0].slice(0, 140)+'…' : it[0])+'</p></a>'); }); }); if (AD.length) G.push(['الأذكار', AD]);
   var AY = AYAT.filter(function(a){ return hit(a[3].join(' ')) || hit(a[4]); }).slice(0, 6).map(function(a){ return '<div class="sri tx"><small>'+zAyRef(a)+'</small><p class="q">'+a[3].join(' ')+'</p><button type="button" class="zplay sply" data-zplay="'+a[5]+'" data-zn="'+(a[2]-a[1]+1)+'"><i class="tpi">'+TI.play+'</i><span class="tal">استمع</span></button></div>'; }); if (AY.length) G.push(['الآيات', AY]);
   var HD = AHAD.filter(function(h){ return hit(h[0]); }).slice(0, 6).map(function(h){ return '<div class="sri tx"><small>'+h[1]+'</small><p>'+h[0]+'</p></div>'; }); if (HD.length) G.push(['الأحاديث', HD]);
-  var AL = [{ h:'#/khutah/photos', t:'كورس على خطاه ﷺ صور وفيديو' }, { h:'#/khutah/trip', t:'الرحلة الختامية فبهداهم اقتده تغطية' }].concat(PAST.concat(MORE).map(function(a){ return { h:'#/album/'+a.id, t:a.t+' '+(a.s || '') }; })).filter(function(a){ return hit(a.t); }).map(function(a){ return '<a class="sri" href="'+a.h+'"><span class="sic">'+I.pic+'</span><b>'+e(a.t)+'</b><em>‹</em></a>'; }); if (AL.length) G.push(['الذكريات', AL]);
+  var AL = [{ h:'#/khutah/photos', t:'كورس على خطاه ﷺ صور وفيديو الرحلة الختامية فبهداهم اقتده' }].concat(PAST.concat(MORE).map(function(a){ return { h:'#/album/'+a.id, t:a.t+' '+(a.s || '') }; })).filter(function(a){ return hit(a.t); }).map(function(a){ return '<a class="sri" href="'+a.h+'"><span class="sic">'+I.pic+'</span><b>'+e(a.t)+'</b><em>‹</em></a>'; }); if (AL.length) G.push(['الذكريات', AL]);
   var VD = []; Object.keys(VIDEOS).forEach(function(k){ VIDEOS[k].items.forEach(function(v){ if (hit(v.t)) VD.push('<a class="sri" href="#/videos/'+k+'"><span class="sic">'+TI.film2+'</span><b>'+e(v.t)+'</b><em>‹</em></a>'); }); });
   zVids().forEach(function(v){ if (hit(v.t)) VD.push('<a class="sri" href="#/me/videos"><span class="sic">'+TI.film2+'</span><b>'+e(v.t)+'</b><em>‹</em></a>'); }); if (VD.length) G.push(['الفيديوهات', VD.slice(0, 8)]);
   box.innerHTML = G.length ? G.map(function(g){ return '<div class="srg"><div class="srh">'+g[0]+' <i>'+ar(g[1].length)+'</i></div>'+g[1].join('')+'</div>'; }).join('') : '<div class="snone">لا توجد نتائج لـ«'+e(q)+'» · جرّب كلمة أخرى</div>'; }
@@ -2664,7 +2657,7 @@ function potdHTML(){ var p = potd(); if (!p) return ''; return '<button type="bu
 document.addEventListener('click', function(ev){ if (!ev.target.closest || !ev.target.closest('[data-potd]')) return; var p = potd(); if (p) try { vwOpenList(p.a.items, p.i); } catch(_){ location.hash = '#/album/'+p.a.id; } });
 function galleryPage(){ actPing('mem');
   var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
-  var A = [{ h:'#/khutah/trip', img:'assets/cv-trip.webp', t:'الرحلة الختامية «فبهداهم اقتده»', k:'جديد 🔥', n:mediaCount(KTRIP) }, { h:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', t:'كورس على خطاه ﷺ', k:'كورس', n:kh ? mediaCount(kh.items) : '' }]
+  var A = [{ h:'#/khutah/photos', img:'assets/cv-trip.webp', t:'كورس على خطاه ﷺ', k:'جديد 🔥', n:kh ? mediaCount(kh.items) : '' }]
     .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
     .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
   var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
@@ -3980,7 +3973,7 @@ function chTok(){ var t = store('chTok'); if (!t || !/^[A-Za-z0-9]{16,64}$/.test
 function chDate(k, wd){ var a = k.split('-').map(Number), t = new Date(Date.UTC(a[0], a[1]-1, a[2])); return (wd ? DAYN[t.getUTCDay()]+' ' : '')+ar(a[2])+' '+MON[a[1]-1]; }
 function chHM(h){ var x = Math.round(h*60), H = Math.floor(x/60) % 12 || 12; return ar(H)+':'+ar(String(x % 60).padStart(2,'0')); }
 function chApi(b){ return fetch(PUSH.api+'chal', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(Object.assign({ t:chTok() }, b)) }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }
-function chLoad(){ return fetch(PUSH.api+'chal?t='+chTok(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(d){ CHD = d; store('chT', d.c.t); store('chE', d.st.ended ? 1 : 0); chPaint(); chCelebrate(d); bdgCheck(1); chLink(); }).catch(function(){ var b = document.getElementById('chBox'); if (b && !CHD) b.innerHTML = '<div class="tknote">ما قدرنا نحمّل التحدي، تأكد من النت وارجع</div>'; }); }
+function chLoad(){ return fetch(PUSH.api+'chal?t='+chTok(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(d){ CHD = d; store('chT', d.c.t); store('chE', d.st.ended ? 1 : 0); chPaint(); bdgCheck(1); chLink(); }).catch(function(){ var b = document.getElementById('chBox'); if (b && !CHD) b.innerHTML = '<div class="tknote">ما قدرنا نحمّل التحدي، تأكد من النت وارجع</div>'; }); }
 var CHLINKED = 0;
 function chLink(){ if (CHLINKED || !CHD || !CHD.joined) return; CHLINKED = 1; try { sugEP().then(function(ep){ if (ep) chApi({ a:'link', ep:ep }).catch(function(){}); }).catch(function(){}); } catch(_){} }
 function chPaint(){ var b = document.getElementById('chBox'); if (b && CHD) b.innerHTML = chHTML(CHD); }
@@ -4016,7 +4009,7 @@ function chCelebrate(d){ var me = d.list.filter(function(x){ return x.me; })[0];
   w.innerHTML = '<div class="obx ccel"><div class="cth" style="border:0;box-shadow:none;background:none"><i class="cthg"></i><span class="cthc">'+TI.trophy+'</span><small>انتهى التحدي بحمد الله</small><h2>'+e(d.c.t)+'</h2><p class="ctv">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p><p>شكرًا لمشاركتك يا '+e(me.n.split(' ').slice(0, /^(بو|أبو|ابو)$/.test(me.n.split(' ')[0]) ? 2 : 1).join(' '))+' 🤍<br>تقبّل الله منك</p></div><div style="padding:0 18px"><button type="button" class="obnx" style="width:100%" data-celx>آمين 🤍</button></div></div>';
   document.body.appendChild(w); requestAnimationFrame(function(){ w.classList.add('on'); setTimeout(function(){ try { tkBoom(w.querySelector('.cthc')); setTimeout(function(){ tkBoom(w.querySelector('.cthc')); }, 600); } catch(_){} }, 300); });
   w.addEventListener('click', function(ev){ if (ev.target.closest('[data-celx]') || ev.target === w){ w.classList.remove('on'); setTimeout(function(){ w.remove(); }, 350); } }); }
-function chHTML(d){ if (d.st.ended) return chThanks(d); var c = d.c, st = d.st, L = chRank(d.list), me = L.filter(function(x){ return x.me; })[0], doneToday = me && me.d.indexOf(st.today) >= 0, N = st.days.length;
+function chHTML(d){ if (d.st.ended) return emptyBox('ترقّبوا التحدي القادم إن شاء الله'); var c = d.c, st = d.st, L = chRank(d.list), me = L.filter(function(x){ return x.me; })[0], doneToday = me && me.d.indexOf(st.today) >= 0, N = st.days.length;
   var status = st.before ? 'يبدأ '+chDate(st.days[0], 1)+' إن شاء الله' : st.ended ? 'انتهى التحدي · هذه النتائج' : 'اليوم '+ar(st.idx+1)+' من '+ar(N);
   var h = '<div class="tkhero chhero"><div class="chtop"><span class="chic">'+TI.trophy+'</span><div><small>التحدي الأسبوعي</small><h2>'+e(c.t)+'</h2></div></div>'+
     '<p class="chv">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p>'+(c.desc ? '<p class="chd">'+e(c.desc)+'</p>' : '')+
@@ -4048,7 +4041,7 @@ function chHTML(d){ if (d.st.ended) return chThanks(d); var c = d.c, st = d.st, 
   return h; }
 function chalPage(){ return '<div class="page">'+ptop('trophy','صحبة أجيال','التحدي الأسبوعي','نتنافس على الخير مع الشباب')+
   '<section class="band" style="padding-top:16px"><div class="wrap"><div id="chBox">'+(CHD ? chHTML(CHD) : '<div class="tknote">جاري التحميل…</div>')+'</div>'+homeBtn()+'</div></section></div>'; }
-function chCard(){ var t = store('chT') || 'رجال الفجر', en = store('chE'); return '<a class="chcard rv" href="#/challenge"><span class="chic">'+TI.trophy+'</span><span class="chct"><small>'+(en ? 'انتهى التحدي · شكرًا لكل من شاركنا 🤍' : 'التحدي الأسبوعي')+'</small><b>'+e(t)+'</b><em>'+(en ? 'ترقّبوا التحدي القادم 🔥' : 'شارك معنا وتنافس مع الشباب')+'</em></span><span class="chgo2">‹</span></a>'; }
+function chCard(){ var t = store('chT') || 'رجال الفجر', en = store('chE'); return '<a class="chcard rv" href="#/challenge"><span class="chic">'+TI.trophy+'</span><span class="chct"><small>التحدي الأسبوعي</small><b>'+(en ? 'قريباً' : e(t))+'</b><em>'+(en ? 'ترقّبوا التحدي القادم 🔥' : 'شارك معنا وتنافس مع الشباب')+'</em></span><span class="chgo2">‹</span></a>'; }
 document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
   var j = t.closest('[data-chjoin]'); if (j){ var n = (document.getElementById('chN').value || '').trim(); if (n.length < 2){ document.getElementById('chN').focus(); return; }
     j.disabled = true; CHMSG = ''; chApi({ a:'join', n:n }).then(function(d){ CHD = d; CHMSG = ''; chPaint(); CHLINKED = 0; chLink(); var hx = document.querySelector('.chact'); if (hx) tkBoom(hx); })
@@ -4108,16 +4101,16 @@ function homeX(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPray
   var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
   var mc = function(L){ return ar(mediaCount(L || [])); };
   var kp = (COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0] || {}).items || [];
-  var AL = [['#/khutah/photos','assets/cv-khutah-ph.webp','كورس على خطاه ﷺ', mc(kp)]].concat(PAST.concat(MORE).map(function(x){ return ['#/album/'+x.id, x.cover, x.t, mc(x.items)]; }));
+  var AL = [].concat(PAST.concat(MORE).map(function(x){ return ['#/album/'+x.id, x.cover, x.t, mc(x.items)]; }));
   var LS = [['#/awards',TI.trophy,'منصة التتويج',ar(AW.length)+' تتويج'],['#/adhkar',I.beads,'أذكاري','الصباح والمساء والنوم وبعد الصلاة'],['#/me/videos',TI.film2,'الفيديوهات المفيدة','دروس ومقاطع نافعة'],['#/calendar',TI.cal,'التقويم','مواعيد الصحبة القادمة'],['#/favs',HEART,'المفضلة','ما حفظته من آيات وأذكار'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي','إنجازاتك في الصحبة']];
   return sugLux()+
     '<a class="bt bt-me lux" href="#/me"><span class="btring'+(store('av') ? ' hasav' : '')+'" style="--p:'+d.pc+'">'+(store('av') ? '<img loading="lazy" decoding="async" src="'+store('av')+'" alt=""><em>'+ar(d.pc)+'٪</em>' : '<b>'+ar(d.pc)+'٪</b><small>يومك</small>')+'</span><span class="btx"><small>'+(hr < 12 ? 'صباح الخير' : 'مساء الخير')+(w ? ' يا '+e(w.first) : '')+'</small><b>صفحتي</b><span>🕌 '+np.n+' '+np.at+' · '+np.left+'</span>'+(sk ? '<em>🔥 '+ar(sk)+' يوم متتالي</em>' : '<em>أذكارك ووردك ومهامك</em>')+'</span><span class="btgo">‹</span></a>'+
     '<div class="hm-hxh"><h2>زاد اليوم</h2><small>آية · حديث · فيديو</small></div><div id="zadSlot">'+zadLux()+'</div>'+
     '<div class="hm-hxh"><h2>الذكريات</h2><a href="#/memories">الكل ‹</a></div>'+
-    '<a class="hm-fa hmv" href="#/khutah/trip"><span class="hm-fai"><img loading="lazy" decoding="async" src="gal/tp59.jpg" alt=""><em>جديد</em></span><span class="hm-fax"><span><small>الرحلة الختامية</small><b>«فبهداهم اقتده»</b><i>'+mc(KTRIP)+'</i></span><span class="hm-fago">'+GO+'</span></span></a>'+
+    '<a class="hm-fa hmv" href="#/khutah/photos"><span class="hm-fai"><img loading="lazy" decoding="async" src="gal/tp59.jpg" alt=""><em>جديد</em></span><span class="hm-fax"><span><small>صور وفيديو</small><b>كورس على خطاه ﷺ</b><i>'+mc(kp)+'</i></span><span class="hm-fago">'+GO+'</span></span></a>'+
     '<div class="hm-tlg">'+['lessons','vlogs'].map(function(k){ var v = VIDEOS[k], po = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster, nw = v.items.some(isNew);
       return '<a class="hm-tlc hmv" href="#/videos/'+k+'"><span class="hm-tli hm-vi">'+(po ? '<img loading="lazy" decoding="async" src="'+po+'" alt="">' : '')+(nw ? '<em>جديد</em>' : '')+'<i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#2a1200"/></svg></i></span><span class="hm-tlx"><b>'+v.t+'</b><small>'+ar(v.items.length)+' فيديو</small></span></a>'; }).join('')+AL.map(function(x){ return '<a class="hm-tlc hmv" href="'+x[0]+'"><span class="hm-tli"><img loading="lazy" decoding="async" src="'+x[1]+'" alt=""></span><span class="hm-tlx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'; }).join('')+'</div>'+
-    '<a class="hm-stc hmv" href="#/challenge"><span class="hm-stic">'+TI.trophy+'</span><span class="hm-stx"><small>'+(en ? 'انتهى التحدي · ترقّبوا القادم' : 'التحدي الأسبوعي')+'</small><b>'+e(ch)+'</b></span><span class="hm-stgo">'+GO+'</span></a>'+
+    '<a class="hm-stc hmv" href="#/challenge"><span class="hm-stic">'+TI.trophy+'</span><span class="hm-stx"><small>التحدي الأسبوعي</small><b>'+(en ? 'قريباً' : e(ch))+'</b></span><span class="hm-stgo">'+GO+'</span></a>'+
     '<div class="hm-lsg hmv">'+LS.map(function(x){ return '<a class="hm-lsr" href="'+x[0]+'"><span class="hm-lsi">'+x[1]+'</span><span class="hm-lsx"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><span class="hm-lsgo">'+GO+'</span></a>'; }).join('')+'</div>'; }
 function bento(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر';
   return sugLux()+
@@ -4504,7 +4497,7 @@ function routeNow(){
   if (id.indexOf('adhkar/') === 0) UP = { h:'#/adhkar', t:'أذكاري' };
   if (id === 'adhkar' || id.indexOf('me/') === 0) UP = { h:'#/me', t:'صفحتي' };
   if (id === 'me/tasks/edit') UP = { h:'#/me/tasks', t:'يومي' };
-  if (id.indexOf('khutah/') === 0 && albumById('khutah-'+id.slice(7))) UP = { h:'#/khutah', t:'الكورس' };
+  if (id.indexOf('khutah/') === 0 && albumById('khutah-'+id.slice(7))) UP = { h:'#/memories', t:'الذكريات' };
   if (id === 'awards'){ html = awardsPage(); title = 'منصة التتويج'; }
   else if (id === 'khutah'){ html = coursePage(); title = 'كورس على خطاه ﷺ'; tab = 'khutah'; }
   else if (id === 'khutah/points' && courseOn()){ html = pointsPage(); tab = 'khutah'; title = 'نقاط الكورس'; }
