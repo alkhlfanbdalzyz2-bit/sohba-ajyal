@@ -23,21 +23,26 @@ async function seedVids(ps, day){ const c = (await ps.get('site-cfg', { type: 'j
   PINV = V.find(x => x.d === day && !x.arc) || null; }
 // تذكير الصلوات (وقت الأذان) — نص يتغيّر كل يوم
 const SLN = { sl_fajr: 'الفجر', sl_dhuhr: 'الظهر', sl_asr: 'العصر', sl_maghrib: 'المغرب', sl_isha: 'العشاء' };
-const SLB = ['قال ﷺ لما سُئل أي العمل أحب إلى الله: «الصلاة على وقتها» 🤍', 'قُم لصلاتك، فهي راحتك؛ «أرِحنا بها يا بلال» 🤍', 'قال ﷺ: «صلاة الجماعة أفضل من صلاة الفذّ بسبع وعشرين درجة» 🕌', 'حيّ على الصلاة، حيّ على الفلاح 🤍'];
-function slMsg(k, day){ const b = k === 'sl_fajr' ? 'الصلاة خير من النوم 🤍 ولا تفوّت ركعتي السنة: «ركعتا الفجر خيرٌ من الدنيا وما فيها»' : SLB[(day + Object.keys(SLN).indexOf(k)) % SLB.length];
-  return { title: '🕌 حان وقت صلاة ' + SLN[k], body: b, url: './?slt=1#/me' }; }
+const SLB = ['اترك ما بيدك، فالصلاة أولى 🤍', 'سُئل ﷺ: أيّ العمل أحبّ إلى الله؟ قال: «الصلاة على وقتها» 🤍', 'أدركِ الجماعة 🕌 «صلاة الجماعة أفضل من صلاة الفذّ بسبعٍ وعشرين درجة»'];
+function slMsg(k, day){ const b = k === 'sl_fajr' ? 'حيّ على الصلاة 💪 «من صلّى الصبح فهو في ذمة الله»، ولا تنسَ ركعتي السنة' : k === 'sl_asr' ? '«من صلّى البردين دخل الجنة» 🤍 حافظ على الفجر والعصر' : SLB[(day + ['sl_dhuhr', 'sl_maghrib', 'sl_isha'].indexOf(k)) % SLB.length];
+  return { title: (k === 'sl_fajr' ? '🌅' : '🕌') + ' أذان ' + SLN[k], body: b, url: './?slt=1#/me' }; }
+// الصلاة على النبي ﷺ: مرتين باليوم (١ ظهرًا و٨ مساءً) والنص يتغيّر كل مرة
+const SALW = ['«من صلّى عليّ واحدةً صلّى الله عليه عشرًا»', 'اللهم صلِّ وسلّم على نبينا محمد، ثوانٍ تملأ بها ميزانك', 'عطّر لسانك بالصلاة على النبي ﷺ', 'في طريقك أو انتظارك، أكثِر من الصلاة على النبي ﷺ'];
+const salMsg = (day, sh) => ({ title: '🤍 صلِّ على النبي ﷺ', body: SALW[(day * 2 + (sh >= 20 ? 1 : 0)) % SALW.length], url: './' });
+// صيام الاثنين والخميس: العنوان باسم اليوم
+const siyMsg = (dow) => ({ title: '🌙 غدًا ' + (dow === 0 ? 'الاثنين' : 'الخميس'), body: 'يومٌ تُعرض فيه الأعمال 🤍 انوِ الصيام، ولا تنسَ السحور', url: './' });
 const R = {
-  fajr:     { title: '🌅 سنة الفجر', body: 'أذّن الفجر، لا تفوّت ركعتي السنة؛ قال ﷺ: «ركعتا الفجر خيرٌ من الدنيا وما فيها» 🤍', url: './#/me' },
-  duha:     { title: '🌤️ صلاة الضحى', body: 'ركعتين من الضحى تجزي عن صدقة كل مفاصل جسمك 🤍 لا تفوّتها', url: './#/me' },
-  sabah:    { title: '☀️ أذكار الصباح', body: 'لا تنسى أذكار الصباح، حصّن يومك 🤍', url: './#/adhkar/sabah' },
-  masa:     { title: '🌙 أذكار المساء', body: 'حان وقت أذكار المساء 🤍', url: './#/adhkar/masa' },
-  kahf:     { title: '📖 سورة الكهف', body: 'يوم الجمعة: لا تنسى قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ', url: './' },
-  istijaba: { title: '🤍 ساعة الاستجابة', body: 'آخر ساعة من يوم الجمعة، اغتنمها بالدعاء', url: './' },
-  siyam:    { title: '🌙 صيام باجر', body: 'باجر يُستحب صيامه، لا تنسى تنوي وتتسحّر 🤍', url: './' },
-  witr:     { title: '🌙 الوتر والثلث الأخير', body: 'لا تفوّت صلاة الوتر، والحين الثلث الأخير من الليل وقت نزول ربنا سبحانه إلى السماء الدنيا، اغتنمه بالدعاء 🤍', url: './#/me' },
-  salawat:  { title: '🤍 صلِّ على النبي ﷺ', body: 'قال ﷺ: «من صلّى عليّ صلاةً واحدة صلّى الله عليه بها عشرًا»', url: './' },
-  wird:     { title: '📖 وردك من القرآن', body: 'قال ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه» 🤍', url: './#/me/wird' },
-  nawm:     { title: '🛏️ أذكار النوم', body: 'قبل لا تنام، لا تنسى أذكار النوم 🤍', url: './#/adhkar/nawm' }
+  fajr:     { title: '🌅 أذان الفجر', body: 'حيّ على الصلاة 💪 «من صلّى الصبح فهو في ذمة الله»، ولا تنسَ ركعتي السنة', url: './#/me' },
+  duha:     { title: '🌤️ صلاة الضحى', body: 'ركعتان تُجزئان عن صدقة كل مفصل في جسدك 🤍 «ويُجزئ من ذلك ركعتان يركعهما من الضحى»', url: './#/me' },
+  sabah:    { title: '☀️ أذكار الصباح', body: 'دقائق تحصّن بها يومك كله 🤍', url: './#/adhkar/sabah' },
+  masa:     { title: '🌇 أذكار المساء', body: 'اختم نهارك محصّنًا بذكر الله 🤍', url: './#/adhkar/masa' },
+  kahf:     { title: '📖 يوم الجمعة', body: 'اقرأ سورة الكهف، وأكثِر من الصلاة على النبي ﷺ 🤍', url: './' },
+  istijaba: { title: '🤲 آخر ساعة من يوم الجمعة', body: 'فيه ساعة لا يُردّ فيها الدعاء، ومن أرجاها آخر ساعة قبل المغرب 🤍', url: './' },
+  siyam:    { title: '🌙 صيام الغد', body: 'يومٌ تُعرض فيه الأعمال 🤍 انوِ الصيام، ولا تنسَ السحور', url: './' },
+  witr:     { title: '🌙 الثلث الأخير من الليل', body: 'ينزل ربنا الآن إلى السماء الدنيا فيقول: «من يدعوني فأستجيب له» 🤍', url: './#/me' },
+  salawat:  { title: '🤍 صلِّ على النبي ﷺ', body: '«من صلّى عليّ واحدةً صلّى الله عليه عشرًا»', url: './' },
+  wird:     { title: '📖 وردك اليوم', body: 'صفحة واحدة بركة في يومك 🤍 «أحبّ الأعمال إلى الله أدومها وإن قلّ»', url: './#/me/wird' },
+  nawm:     { title: '🛏️ قبل النوم', body: 'أوتر قبل أن تنام، واقرأ أذكار النوم وآية الكرسي 🤍 تصبح على خير', url: './#/adhkar/nawm' }
 };
 // إشعارات لمرة وحدة بوقت محدد (للكل، بدون تفضيلات)
 const ONCE = [ // تذكير الورد: نسخة اليوم للتأكد إنه شغال (والتذكير اليومي يبدأ من باجر ١١ الصبح)
@@ -74,12 +79,12 @@ async function runCustom(s, n, date, TIX){
   const now = n.h * 60, keys = Object.keys(TIX); let v = null, sent = 0;
   for (const uk of keys){ const tm = TIX[uk] || {};
     for (const K of Object.keys(tm)){ const m = tm[K];
-      if (!(now >= m && now < m + 30) || (K === 'kahf' && n.dow !== 5) || (K === 'wird' && date === '2026-11-30') || !(K === 'zad' || R[K])) continue;
+      if (!(now >= m && now < m + 30) || (K === 'kahf' && n.dow !== 5) || (K === 'wird' && date === '2026-11-30') || !R[K] || K === 'zad') continue;
       const mark = 'rem-sent/u/' + uk + '/' + K + '/' + date; if (await s.get(mark)) continue;
       const pr = await s.get('pref/' + uk, { type: 'json' }); if (!RK.on(pr, K)) continue;
       const sub = await s.get('sub/' + uk, { type: 'json' }); if (!sub) continue;
       await s.set(mark, '1'); v = v || await vapid(s);
-      const r = K === 'zad' ? zadMsg() : R[K];
+      const r = K === 'siyam' ? siyMsg(n.dow) : R[K];
       const st = await send(sub, JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + K }), v, 'https://wa.me/96597946974');
       if (st === 404 || st === 410) await s.delete('sub/' + uk); else if (st >= 200 && st < 300) sent++;
     } }
@@ -94,16 +99,16 @@ exports.handler = async (event) => {
   // تذكير مواعيد التقويم: قبل الموعد بيوم الساعة ٨ بالليل (للموعد اللي مفعّل له التذكير)
   try { if (n.h >= 20 && n.h < 21){ const ps = store(event), c = (await ps.get('site-cfg', { type: 'json' })) || {}, tmr = require('../lib/weekly').kd(-1);
     for (const ev of (c.events || [])){ if (!ev.rem || ev.date !== tmr) continue; const mk = 'rem-sent/ev/' + ev.id; if (await ps.get(mk)) continue; await ps.set(mk, '1');
-      const tm = /^\d{2}:\d{2}$/.test(ev.time || '') ? (() => { const [h, m] = ev.time.split(':').map(Number); return '🕐 الساعة ' + ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' الصبح' : ''); })() : '';
-      const body = [tm, ev.place ? '📍 ' + ev.place : ''].filter(Boolean).join(' · ') + (tm || ev.place ? ' ' : '') + 'لا تفوتكم 🤍';
-      const r = await broadcast(ps, JSON.stringify({ title: '📅 بكرة: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id }));
-      const log = (await ps.get('admin-log', { type: 'json' })) || []; log.unshift({ title: '📅 بكرة: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id, at: Date.now(), sent: r.sent, sched: 1 }); await ps.setJSON('admin-log', log.slice(0, 40)); } } } catch(e){ console.log('ev rem', String(e)); }
+      const tm = /^\d{2}:\d{2}$/.test(ev.time || '') ? (() => { const [h, m] = ev.time.split(':').map(Number); return '🕐 الساعة ' + ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' صباحًا' : ' مساءً'); })() : '';
+      const body = [tm, ev.place ? '📍 ' + ev.place : ''].filter(Boolean).join(' · ') + (tm || ev.place ? '، ' : '') + 'نلقاكم هناك 🤍';
+      const r = await broadcast(ps, JSON.stringify({ title: '📅 غدًا: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id }));
+      const log = (await ps.get('admin-log', { type: 'json' })) || []; log.unshift({ title: '📅 غدًا: ' + ev.t, body, url: './#/calendar', tag: 'ev-' + ev.id, at: Date.now(), sent: r.sent, sched: 1 }); await ps.setJSON('admin-log', log.slice(0, 40)); } } } catch(e){ console.log('ev rem', String(e)); }
   try { await runOnce(store(event), n, n.y + '-' + String(n.m).padStart(2, '0') + '-' + String(n.d).padStart(2, '0')); } catch(e){ console.log('once err', String(e)); }
   let TIX = {}; try { TIX = (await store(event).get('pref-t', { type: 'json' })) || {}; await runCustom(store(event), n, date, TIX); } catch(e){ console.log('custom err', String(e)); }
   // dow: 0 الأحد ... 5 الجمعة
   const due = [];
   const win = (h) => n.h >= h && n.h < h + 0.5; // نافذة نص ساعة عشان لو تأخر التشغيل
-  if (win(t.fajr)) due.push('fajr', 'sl_fajr');
+  if (win(t.fajr)) due.push('sl_fajr'); // سنة الفجر صارت داخل إشعار أذان الفجر
   if (win(t.dhuhr)) due.push('sl_dhuhr');
   if (win(t.asr)) due.push('sl_asr');
   if (win(t.maghrib)) due.push('sl_maghrib');
@@ -116,8 +121,9 @@ exports.handler = async (event) => {
   if ((n.dow === 0 || n.dow === 3) && win(21)) due.push('siyam');
   if (win(22.5)) due.push('nawm');
   if (win(11) && date !== '2026-11-30') due.push('wird'); // ورد القرآن: الساعة ١١ الصبح (يبدأ من ١ ديسمبر · ويقدر يغيّر وقته)
-  if (n.h >= 10 && n.h < 22) due.push('zad'); // آية وحديث اليوم: الساعة ١٠ الصبح (ولو تأخر التشغيل يرسل أول ما يقدر لين ١٠ الليل، مرة باليوم)
-  const sh = Math.floor(n.h); if (sh % 2 === 0 && sh >= 8 && sh <= 22 && n.h < sh + 0.5) due.push('salawat'); // كل ساعتين ٨ص–١٠م (ولا شي من ١١م لين ٦ص)
+  // (زادك اليوم: انشال إشعاره بطلب بو عمر — يظل بصفحتي)
+  if (false) due.push('zad'); // آية وحديث اليوم: الساعة ١٠ الصبح (ولو تأخر التشغيل يرسل أول ما يقدر لين ١٠ الليل، مرة باليوم)
+  const sh = Math.floor(n.h); if ((sh === 13 || sh === 20) && n.h < sh + 0.5) due.push('salawat'); // مرتين باليوم: ١ ظهرًا و٨ مساءً
   const lastThird = t.fajr - (t.fajr + 24 - t.maghrib) / 3; // بداية الثلث الأخير (بعد نص الليل)
   if (win(lastThird)) due.push('witr');
   const chDue = win(t.fajr + 40/60); // تحدي رجال الفجر: بعد الأذان بـ٤٠ دقيقة للمشاركين اللي ما سجّلوا يومهم
@@ -134,7 +140,7 @@ exports.handler = async (event) => {
     const mark = 'rem-sent/' + k + '/' + date + (k === 'salawat' ? '/' + sh : '');
     if (await s.get(mark)) { out[k] = 'already'; continue; }
     await s.set(mark, '1');
-    const r = k === 'zad' ? zadMsg() : SLN[k] ? slMsg(k, n.d) : R[k], payload = JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + k });
+    const r = SLN[k] ? slMsg(k, n.d) : k === 'salawat' ? salMsg(n.d, sh) : k === 'siyam' ? siyMsg(n.dow) : R[k], payload = JSON.stringify({ title: r.title, body: r.body, url: r.url, tag: 'rem-' + k });
     out[k] = await broadcast(s, payload, async key => RK.on(prefs[key], k) && !(TIX[key] && TIX[key][k] != null) && !(k === 'fajr' && RK.on(prefs[key], 'sl_fajr'))); // اللي مشغّل تذكير صلاة الفجر يوصله إشعار واحد فيه السنة بعد // الافتراضي: كله مفعّل · اللي اختار وقته يوصله بوقته
     try { const lg = (await s.get('rem-log', { type: 'json' })) || []; lg.unshift({ k, at: Date.now(), sent: (out[k] && out[k].sent) || 0 }); await s.setJSON('rem-log', lg.slice(0, 40)); } catch(_){}
   }
@@ -147,7 +153,7 @@ async function chalFajr(s, date){
   const mark = 'rem-sent/chfajr/' + date; if (await s.get(mark)) return 'already'; await s.set(mark, '1');
   const P = await CH.people(cs, c), want = new Set(P.filter(p => p.pk && !CH.has(p, st.today)).map(p => p.pk));
   if (!want.size) return 'none';
-  const fj = /فجر/.test(c.t), payload = JSON.stringify(fj ? { title: '🌅 يا رجال الفجر', body: 'صليت الفجر؟ لا تنسى تحط صح بالتحدي 💪 وحافظ عليها', url: './#/challenge', tag: 'chfajr-' + date } : { title: '🏆 ' + c.t, body: 'لا تنسى تسجّل اليوم بالتحدي 💪 كل يوم خطوة', url: './#/challenge', tag: 'chfajr-' + date });
+  const fj = /فجر/.test(c.t), payload = JSON.stringify(fj ? { title: '🌅 يا رجال الفجر', body: 'هل صلّيت الفجر؟ سجّلها في التحدي ✅ وحافظ على سلسلتك 💪', url: './#/challenge', tag: 'chfajr-' + date } : { title: '🏆 ' + c.t, body: 'سجّل يومك قبل أن يفوتك ✅ كل يوم يُحسب لك', url: './#/challenge', tag: 'chfajr-' + date });
   const r = await broadcast(s, payload, async key => want.has(key));
   try { const lg = (await s.get('rem-log', { type: 'json' })) || []; lg.unshift({ k: 'chfajr', at: Date.now(), sent: (r && r.sent) || 0 }); await s.setJSON('rem-log', lg.slice(0, 40)); } catch(_){}
   return r;
