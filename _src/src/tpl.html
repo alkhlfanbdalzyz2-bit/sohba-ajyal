@@ -2691,6 +2691,12 @@ html{overflow-x:clip}
 .onb .obs p{font-size:16px}
 .onb .obnx{min-height:48px;padding:0 28px;font-size:16px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.onb .obx::before{animation:none}}
+
+/* فيديو الواجهة */
+.hc .hcbg{z-index:-4}
+.hcvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hcvid.on{opacity:1;filter:brightness(.48) saturate(1.25)}
+@media (prefers-reduced-motion:reduce){.hcvid{display:none}}
 </style>
 </head>
 <body>
@@ -2873,9 +2879,15 @@ function library(parts, hs){
   var g = { v: vidRow('lessons','b')+vidRow('vlogs'), p: row({ href:'#/khutah/photos', img:'assets/cv-khutah-ph.webp', k:'كورس سابق', t:'كورس على خطاه ﷺ', ok:1, st:'' })+PAST.map(function(a){ return albRow(a, a.id==='dir3' ? '' : 'كورس سابق'); }).join(''), m: MORE.map(function(a){ return albRow(a,'ألبوم'); }).join('') };
   return '<div class="ccs stg'+(hs ? ' hs' : '')+'">'+parts.map(function(k){ return g[k]; }).join('')+'</div>';
 }
+/* فيديو حي ورا الواجهة: مقطع مغبّش صغير من الرحلة — يوقف عند تقليل الحركة أو توفير البيانات */
+function hvStart(){ var v = document.querySelector('.hcvid'); if (!v || v.dataset.ok) return; v.dataset.ok = 1;
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, sd = navigator.connection && navigator.connection.saveData;
+  if (rm || sd){ v.remove(); return; }
+  var go = function(){ v.src = 'assets/hero-loop.mp4'; var p = v.play(); if (p && p.then) p.then(function(){ v.classList.add('on'); }).catch(function(){}); else v.classList.add('on'); };
+  if (document.getElementById('splash')) setTimeout(go, 1800); else go(); }
 function home(){
   return '<div class="page">'+
-  '<section class="hc"><span class="hcbg" style="background-image:url(assets/hero.webp)"></span><span class="hcsh"></span>'+
+  '<section class="hc"><span class="hcbg" style="background-image:url(assets/hero.webp)"></span><video class="hcvid" muted loop playsinline preload="none" poster="assets/hero-loop.jpg" aria-hidden="true"></video><span class="hcsh"></span>'+
     '<div class="wrap hcin"><small class="hcsm"><i></i>نادي أجيال القرآن الكريم · القرين</small><h1>صحبة <span>أجيال</span> القرآن</h1><p>'+TX('heroP', 'نحو بناء جيل صالح بنفسه، مُصلح لغيره')+'</p>'+
     '<figure class="hcph"><img src="assets/hero.webp" alt="شباب صحبة أجيال" fetchpriority="high"><span class="hcgl"></span></figure>'+
     '<div class="hm-hcta"><a class="hm-hcbtn" href="#/memories"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد الذكريات</a><a class="hm-hcbell" href="#/me/rem" aria-label="التذكيرات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a></div></div><a class="hcdn" href="#about" aria-label="انزل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
@@ -4915,7 +4927,7 @@ function routeNow(){
   var tabI = -1; Array.prototype.forEach.call(document.querySelectorAll('.tabs [data-t]'), function(a, i){ var on = a.getAttribute('data-t') === tab && (tab !== '' || id === ''); a.classList.toggle('on', on); if (on) tabI = i; });
   var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
   toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); setTimeout(toTop, 400);
-  reveal(); meetStart(); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
+  reveal(); meetStart(); if (!id) hvStart(); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
 }
 function toTop(){ if (VW.open || VP.open) return; var de = document.documentElement; window.scrollTo(0,0); de.scrollTop = 0; document.body.scrollTop = 0; }
 function stopMomentum(){ var de = document.documentElement; if (VW.open || VP.open) return; de.classList.add('noscroll'); window.scrollTo(0,0); requestAnimationFrame(function(){ if (!VW.open && !VP.open) de.classList.remove('noscroll'); toTop(); }); }
