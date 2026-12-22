@@ -2497,6 +2497,65 @@ html{overflow-x:clip}
 .rcent .rce-go{margin-inline-start:auto;font-size:14px;font-weight:700;color:#fbb03b}
 :root[data-theme="light"] .rcent{background:linear-gradient(135deg,#00307a,#002566);color:#fff}
 @media (prefers-reduced-motion:reduce){.rci{transition:none}}
+/* ===== الذكريات الجديدة (٢٢ ديسمبر) ===== */
+.mxp{padding-top:0}
+.mxh{position:relative;height:min(72vh,560px);margin:calc(-1 * var(--hdrH,0px)) 0 0;overflow:hidden;border-radius:0 0 28px 28px;isolation:isolate}
+.mxhs span{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;animation:mxFade 20s linear infinite}
+.mxhs span:first-child{opacity:1}
+@keyframes mxFade{0%{opacity:0;transform:scale(1.08)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.mxh::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,15,40,.55) 0%,rgba(2,15,40,0) 30%,rgba(2,15,40,.2) 55%,rgba(2,15,40,.96) 100%)}
+.mxhc{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 24px 28px;color:#F7F3EA;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mxhc small{font:600 14px Alexandria,sans-serif;color:#f3d48a}
+.mxhc h1{font:800 48px/1.1 Alexandria,sans-serif;margin:0}
+.mxhc p{font:500 16px 'IBM Plex Sans Arabic',sans-serif;margin:0;color:rgba(247,243,234,.85)}
+.mxrc{margin-top:12px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 6px;border-radius:999px;background:rgba(2,15,40,.55);border:1px solid rgba(247,148,29,.55);color:#fff;font:700 16px Alexandria,sans-serif;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mxrc span{display:grid;place-items:center;height:32px;padding:0 10px;border-radius:999px;background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);font-size:14px}
+.mxb{padding-top:24px}
+.mxs{font:800 22px Alexandria,sans-serif;margin:32px 0 12px;color:var(--ink)}
+.mxc,.mxv{position:relative;display:block;overflow:hidden;border-radius:16px;background:#0c1a44;color:#F7F3EA;box-shadow:0 18px 36px -20px rgba(0,8,30,.75);isolation:isolate;transition:transform .2s var(--press,ease)}
+.mxc:active,.mxv:active{transform:scale(.975)}
+.mxbg{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .6s ease}
+.mxc::after,.mxv::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 40%,rgba(2,15,40,.94))}
+.mxt{position:absolute;inset:auto 0 0 0;z-index:2;padding:16px;display:flex;flex-direction:column;gap:2px}
+.mxt small{font:600 12px Alexandria,sans-serif;color:#fbb03b}
+.mxt b{font:800 18px/1.35 Alexandria,sans-serif}
+.mxt em{font:500 14px 'IBM Plex Sans Arabic',sans-serif;font-style:normal;color:rgba(247,243,234,.8)}
+.mxrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.mxrow::-webkit-scrollbar{display:none}
+.mxc.tall{flex:0 0 68%;aspect-ratio:3/4;scroll-snap-align:start}
+.mxc.tall .mxt b{font-size:22px}
+.mxc.wide{aspect-ratio:16/10;border-radius:24px}
+.mxc.wide .mxt b{font-size:28px}
+.mxpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mxpair .mxc,.mxpair .mxv{aspect-ratio:4/5}
+.mxvp{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);color:#fff}
+.mxvp svg{width:18px;height:18px}
+.mxb .potd{margin-bottom:0}
+@media (min-width:720px){.mxc.tall{flex-basis:32%}.mxpair{grid-template-columns:repeat(2,1fr)}.mxh{height:520px}}
+@media (prefers-reduced-motion:reduce){.mxhs span{animation:none}.mxhs span:not(:first-child){display:none}}
+/* ===== صفحة الألبوم ===== */
+.alh{position:relative;height:min(56vh,440px);overflow:hidden;border-radius:0 0 28px 28px;isolation:isolate}
+.alhb{position:absolute;inset:0;background:center/cover no-repeat;animation:alKb 18s ease-out both}
+@keyframes alKb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.alh::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,15,40,.5) 0%,rgba(2,15,40,0) 30%,rgba(2,15,40,.95) 100%)}
+.alhc{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 24px 24px;color:#F7F3EA;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.alhc small{font:600 14px Alexandria,sans-serif;color:#f3d48a}
+.alhc h1{font:800 36px/1.2 Alexandria,sans-serif;margin:0}
+.alhc p{font:500 16px 'IBM Plex Sans Arabic',sans-serif;margin:0;color:rgba(247,243,234,.85)}
+.alplay{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);color:#fff;font:700 16px Alexandria,sans-serif;cursor:pointer;box-shadow:0 12px 26px -10px rgba(242,106,33,.7)}
+.alplay svg{width:16px;height:16px}
+.alp .gtabs{position:sticky;top:calc(var(--hdrH,64px) + 8px);z-index:5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.alp .ggrid{grid-template-columns:repeat(3,1fr);gap:4px;grid-auto-flow:dense}
+.alp .gi{border-radius:10px;aspect-ratio:1}
+.alp .ggrid[data-f="all"] .gi:nth-child(10n+1),.alp .ggrid[data-f="all"] .gi:nth-child(10n+7){grid-column:span 2;grid-row:span 2}
+.alp .gi img{transition:transform .5s ease}
+.alp .gi .gp{inset:auto;top:6px;inset-inline-end:6px;margin:0;width:28px;height:28px;background:rgba(2,15,40,.6);backdrop-filter:blur(6px)}
+.alp .gi .gp svg{width:12px;height:12px}
+@media (min-width:720px){.alp .ggrid{grid-template-columns:repeat(5,1fr)}}
+:root[data-theme="light"] .mxs{color:#002566}
+.ggrid .gi.gv{padding:0;border:0;box-shadow:none;background:#0c1a44;display:block;min-height:0}
+.ggrid .gi.gv::before,.ggrid .gi.gv::after{content:none}
+.ggrid .gi img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -2755,13 +2814,12 @@ function grid(a){
 }
 function albumPage(id){ actPing('mem');
   var a = albumById(id); if (!a) return null;
-  var sub = a.items.length ? mediaCount(a.items) : a.s;
-  return '<div class="page">'+ptop(a.icon, a.course ? 'كورس على خطاه ﷺ' : 'الذكريات', a.t, sub)+
+  var sub = a.items.length ? mediaCount(a.items) : a.s, f = a.items.filter(function(m){ return m.type !== 'video'; })[0];
+  var cov = a.cover || (a.course ? 'assets/cv-trip.webp' : (f ? (f.th || f.src) : 'assets/hero.webp'));
+  return '<div class="page alp"><section class="alh"><span class="alhb" style="background-image:url('+cov+')"></span><div class="alhc"><small>'+(a.course ? 'كورس على خطاه ﷺ' : 'الذكريات')+'</small><h1>'+a.t+'</h1><p>'+sub+'</p>'+
+    (a.items.length ? '<button type="button" class="alplay" data-open="'+a.id+':0">'+TI.play+'<span>شغّل العرض</span></button>' : '')+'</div></section>'+
     '<section class="band" style="padding-top:16px"><div class="wrap">'+(a.more && !HID('more') ? '<div class="almore"><span>🎥</span><div><b>'+TX('moreT', 'ترقّبوا التغطية كاملة')+'</b><small>'+TX('moreS', 'نضيف المزيد من الصور والفيديوهات قريبًا إن شاء الله')+'</small></div><i></i></div>' : '')+(a.items.length ? grid(a) : emptyBox())+homeBtn()+'</div></section></div>';
 }
-
-/* ===================== لوحة نقاط حلقة القرآن الكريم ===================== */
-var ORD = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 function rankRows(rows){
   var r = rows.slice().sort(function(a,b){ return b[1]-a[1]; }), out = [], rk = 0, prev = null;
   r.forEach(function(x){ if (x[1] !== prev){ rk++; prev = x[1]; } out.push({ n:x[0], s:x[1], d:x[2], det:x[3], r:rk }); });
@@ -2874,15 +2932,21 @@ function recapStart(){ var r = document.getElementById('rc'); if (!r) return; va
 function recapShare(){ var u = location.origin + location.pathname + '#/recap', t = 'حصاد صحبة أجيال ٢٠٢٦ 🔥';
   if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(function(){}); else { try { navigator.clipboard.writeText(t + '\n' + u); } catch(e){} } }
 function galleryPage(){ actPing('mem');
-  var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
-  var A = [{ h:'#/khutah/photos', img:'assets/cv-trip.webp', t:'كورس على خطاه ﷺ', k:'جديد 🔥', n:kh ? mediaCount(kh.items) : '' }]
-    .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
-    .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
-  var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
-  return '<div class="page">'+ptop('pic','صحبة أجيال','الذكريات','لحظاتنا الجميلة في مكان واحد')+'<section class="band" style="padding-top:8px"><div class="wrap">'+'<a class="rcent" href="#/recap"><span class="rce-y">'+ar(2026)+'</span><span><b>حصاد الصحبة</b><small>سنتنا في دقيقة</small></span><span class="rce-go">شاهد ‹</span></a>'+potdHTML()+
-    orh('أبرز الألبومات')+'<div class="gfx">'+A.slice(0, 4).map(function(x){ return '<a class="gf" href="'+x.h+'"><span class="gfbg" style="background-image:url('+x.img+')"></span><span class="gft"><small>'+x.k+'</small><b>'+x.t+'</b>'+(x.n ? '<em>'+x.n+'</em>' : '')+'</span></a>'; }).join('')+'</div>'+
-    orh('الفيديو')+'<div class="gvs">'+vt('lessons')+vt('vlogs')+'</div>'+
-    orh('كل الألبومات')+'<div class="gal">'+A.map(function(x){ return '<a class="ga" href="'+x.h+'"><span class="gabg" style="background-image:url('+x.img+')"></span><b>'+x.t+'</b><small>'+(x.n || 'قريبًا')+'</small></a>'; }).join('')+'</div>'+
+  var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0], khI = kh ? kh.items : [];
+  var all = khI.slice(); PAST.concat(MORE).forEach(function(a){ all = all.concat(a.items); });
+  var al = function(id){ return PAST.concat(MORE).filter(function(a){ return a.id === id; })[0]; };
+  var card = function(h, img, k, t, n, cls){ return '<a class="mxc'+(cls ? ' '+cls : '')+'" href="'+h+'"><span class="mxbg" style="background-image:url('+img+')"></span><span class="mxt"><small>'+k+'</small><b>'+t+'</b>'+(n ? '<em>'+n+'</em>' : '')+'</span></a>'; };
+  var A = function(id, k, cls){ var a = al(id); return a ? card('#/album/'+a.id, a.cover, k, a.t, mediaCount(a.items), cls) : ''; };
+  var covers = ['assets/cv-trip.webp','assets/cv-rattil.webp','assets/cv-dir3.webp','assets/cv-basira.webp'];
+  var vt = function(id){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster || (v.items[0] && v.items[0].yt ? 'https://i.ytimg.com/vi/'+v.items[0].yt+'/hqdefault.jpg' : ''); return '<a class="mxv" href="#/videos/'+id+'"><span class="mxbg" style="background-image:url('+pst+')"></span><span class="mxvp">'+TI.play+'</span><span class="mxt"><small>'+ar(v.items.length)+' فيديو</small><b>'+v.t+'</b></span></a>'; };
+  return '<div class="page mxp"><section class="mxh"><div class="mxhs">'+covers.map(function(c, i){ return '<span style="background-image:url('+c+');animation-delay:'+(i*5)+'s"></span>'; }).join('')+'</div>'+
+    '<div class="mxhc"><small>صحبة أجيال القرآن الكريم</small><h1>الذكريات</h1><p>'+ar(countOf(all,'img'))+' صورة · '+ar(countOf(all,'video'))+' فيديو · '+ar(PAST.length + MORE.length + 1)+' ألبومات</p>'+
+    '<a class="mxrc" href="#/recap"><span>'+ar(2026)+'</span>حصاد الصحبة</a></div></section>'+
+    '<section class="band mxb"><div class="wrap">'+potdHTML()+
+    '<h2 class="mxs">الكورسات</h2><div class="mxrow">'+card('#/khutah/photos', 'assets/cv-trip.webp', 'الأحدث', 'كورس على خطاه ﷺ', mediaCount(khI), 'tall')+A('rattil', 'كورس', 'tall')+A('basira', 'كورس', 'tall')+'</div>'+
+    '<h2 class="mxs">المسابقات</h2>'+A('dir3', 'المركز الثالث 🏆', 'wide')+
+    '<h2 class="mxs">ألبومات الصحبة</h2><div class="mxpair">'+A('group', 'ألبوم')+A('designs', 'قابلة للحفظ')+'</div>'+
+    '<h2 class="mxs">الفيديو</h2><div class="mxpair">'+vt('vlogs')+vt('lessons')+'</div>'+
     homeBtn()+'</div></section></div>';
 }
 function videosHub(){
