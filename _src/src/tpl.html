@@ -3236,7 +3236,7 @@ function challengesPage(){
     }).join('')+'</div>'+homeBtn()+'</div></section></div>';
 }
 function coursePage(){
-  if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+emptyBox('ترقّبوا الكورس القادم إن شاء الله')+'<div class="chp"><div class="chh"><h2>كورساتنا</h2></div>'+cfHTML(cfAlbums(['khutah','rattil','basira']))+'</div>'+homeBtn()+'</div></section></div>';
+  if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+emptyBox(TX('crsS', 'ترقّبوا الكورس القادم إن شاء الله'))+'<div class="chp"><div class="chh"><h2>كورساتنا</h2></div>'+cfHTML(cfAlbums(['khutah','rattil','basira']))+'</div>'+homeBtn()+'</div></section></div>';
   return '<div class="page">'+ptop('book','كورس سابق','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+homeBtn()+'</div></section></div>';
 }
 /* ===================== البحث الشامل ===================== */
