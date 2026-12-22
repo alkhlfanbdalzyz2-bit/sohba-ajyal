@@ -2454,6 +2454,49 @@ html{overflow-x:clip}
 .tabs a.tme svg,.tme svg{box-sizing:border-box;width:23px;height:23px;padding:0;margin:0;border-radius:0;background:none;box-shadow:none;color:currentColor;stroke:currentColor;-webkit-mask:none;mask:none}
 .tabs a.tme.on svg{transform:translateY(-2px) scale(1.12)}
 .tabs a.tme::after{content:none;display:none}
+/* حصاد الصحبة */
+.rcon,.rcon body{overflow:hidden}
+.rcon .tabs,.rcon .hdr{visibility:hidden}
+.rc{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 70% at 85% 0%,rgba(247,148,29,.28),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(39,170,225,.16),transparent 60%),linear-gradient(180deg,#031635,#020f28);color:#F7F3EA;font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.rcbar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.rcbar i{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.rcbar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbb03b,#f7941d)}
+.rcx{position:absolute;top:calc(26px + env(safe-area-inset-top));left:12px;z-index:4;width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:50%;background:rgba(0,8,30,.35)}
+.rcx svg{width:20px;height:20px}
+.rcp,.rcnx{position:absolute;top:80px;bottom:110px;z-index:2;background:none;border:0;width:40%;cursor:pointer}
+.rcp{right:0}.rcnx{left:0}
+.rci{position:absolute;inset:0;display:grid;place-items:center;padding:96px 24px 48px;opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.rci.on{opacity:1;transform:none;pointer-events:auto}
+.rcs{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rcs small{font-size:14px;color:#f3d48a;font-weight:600}
+.rcs h1{font-size:48px;font-weight:800;margin:0;line-height:1.2}
+.rcs h2{font-size:36px;font-weight:800;margin:0;line-height:1.3}
+.rcs p{font-size:16px;margin:0;color:rgba(247,243,234,.8);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.7}
+.rclg{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(#f7941d,#27aae1,#f7941d);margin-bottom:8px}
+.rcy{font-size:96px;line-height:1;font-weight:800;background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rcn{display:flex;align-items:baseline;gap:12px;justify-content:center}
+.rcn b{font-size:96px;line-height:1.05;font-weight:800;color:#fbb03b;font-variant-numeric:tabular-nums}
+.rcn span{font-size:22px;font-weight:700}
+.rcg{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}
+.rcg span{position:relative;aspect-ratio:1;border-radius:16px;background:center/cover #13275e;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,8,30,.8)}
+.rcg span.w{grid-column:1/-1;aspect-ratio:2/1}
+.rcg span::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,15,40,.92))}
+.rcg b{position:absolute;bottom:12px;right:12px;left:12px;z-index:1;font-size:18px;text-align:right}
+.rc-ph{position:absolute;inset:0;max-width:none;justify-content:flex-end;padding:0 24px 64px;background:linear-gradient(180deg,rgba(2,15,40,.15) 30%,rgba(2,15,40,.95) 78%),var(--bg) center/cover}
+.rcph{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rcq{font-family:'Amiri Quran',Amiri,serif!important;font-size:30px!important;line-height:2!important;color:#F7F3EA!important}
+.rc-end h2{font-size:28px;margin-top:16px}
+.rcb{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px;margin-top:24px;position:relative;z-index:5}
+.rcb .btn,.rcsh{min-height:48px;display:grid;place-items:center;border-radius:999px;font:700 16px Alexandria,sans-serif}
+.rcsh{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer}
+.rc-end .rci,.rci:last-of-type{}
+.rcent{display:flex;align-items:center;gap:12px;padding:16px;margin:0 0 16px;border-radius:16px;background:linear-gradient(135deg,#13275e,#0c1a44);border:1px solid rgba(247,148,29,.45);color:#F7F3EA;box-shadow:0 14px 30px -16px rgba(0,8,30,.7)}
+.rcent .rce-y{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:800 16px Alexandria,sans-serif;color:#fff;background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F)}
+.rcent b{display:block;font:700 18px Alexandria,sans-serif}
+.rcent small{font-size:14px;color:rgba(247,243,234,.75)}
+.rcent .rce-go{margin-inline-start:auto;font-size:14px;font-weight:700;color:#fbb03b}
+:root[data-theme="light"] .rcent{background:linear-gradient(135deg,#00307a,#002566);color:#fff}
+@media (prefers-reduced-motion:reduce){.rci{transition:none}}
 </style>
 </head>
 <body>
@@ -2801,13 +2844,42 @@ function potdPool(){ var L = []; PAST.concat(MORE).concat(COURSE.parts.map(funct
 function potd(){ var L = potdPool(); if (!L.length) return null; return L[((zDay() * 7919) % L.length + L.length) % L.length]; }
 function potdHTML(){ var p = potd(); if (!p) return ''; return '<button type="button" class="potd" data-potd><span class="pdim"><img src="'+p.m.src+'" alt="" loading="lazy" decoding="async"></span><span class="pdt"><small>📸 لقطة اليوم</small><b>'+e(p.a.t)+'</b><em>اضغط للعرض ‹</em></span></button>'; }
 document.addEventListener('click', function(ev){ if (!ev.target.closest || !ev.target.closest('[data-potd]')) return; var p = potd(); if (p) try { vwOpenList(p.a.items, p.i); } catch(_){ location.hash = '#/album/'+p.a.id; } });
+/* حصاد الصحبة ٢٠٢٦ — عرض قصص (ستوري) يمر على أبرز لحظات السنة */
+function recapData(){ var all = [], kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0], kit = kh ? kh.items : [];
+  PAST.concat(MORE).forEach(function(a){ all = all.concat(a.items); }); all = all.concat(kit);
+  var vl = VIDEOS.vlogs.items.length + VIDEOS.lessons.items.length;
+  return { im: countOf(all,'img'), vd: countOf(all,'video'), al: PAST.length + MORE.length + 1, ti: countOf(KTRIP,'img'), tv: countOf(KTRIP,'video'), vl: vl }; }
+function recapPage(){ var d = recapData(), S = [
+  '<div class="rcs rc-in"><img class="rclg" src="assets/ajyal.webp" alt="شعار نادي أجيال"><small>صحبة أجيال القرآن الكريم</small><h1>حصاد الصحبة</h1><b class="rcy">'+ar(2026)+'</b><p>سنةٌ من الصحبة الطيبة على القرآن</p></div>',
+  '<div class="rcs rc-num"><small>لحظات حفظناها لكم</small><div class="rcn"><b>'+ar(d.im)+'</b><span>صورة</span></div><div class="rcn"><b>'+ar(d.vd)+'</b><span>فيديو</span></div><p>في '+ar(d.al)+' ألبومات</p></div>',
+  '<div class="rcs rc-crs"><small>تعلّمنا معًا</small><h2>'+ar(3)+' كورسات</h2><div class="rcg"><span style="background-image:url(assets/cv-basira.webp)"><b>على بصيرة</b></span><span style="background-image:url(assets/cv-rattil.webp)"><b>ورتّل</b></span><span class="w" style="background-image:url(assets/cv-khutah.webp)"><b>على خطاه ﷺ</b></span></div></div>',
+  '<div class="rcs rc-ph" style="--bg:url(assets/cv-trip.webp)"><div class="rcph"><small>الرحلة الختامية</small><h2>فبهداهم اقتده</h2><p>'+ar(d.ti)+' صورة و'+ar(d.tv)+' فيديو</p></div></div>',
+  '<div class="rcs rc-ph" style="--bg:url(assets/cv-dir3.webp)"><div class="rcph"><small>الدرع الحصين ١٠</small><h2>المركز الثالث</h2><p>أجيال درعها حصين</p></div></div>',
+  '<div class="rcs rc-num"><small>للمشاهدة والاستفادة</small><div class="rcn"><b>'+ar(d.vl)+'</b><span>فلوقات ودروس</span></div><p>بانتظاركم في الذكريات</p></div>',
+  '<div class="rcs rc-end"><p class="rcq">﴿ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ ﴾</p><small>[المطففين: ٢٦]</small><h2>والقادم أفضل بإذن الله</h2><div class="rcb"><a class="btn" href="#/memories">شاهد الذكريات</a><button type="button" class="rcsh" onclick="recapShare()">شارك الحصاد</button></div></div>'];
+  return '<div class="rc" id="rc" dir="rtl"><div class="rcbar">'+S.map(function(){ return '<i><u></u></i>'; }).join('')+'</div><a class="rcx" href="#/memories" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>'+
+    S.map(function(s, i){ return '<section class="rci'+(i ? '' : ' on')+'">'+s+'</section>'; }).join('')+'<button type="button" class="rcp" aria-label="السابق"></button><button type="button" class="rcnx" aria-label="التالي"></button></div>'; }
+var RC = { i:0, t:0, p:false, st:0, el:0 };
+function recapGo(i){ var r = document.getElementById('rc'); if (!r) return; var S = r.querySelectorAll('.rci'), B = r.querySelectorAll('.rcbar i');
+  if (i < 0) i = 0; if (i >= S.length){ RC.i = S.length - 1; return; } RC.i = i; RC.el = 0; RC.st = Date.now();
+  Array.prototype.forEach.call(S, function(s, j){ s.classList.toggle('on', j === i); });
+  Array.prototype.forEach.call(B, function(b, j){ b.className = j < i ? 'dn' : ''; b.firstChild.style.width = j < i ? '100%' : '0'; }); }
+function recapStart(){ var r = document.getElementById('rc'); if (!r) return; var old = document.querySelectorAll('body > .rc'); Array.prototype.forEach.call(old, function(x){ if (x !== r) x.remove(); }); document.body.appendChild(r); RC.i = 0; RC.p = false; RC.st = Date.now(); RC.el = 0; document.documentElement.classList.add('rcon');
+  r.querySelector('.rcnx').onclick = function(){ recapGo(RC.i + 1); }; r.querySelector('.rcp').onclick = function(){ recapGo(RC.i - 1); };
+  var hold = function(v){ return function(){ if (v){ RC.el += Date.now() - RC.st; RC.p = true; } else { RC.st = Date.now(); RC.p = false; } }; };
+  r.addEventListener('pointerdown', hold(true)); r.addEventListener('pointerup', hold(false)); r.addEventListener('pointercancel', hold(false));
+  clearInterval(RC.t); RC.t = setInterval(function(){ var rr = document.getElementById('rc'); if (!rr){ clearInterval(RC.t); document.documentElement.classList.remove('rcon'); return; } if (RC.p || document.hidden) return;
+    var B = rr.querySelectorAll('.rcbar i'), n = B.length, f = Math.min(1, (RC.el + Date.now() - RC.st) / 5500); if (B[RC.i]) B[RC.i].firstChild.style.width = (f * 100) + '%';
+    if (f >= 1 && RC.i < n - 1) recapGo(RC.i + 1); }, 60); }
+function recapShare(){ var u = location.origin + location.pathname + '#/recap', t = 'حصاد صحبة أجيال ٢٠٢٦ 🔥';
+  if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(function(){}); else { try { navigator.clipboard.writeText(t + '\n' + u); } catch(e){} } }
 function galleryPage(){ actPing('mem');
   var kh = COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0];
   var A = [{ h:'#/khutah/photos', img:'assets/cv-trip.webp', t:'كورس على خطاه ﷺ', k:'جديد 🔥', n:kh ? mediaCount(kh.items) : '' }]
     .concat(PAST.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:a.id === 'dir3' ? 'مسابقة' : 'كورس سابق', n:mediaCount(a.items) }; }))
     .concat(MORE.map(function(a){ return { h:'#/album/'+a.id, img:a.cover, t:a.t, k:'ألبوم', n:mediaCount(a.items) }; }));
   var vt = function(id, c){ var v = VIDEOS[id], pst = (v.items.filter(function(x){ return x.poster; })[0] || {}).poster; return '<a class="gv" href="#/videos/'+id+'">'+(pst ? '<span class="gvbg" style="background-image:url('+pst+')"></span>' : '')+'<span class="gvp">'+TI.play+'</span><span class="gvt"><small>فيديو · '+ar(v.items.length)+'</small><b>'+v.t+'</b></span></a>'; };
-  return '<div class="page">'+ptop('pic','صحبة أجيال','الذكريات','لحظاتنا الجميلة في مكان واحد')+'<section class="band" style="padding-top:8px"><div class="wrap">'+potdHTML()+
+  return '<div class="page">'+ptop('pic','صحبة أجيال','الذكريات','لحظاتنا الجميلة في مكان واحد')+'<section class="band" style="padding-top:8px"><div class="wrap">'+'<a class="rcent" href="#/recap"><span class="rce-y">'+ar(2026)+'</span><span><b>حصاد الصحبة</b><small>سنتنا في دقيقة</small></span><span class="rce-go">شاهد ‹</span></a>'+potdHTML()+
     orh('أبرز الألبومات')+'<div class="gfx">'+A.slice(0, 4).map(function(x){ return '<a class="gf" href="'+x.h+'"><span class="gfbg" style="background-image:url('+x.img+')"></span><span class="gft"><small>'+x.k+'</small><b>'+x.t+'</b>'+(x.n ? '<em>'+x.n+'</em>' : '')+'</span></a>'; }).join('')+'</div>'+
     orh('الفيديو')+'<div class="gvs">'+vt('lessons')+vt('vlogs')+'</div>'+
     orh('كل الألبومات')+'<div class="gal">'+A.map(function(x){ return '<a class="ga" href="'+x.h+'"><span class="gabg" style="background-image:url('+x.img+')"></span><b>'+x.t+'</b><small>'+(x.n || 'قريبًا')+'</small></a>'; }).join('')+'</div>'+
@@ -4669,6 +4741,7 @@ function routeNow(){
   else if (id === 'me/settings'){ html = setPage(); title = 'الإعدادات'; tab = 'me'; }
   else if (id.indexOf('adhkar/') === 0){ html = adhkarPage(id.slice(7)); tab = 'me'; if (html) title = ADHKAR[id.slice(7)].t; }
   else if (id === 'me'){ html = mePage(); title = 'صفحتي'; tab = 'me'; }
+  else if (id === 'recap'){ html = recapPage(); title = 'حصاد الصحبة ٢٠٢٦'; tab = 'mem'; }
   else if (id === 'memories' || id === 'gallery' || id === 'videos'){ html = galleryPage(); title = 'الذكريات'; tab = 'mem'; }
   else if (id === 'favs'){ html = favPage(); title = 'المفضلة'; tab = 'favs'; }
   else if (id.indexOf('album/') === 0){ html = albumPage(id.slice(6)); tab = 'mem'; if (html) title = albumById(id.slice(6)).t; }
@@ -4681,7 +4754,7 @@ function routeNow(){
   var tabI = -1; Array.prototype.forEach.call(document.querySelectorAll('.tabs [data-t]'), function(a, i){ var on = a.getAttribute('data-t') === tab && (tab !== '' || id === ''); a.classList.toggle('on', on); if (on) tabI = i; });
   var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
   toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); setTimeout(toTop, 400);
-  reveal(); meetStart(); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad();
+  reveal(); meetStart(); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
 }
 function toTop(){ if (VW.open || VP.open) return; var de = document.documentElement; window.scrollTo(0,0); de.scrollTop = 0; document.body.scrollTop = 0; }
 function stopMomentum(){ var de = document.documentElement; if (VW.open || VP.open) return; de.classList.add('noscroll'); window.scrollTo(0,0); requestAnimationFrame(function(){ if (!VW.open && !VP.open) de.classList.remove('noscroll'); toTop(); }); }
