@@ -2447,6 +2447,13 @@ html{overflow-x:clip}
 .hdr .ib{width:44px;height:44px}
 .tabs a{font-size:12px}
 .sh .k,.cdn .lbl,.tmpc .lbl,.bdhx h2,.hcsm,.s5s,.orh small,.slxh small,.ptop.px small,.cth small{letter-spacing:0}
+
+/* صفحتي زر عادي مثل باقي الأزرار (بطلب بو عمر ٢٢ ديسمبر) */
+.tabs a.tme{color:var(--t3);font-weight:700;filter:none}
+.tabs a.tme.on{color:var(--or)}
+.tabs a.tme svg,.tme svg{box-sizing:border-box;width:23px;height:23px;padding:0;margin:0;border-radius:0;background:none;box-shadow:none;color:currentColor;stroke:currentColor;-webkit-mask:none;mask:none}
+.tabs a.tme.on svg{transform:translateY(-2px) scale(1.12)}
+.tabs a.tme::after{content:none;display:none}
 </style>
 </head>
 <body>
@@ -4672,7 +4679,7 @@ function routeNow(){
   curRoute = id; app.innerHTML = html; document.title = id ? title+' | صحبة أجيال' : title; sawFix(app);
   document.body.classList.toggle('inner', id !== '');
   var tabI = -1; Array.prototype.forEach.call(document.querySelectorAll('.tabs [data-t]'), function(a, i){ var on = a.getAttribute('data-t') === tab && (tab !== '' || id === ''); a.classList.toggle('on', on); if (on) tabI = i; });
-  var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0 || tab === 'me'); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
+  var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
   toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); setTimeout(toTop, 400);
   reveal(); meetStart(); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad();
 }
