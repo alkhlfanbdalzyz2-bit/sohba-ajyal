@@ -3611,7 +3611,7 @@ GV.init();
 /* ===================== مشغل الفلوقات والدروس =====================
    الفيديو الطويل مقطّع (HLS) بجودتين، يبدأ بسرعة ويختار الجودة حسب النت.
    آيفون يشغّله مباشرة، والباقي عن طريق hls.js. */
-var VP = { open:false, hist:false, hls:null }, HLSJS = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js', _hlsP = null;
+var VP = { open:false, hist:false, hls:null }, HLSJS = './assets/hls-1.5.13.min.js', _hlsP = null;
 function loadHls(){
   if (window.Hls) return Promise.resolve(window.Hls);
   if (!_hlsP) _hlsP = new Promise(function(res, rej){ var s = document.createElement('script'); s.src = HLSJS; s.onload = function(){ window.Hls ? res(window.Hls) : rej(); }; s.onerror = function(){ _hlsP = null; rej(); }; document.head.appendChild(s); });
@@ -3909,18 +3909,20 @@ function calPage(){ var L = evList();
     homeBtn()+'</div></section></div>'; }
 function TX(k, d){ var t = CFG && CFG.tx && CFG.tx[k]; return t ? e(t) : d; }
 function HID(k){ return !!(CFG && CFG.hide && CFG.hide[k]); }
-function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null), wasT = JSON.stringify([(CFG || {}).tx || null, (CFG || {}).hide || null]); CFG = c || {}; try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); var pS = document.getElementById('pinSlot'); if (pS) pS.innerHTML = pinHTML(); if (/^#\/calendar/.test(location.hash)) routeNow(); if (JSON.stringify([CFG.tx || null, CFG.hide || null]) !== wasT && /^#\/?(challenge|khutah(\/trip)?)?\/?$/.test(location.hash || '#/')){ var yt = window.scrollY; routeNow(); window.scrollTo(0, yt); } if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
+function cfgLoad(){ fetch(PUSH.api + 'cfg', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){ var was = JSON.stringify((CFG || {}).media || null), wasV = JSON.stringify((CFG || {}).vids || null), wasT = JSON.stringify([(CFG || {}).tx || null, (CFG || {}).hide || null]); CFG = cfgClean(c || {}); try { store('cfg', CFG); } catch(_){} try { bellSync(); } catch(_){} cfgApply(); var pS = document.getElementById('pinSlot'); if (pS) pS.innerHTML = pinHTML(); if (/^#\/calendar/.test(location.hash)) routeNow(); if (JSON.stringify([CFG.tx || null, CFG.hide || null]) !== wasT && /^#\/?(challenge|khutah(\/trip)?)?\/?$/.test(location.hash || '#/')){ var yt = window.scrollY; routeNow(); window.scrollTo(0, yt); } if (JSON.stringify(CFG.vids || null) !== wasV && /^#\/me(\/videos)?\/?$/.test(location.hash)){ var yv = window.scrollY; routeNow(); window.scrollTo(0, yv); }
  if (JSON.stringify(CFG.media || null) !== was){ mediaMerge(CFG.media); var h = location.hash; if (h === '' || h === '#/' || /^#\/(album|memories|khutah)/.test(h)){ var y = window.scrollY; routeNow(); window.scrollTo(0, y); } } }).catch(function(){}); }
 /* صور اللوحة: تنضاف للألبومات بدون نشر (ترتيبها حسب وقت التصوير) */
 function mStrip(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i].dyn) a.splice(i, 1); }
 function mAlbArr(id){ if (id.indexOf('khutah-') === 0){ var p = COURSE.parts.filter(function(x){ return 'khutah-'+x.id === id; })[0]; return p && p.items; }
   var a = PAST.concat(MORE).filter(function(x){ return x.id === id; })[0]; return a && a.items; }
+/* النصوص الجاية من لوحة التحكم: ما نخلي فيها رموز HTML */
+function cfgClean(v){ if (typeof v === 'string') return v.replace(/[<>]/g, '').replace(/"/g, '”'); if (Array.isArray(v)) return v.map(cfgClean); if (v && typeof v === 'object'){ var o = {}; Object.keys(v).forEach(function(k){ o[k] = cfgClean(v[k]); }); return o; } return v; }
 function mediaMerge(m){ if (!m) return; PAST.concat(MORE).forEach(function(a){ mStrip(a.items); }); COURSE.parts.forEach(function(p){ mStrip(p.items); });
   for (var i = MORE.length - 1; i >= 0; i--) if (MORE[i].dyn) MORE.splice(i, 1);
   (m.albums || []).forEach(function(al){ MORE.push({ id:al.id, t:al.t, s:al.s || '', icon:'pic', c:'', cover:'', items:[], dyn:1 }); });
   Object.keys(m.items || {}).forEach(function(k){ var arr = mAlbArr(k); if (!arr) return; m.items[k].forEach(function(o){ arr.push({ type:'img', src:'m/'+o[0]+'/f', th:'m/'+o[0]+'/t', dyn:1 }); }); });
   MORE.forEach(function(a){ if (a.dyn && a.items[0]) a.cover = a.items[0].th; }); }
-try { CFG = store('cfg') || {}; } catch(_){} mediaMerge(CFG.media); (function(){ var p = CFG.prog; if (p){ ['date','arrive','end','place','note'].forEach(function(k){ if (p[k]) PROG[k] = p[k]; }); } })();
+try { CFG = cfgClean(store('cfg') || {}); } catch(_){} mediaMerge(CFG.media); (function(){ var p = CFG.prog; if (p){ ['date','arrive','end','place','note'].forEach(function(k){ if (p[k]) PROG[k] = p[k]; }); } })();
 function pvKey(id){ if (!id) return 'home'; var a = id.split('/'); if (a[0] === 'khutah' && a[1]) return a[1].replace(/[^a-z-]/g,''); return a[0].replace(/[^a-z-]/g,''); }
 function pvSend(id){ try { var v = store('vid'), k = pvKey(id), d = new Date(Date.now() + 3*3600e3).toISOString().slice(0, 10), m = store('pvd') || {}; if (!v || !k) return;
   if (m.d !== d) m = { d:d }; if (m[k]) return; m[k] = 1; store('pvd', m);

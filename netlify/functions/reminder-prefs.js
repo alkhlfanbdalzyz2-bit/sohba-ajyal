@@ -2,7 +2,10 @@
 const { store, keyOf } = require('../lib/store');
 const { KEYS, TKEYS, eff } = require('../lib/remkeys');
 const J = (c, o) => ({ statusCode: c, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(o) });
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
+  if (tooMany(event, 'rem', 200)) return J(429, {});
+  if (big(event, 8000)) return J(413, {});
   let b = {}; if (event.httpMethod === 'POST') { try { b = JSON.parse(event.body || '{}'); } catch(_){ return J(400, {}); } }
   const ep = String(b.ep || (event.queryStringParameters || {}).e || '');
   if (!/^https:\/\//.test(ep) || ep.length > 1000) return J(400, {});
