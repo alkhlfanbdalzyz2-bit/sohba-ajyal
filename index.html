@@ -2556,6 +2556,54 @@ html{overflow-x:clip}
 .ggrid .gi.gv{padding:0;border:0;box-shadow:none;background:#0c1a44;display:block;min-height:0}
 .ggrid .gi.gv::before,.ggrid .gi.gv::after{content:none}
 .ggrid .gi img{width:100%;height:100%;object-fit:cover;display:block}
+/* ===== التحديث الشامل v3 (٢٢ ديسمبر) ===== */
+/* الرئيسية: صورة الصحبة كاملة من الطرف للطرف بدون قص الوجوه */
+.hc{padding:0 0 32px;min-height:0;display:block;text-align:center}
+.hc .hcbg{display:none}
+.hc .hcsh{background:radial-gradient(80% 50% at 50% 70%,rgba(247,148,29,.18),transparent 70%)}
+.hc .hcin{display:flex;flex-direction:column;align-items:center;padding:0 16px}
+.hc .hcph{order:-1;width:calc(100% + 32px);max-width:none;margin:0 -16px 12px;border-radius:0 0 28px 28px;box-shadow:0 24px 48px -28px rgba(0,8,30,.9)}
+.hc .hcgl{display:none}
+.hc .hcsm{position:relative;z-index:1;margin-top:0}
+.hc h1{position:relative;z-index:1;font:800 clamp(40px,12vw,88px)/1.15 Alexandria,sans-serif;margin:8px 0 6px}
+.hc p{position:relative;z-index:1;font-size:16px;margin-bottom:20px}
+.hc .hm-hcta{position:relative;z-index:1}
+.hcdn{display:none}
+@media (min-width:860px){.hc .hcph{width:100%;margin:0 auto 16px;border-radius:0 0 32px 32px;max-width:1100px}}
+/* رأس الصفحات الداخلية: عنوان كبير هادئ + خط النادي */
+.ptop.px{padding:24px 0 16px}
+.ptop.px .wrap{flex-direction:row;align-items:center;gap:14px}
+.ptop.px .pi{width:48px;height:48px;border-radius:14px}
+.ptop.px .pi svg{width:22px;height:22px}
+.ptop.px small{font:600 14px Alexandria,sans-serif;color:var(--or)}
+.ptop.px h1{font:800 clamp(30px,8.5vw,44px)/1.2 Alexandria,sans-serif;margin:2px 0}
+.ptop.px p{font-size:14px;opacity:.8}
+.ptop.px .pxl{display:block;position:absolute;bottom:0;inset-inline-start:max(16px,calc((100% - 1100px)/2 + 16px));width:72px;height:4px;border-radius:999px;background:linear-gradient(90deg,#f7941d,#fbb03b 40%,#27aae1)}
+/* «قريباً»: حالة فاضية أوضح مع خطوة تالية */
+.empty.v3{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 24px 32px;border-radius:24px;background:radial-gradient(70% 60% at 50% 0,rgba(247,148,29,.14),transparent 70%),linear-gradient(180deg,#0f2152,#0a1838);border:1px solid rgba(247,148,29,.25);color:#F7F3EA;box-shadow:0 22px 44px -24px rgba(0,8,30,.8)}
+.empty.v3 .e1{width:96px;height:96px;padding:4px;border-radius:50%;background:conic-gradient(#f7941d,#27aae1,#f7941d);margin-bottom:8px}
+.empty.v3 .e1 img{width:100%;height:100%;border-radius:50%;background:#0a1838}
+.empty.v3 b{font:800 36px/1.2 Alexandria,sans-serif;color:#fbb03b}
+.empty.v3>span:not(.shp){font-size:16px;color:rgba(247,243,234,.8)}
+.empty.v3 .emgo{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.empty.v3 .emgo a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 14px Alexandria,sans-serif}
+.empty.v3 .emgo a:first-child{background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);border-color:transparent}
+.empty.v3 .shp{display:none}
+:root[data-theme="light"] .empty.v3{background:radial-gradient(70% 60% at 50% 0,rgba(247,148,29,.16),transparent 70%),linear-gradient(180deg,#00307a,#002566)}
+/* صفحة الفيديوهات: صورة نظيفة والعنوان تحتها */
+.vlx{gap:24px}
+.vl{border:0;border-radius:20px;background:#0c1a44;box-shadow:0 20px 40px -22px rgba(0,8,30,.85)}
+.vl::before{display:none}
+.vl-ph{border-radius:20px 20px 0 0}
+.vl-ph::after{background:linear-gradient(180deg,transparent 60%,rgba(2,11,31,.55))}
+.vl-pl{width:56px;height:56px;inset:auto;bottom:14px;inset-inline-end:14px;margin:0;box-shadow:0 10px 24px -6px rgba(242,106,33,.7)}
+.vl-pl svg{width:20px;height:20px}
+.vl-bd{margin-top:0;padding:14px 16px 16px}
+.vl-bd b{font:700 18px/1.5 Alexandria,sans-serif;text-shadow:none}
+.vl-bd small{font-size:14px;margin-top:4px}
+.vl-du{top:12px;left:12px}
+/* لمسات عامة: عناوين الأقسام */
+.hm-hxh h2,.orh h2{font-family:Alexandria,sans-serif;font-weight:800}
 </style>
 </head>
 <body>
@@ -2800,7 +2848,7 @@ function home(){
 function ptop(icon, small, title, p, img){
   return '<section class="ptop px"><span class="pxg"></span><div class="wrap"><span class="pi">'+(img?'<img loading="lazy" decoding="async" src="'+img+'" alt="">':(I[icon] || TI[icon] || ''))+'</span><div class="pxt"><small>'+small+'</small><h1>'+title+'</h1>'+(p?'<p>'+p+'</p>':'')+'</div></div><i class="pxl"></i></section>';
 }
-function emptyBox(t){ return '<div class="empty rv"><span class="shp fade"></span><div class="e1"><img loading="lazy" decoding="async" src="'+LOGO+'" alt=""></div><b>قريباً</b><span>'+(t||'بننزلها قريباً بإذن الله')+'</span></div>'; }
+function emptyBox(t){ var r = (location.hash || '').replace(/^#\/?/, ''); var go = r === 'memories' || r.indexOf('album/') === 0 ? '<a href="#/">الرئيسية</a>' : '<a href="#/memories">شاهد الذكريات</a><a href="#/me">صفحتي</a>'; return '<div class="empty v3 rv"><span class="shp fade"></span><div class="e1"><img loading="lazy" decoding="async" src="'+LOGO+'" alt=""></div><b>قريباً</b><span>'+(t||'بننزلها قريباً بإذن الله')+'</span><div class="emgo">'+go+'</div></div>'; }
 var UP = { h:'#/', t:'الرئيسية' };
 function homeBtn(){ var bk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   return '<div class="navbtns'+(UP.h === '#/' ? ' one' : '')+'">'+(UP.h !== '#/' ? '<a class="upbtn" href="'+UP.h+'">'+bk+'رجوع إلى '+UP.t+'</a>' : '')+'<a class="homebtn" href="#/">'+I.home+'الرئيسية</a></div>'; }
