@@ -2665,6 +2665,22 @@ html{overflow-x:clip}
   .mxh .mxhc{animation:hcScr linear both;animation-timeline:scroll(root);animation-range:0 60vh}
 }
 @media (prefers-reduced-motion:reduce){.hc .hcin,.mxh .mxhc{animation:none!important}}
+
+/* منصة التتويج v5 */
+.awpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:4px 0 24px}
+.awp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:16px 4px 14px;border-radius:18px 18px 10px 10px;color:#F7F3EA;background:linear-gradient(180deg,#13275e,#0a1838);box-shadow:0 22px 40px -24px rgba(0,8,30,.9)}
+.awp.gd{min-height:150px;box-shadow:0 0 0 1.5px #f3d48a,0 0 40px -10px rgba(243,212,138,.6),0 22px 40px -24px rgba(0,8,30,.9)}
+.awp.sv{min-height:120px;box-shadow:0 0 0 1.5px #c9d3ee,0 22px 40px -24px rgba(0,8,30,.9)}
+.awp.br{min-height:104px;box-shadow:0 0 0 1.5px #cd7f32,0 22px 40px -24px rgba(0,8,30,.9)}
+.awp b{font:800 40px/1 Alexandria,sans-serif}
+.awp.gd b{font-size:52px;background:linear-gradient(180deg,#fff3c4,#f3d48a 45%,#b8861b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.awp.sv b{background:linear-gradient(180deg,#ffffff,#c9d3ee 50%,#8a93a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.awp.br b{background:linear-gradient(180deg,#ffd2a1,#cd7f32 55%,#7a4416);-webkit-background-clip:text;background-clip:text;color:transparent}
+.awp small{font:700 13px Alexandria,sans-serif;color:rgba(247,243,234,.8)}
+.aw{border-radius:20px!important;box-shadow:0 0 0 1px rgba(243,212,138,.35),0 24px 48px -26px rgba(0,8,30,.9)!important}
+.aw.big{box-shadow:0 0 0 1.5px #f3d48a,0 0 50px -14px rgba(243,212,138,.55),0 24px 48px -26px rgba(0,8,30,.9)!important}
+.aw .bd h3{font-family:Alexandria,sans-serif;font-weight:800}
+.aw-gh h2{font:800 26px Alexandria,sans-serif}
 </style>
 </head>
 <body>
@@ -3032,7 +3048,7 @@ function awCard(a, i){
     '<div class="bd"><h3>'+e(a.t)+'</h3><ul>'+a.n.map(function(x){ var k = x.split(': '); return '<li>'+(k[1]?'<small>'+e(k[0])+'</small>'+e(k[1]):e(x))+'</li>'; }).join('')+'</ul></div></article>';
 }
 function awardsPage(){
-  var h = '<div class="page">'+ptop('trophy','الدرع الحصين ١٠','منصة التتويج',AW.length+' تتويج لأجيال')+'<section class="band" style="padding-top:16px"><div class="wrap"><div class="aw-grid stg">'+AW.map(function(a,i){ return a.big ? awCard(a,i) : ''; }).join('')+'</div></div></section>';
+  var h = '<div class="page">'+ptop('trophy','الدرع الحصين ١٠','منصة التتويج',AW.length+' تتويج لأجيال')+'<section class="band" style="padding-top:16px"><div class="wrap">'+(function(){ var c = function(r){ return AW.filter(function(x){ return x.r === r; }).length; }; return '<div class="awpod">'+[[2,'الثاني','sv'],[1,'الأول','gd'],[3,'الثالث','br']].map(function(x){ return '<div class="awp '+x[2]+'"><b>'+ar(c(x[0]))+'</b><small>المركز '+x[1]+'</small><i></i></div>'; }).join('')+'</div>'; })()+'<div class="aw-grid stg">'+AW.map(function(a,i){ return a.big ? awCard(a,i) : ''; }).join('')+'</div></div></section>';
   [[1,'المراكز الأولى'],[2,'المراكز الثانية'],[3,'المراكز الثالثة'],[0,'التكريم']].forEach(function(g){
     var L = []; AW.forEach(function(a,i){ if (a.r===g[0] && !a.big) L.push(awCard(a,i)); });
     if (L.length) h += '<section class="band" style="padding-top:0"><div class="wrap"><div class="aw-gh">'+medal(g[0])+'<h2>'+g[1]+'</h2></div><div class="aw-grid stg">'+L.join('')+'</div></div></section>';
