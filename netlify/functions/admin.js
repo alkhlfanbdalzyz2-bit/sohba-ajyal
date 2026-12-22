@@ -73,7 +73,7 @@ exports.handler = async (event) => {
     await ss.setJSON('m/' + sid, rec);
     let pushed = false;
     if (r && rec.pk) { const sub = await ps.get('sub/' + rec.pk, { type: 'json' });
-      if (sub) { const st = await send(sub, JSON.stringify({ title: first ? '💬 وصلك رد على اقتراحك' : '💬 تحديث على الرد على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
+      if (sub) { const st = await send(sub, JSON.stringify({ title: first ? '💬 ردّ بو عمر على اقتراحك' : '💬 عدّل بو عمر ردّه على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
     return J({ ok: true, pushed });
   }
   if (a === 'reply2') { // رد جديد داخل المحادثة
@@ -83,7 +83,7 @@ exports.handler = async (event) => {
     delete rec.ua; await ss.setJSON('m/' + sid, rec);
     let pushed = false;
     if (rec.pk) { const sub = await ps.get('sub/' + rec.pk, { type: 'json' });
-      if (sub) { const st = await send(sub, JSON.stringify({ title: '💬 وصلك رد جديد على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid + '-' + Date.now() }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
+      if (sub) { const st = await send(sub, JSON.stringify({ title: '💬 ردّ جديد من بو عمر على اقتراحك', body: r.length > 120 ? r.slice(0, 117) + '…' : r, url: './?sug=1', tag: 'sug-' + sid + '-' + Date.now() }), await vapid(ps), 'https://wa.me/96597946974'); pushed = st >= 200 && st < 300; } }
     return J({ ok: true, pushed });
   }
   if (a === 'redit') { // تعديل رد من ردودك (i = -1 الرد الأول)
