@@ -4859,10 +4859,10 @@ function skySVG(ms, low){ var S = skyNow(ms), X = function(u){ return 370 - u*35
     '<path class="skh1" d="M0 208C50 196 96 200 140 206S250 214 300 202 366 198 390 204V260H0Z"/>'+
     '<g class="skh2"><path d="M0 226C60 216 120 222 190 224S330 230 390 218V260H0Z"/><path d="M62 226V120l3-10 3 10v106zM60 146h10v4H60zM61 122h8v3h-8z"/><path d="M92 226v-34h64v34zM98 192c0-22 12-30 26-37 14 7 26 15 26 37zM123 155v-10h2v10z"/><path d="M168 226V138l3-9 3 9v88zM166 162h10v4h-10z"/><path d="M286 224l6-104 2-16 2 16 6 104z"/><circle cx="294" cy="164" r="12"/><circle cx="294" cy="138" r="6"/><path d="M318 224l4-80 2-13 2 13 4 80z"/><circle cx="324" cy="172" r="9"/><path d="M344 222l3-62 1-10 1 10 3 62z"/></g></svg>'; }
 function podHTML(){ var c = function(r){ return AW.filter(function(x){ return x.r === r; }).length; }; return '<div class="awpod">'+[[2,'الثاني','sv'],[1,'الأول','gd'],[3,'الثالث','br']].map(function(x){ return '<div class="awp '+x[2]+'"><b>'+ar(c(x[0]))+'</b><small>المركز '+x[1]+'</small><i></i></div>'; }).join('')+'</div>'; }
-function homeX(){ var ch = store('chT') || 'رجال الفجر', en = store('chE'), E = evList()[0];
+function homeX(){ var E = evList()[0];
   return '<div class="chp"><div class="chh"><h2>الذكريات</h2><a href="#/memories">كل الألبومات</a></div>'+cfHTML(cfAlbums())+'</div>'+
     '<div class="chp"><a class="pdx" href="#/awards"><span class="chh"><h2>منصة التتويج</h2><em>'+ar(AW.length)+' تتويجًا لأجيال</em></span>'+podHTML()+'</a>'+
-      '<div class="bnt"><a class="bnb or" href="#/challenge">'+TI.trophy+'<small>التحدي الأسبوعي</small><b>'+(en ? 'قريباً' : e(ch))+'</b></a><a class="bnb" href="#/calendar">'+TI.cal+'<small>التقويم</small><b>'+(E ? e(E.t) : 'مواعيد الصحبة')+'</b></a></div>'+
+      '<div class="bnt"><a class="bnb or" href="#/recap">'+TI.film2+'<small>سنتنا في دقيقة</small><b>حصاد الصحبة ٢٠٢٦</b></a><a class="bnb" href="#/calendar">'+TI.cal+'<small>التقويم</small><b>'+(E ? e(E.t) : 'مواعيد الصحبة')+'</b></a></div>'+
       '</div>'; }
 function bento(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر';
   return sugLux()+
