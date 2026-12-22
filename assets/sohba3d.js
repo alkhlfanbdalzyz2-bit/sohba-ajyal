@@ -114,7 +114,7 @@ window.sohba3d = function(host, opt){
     function frame(now){ if (me.dead) return; if (!cv.isConnected){ stop(); return; } me.raf = requestAnimationFrame(frame); if (!vis || document.hidden){ last = now; return; }
       var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
       if (opt.ready()){ if (!t0) t0 = now; var q = Math.min(1, (now - t0) / opt.dur); A = 1 - Math.pow(1 - q, 2.2); if (q > .8) host.classList.add('up'); if (A > .985 && !lock) lock = now; }
-      var target = opt.scroll(); sc += (target - sc) * (1 - Math.exp(-dt * 11)); if (Math.abs(target - sc) < .0004) sc = target;
+      var target = opt.scroll(); sc += (target - sc) * (1 - Math.exp(-dt * (opt.ease || 11))); if (Math.abs(target - sc) < .0004) sc = target;
       cx += (tx + Math.sin(now / 2400) * .34 - cx) * (1 - Math.exp(-dt * 5)); cy += (ty + Math.cos(now / 3100) * .13 - cy) * (1 - Math.exp(-dt * 5)); burst *= Math.exp(-dt * 1.9);
       opt.onFrame(sc); draw(now); }
     function on(el, e, f, o){ el.addEventListener(e, f, o); me.off.push(function(){ el.removeEventListener(e, f, o); }); }
