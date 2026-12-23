@@ -3,7 +3,10 @@ const crypto = require('crypto');
 // صاحب الاقتراح (برقمه السري): يشوف ردود بو عمر على اقتراحاته، ويعدّل أو يحذف اقتراحه
 // الحذف ما يمسح نهائياً: ينقل الاقتراح للمحذوفات (d/) عشان يضل مخزن
 const J = (code, obj) => ({ statusCode: code, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(obj) });
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
+  if (tooMany(event, 'srep', 200)) return J(429, {});
+  if (big(event, 20000)) return J(413, {});
   const q = event.queryStringParameters || {};
   let b = {}; if (event.httpMethod === 'POST') { try { b = JSON.parse(event.body || '{}'); } catch(_){ return J(400, {}); } }
   const tok = String(b.t || q.t || '');

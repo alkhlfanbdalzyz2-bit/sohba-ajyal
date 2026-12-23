@@ -1,9 +1,12 @@
 const { store, keyOf, vapid } = require('../lib/store');
 const { send } = require('../lib/push');
+const { okSub, tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
+  if (tooMany(event, 'sub', 60)) return { statusCode: 429, body: '' };
+  if (big(event, 8000)) return { statusCode: 413, body: '' };
   let sub; try { sub = JSON.parse(event.body || '{}'); } catch(_){ return { statusCode: 400, body: '' }; }
-  if (!sub || typeof sub.endpoint !== 'string' || !/^https:\/\//.test(sub.endpoint) || !sub.keys || !sub.keys.p256dh || !sub.keys.auth || sub.endpoint.length > 1000) return { statusCode: 400, body: '' };
+  if (!okSub(sub)) return { statusCode: 400, body: '' };
   const s = store(event), k = 'sub/' + keyOf(sub.endpoint);
   if (sub.test){ // إشعار تجربة لهالجهاز بس — مرة كل دقيقة
     const rec = await s.get(k, { type: 'json' }); if (!rec) return { statusCode: 404, body: '' };

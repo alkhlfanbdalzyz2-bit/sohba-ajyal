@@ -5,7 +5,10 @@ const { keyOf } = require('../lib/store');
 const J = (o, c) => ({ statusCode: c || 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(o) });
 const TOK = /^[A-Za-z0-9]{16,64}$/;
 const norm = n => String(n || '').replace(/[ً-ْـ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
+  if (tooMany(event, 'chal', 300)) return J({}, 429);
+  if (big(event, 8000)) return J({}, 413);
   try { connectLambda(event); } catch(_){}
   const s = cs(), c = await cur(s), st = state(c);
   const view = async (tok) => { const P = await people(s, c), me = tok && TOK.test(tok) ? th(tok) : '';

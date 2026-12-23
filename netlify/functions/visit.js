@@ -2,8 +2,11 @@
 const { getStore, connectLambda } = require('@netlify/blobs');
 const kw = () => new Date(Date.now() + 3 * 3600e3);
 const rnd = () => Math.random().toString(36).slice(2, 10);
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
+  if (tooMany(event, 'vis', 400)) return { statusCode: 429, body: '' };
+  if (big(event, 2000)) return { statusCode: 413, body: '' };
   let b; try { b = JSON.parse(event.body || '{}'); } catch(_){ return { statusCode: 400, body: '' }; }
   try { connectLambda(event); } catch(_){}
   const s = getStore('visits'), t = kw(), d = t.toISOString().slice(0, 10), h = t.getUTCHours();
