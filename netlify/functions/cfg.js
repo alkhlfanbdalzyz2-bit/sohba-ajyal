@@ -6,6 +6,6 @@ exports.handler = async (event) => {
   try { c.media = await require('../lib/media').pub(); } catch(_){}
   try { const p = await require('../lib/poll').cur(getStore('push')); if (p && p.on) c.poll = { id: p.id, q: p.q, opts: p.opts }; } catch(_){}
   // آخر الإشعارات اللي انرسلت للكل (عشان اللي فاته إشعار يشوفه من الجرس)
-  try { const L = (await getStore('push').get('admin-log', { type: 'json' })) || []; c.news = L.filter(x => x && x.title && (x.sent > 0 || x.sched) && !/^adm-|test/.test(x.tag || '')).slice(0, 15).map(x => ({ t: x.title, b: x.body || '', u: x.url || '', at: x.at || 0 })); } catch(_){}
+  try { const L = (await getStore('push').get('admin-log', { type: 'json' })) || []; c.news = L.filter(x => x && x.title && (x.sent > 0 || x.sched) && !/test/.test(x.tag || '')).slice(0, 15).map(x => ({ t: x.title, b: x.body || '', u: x.url || '', at: x.at || 0 })); } catch(_){}
   return { statusCode: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=30' }, body: JSON.stringify(c) };
 };
