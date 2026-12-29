@@ -25,7 +25,7 @@ self.addEventListener('push', function(e){
   var save = inbGet().then(function(o){ o.L.unshift({ t: d.title || 'صحبة أجيال', b: d.body || '', u: d.url || './', at: now, tag: d.tag || '' }); o.L = o.L.slice(0, 40);
     var n = o.L.filter(function(x){ return x.at > o.seen && o.del.indexOf(x.at) < 0; }).length;
     return inbPut(o).then(function(){ return self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(function(){}) : 0; }); }).catch(function(){});
-  e.waitUntil(Promise.all([self.registration.showNotification(d.title || 'صحبة أجيال', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'sohba', data: { url: d.url || './' }, dir: 'rtl', lang: 'ar' }), save]).then(function(){
+  e.waitUntil(Promise.all([self.registration.showNotification(d.title || 'صحبة أجيال', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'sohba', data: { url: d.url || './' }, dir: 'rtl', lang: 'ar' }).catch(function(){}), save]).then(function(){
     return self.clients.matchAll({ type: 'window' }).then(function(L){ L.forEach(function(c){ c.postMessage({ t: 'news' }); }); }); }));
 });
 self.addEventListener('notificationclick', function(e){
