@@ -3,8 +3,11 @@
 const { getStore, connectLambda } = require('@netlify/blobs');
 const crypto = require('crypto');
 const KINDS = ['wrd','hfz','adk','tsk','zad','read','open','srch','mem','ntf','vid'];
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
+  if (tooMany(event, 'act', 300)) return { statusCode: 429, body: '' };
+  if (big(event, 4000)) return { statusCode: 413, body: '' };
   let b; try { b = JSON.parse(event.body || '{}'); } catch(_){ return { statusCode: 400, body: '' }; }
   try { connectLambda(event); } catch(_){}
   const t = String(b.t || ''), n = String(b.n || '').trim().slice(0, 40), k = String(b.k || '');

@@ -8,7 +8,7 @@ const CH = require('../lib/chal');
 const AP = require('../lib/adminpush');
 const MD = require('../lib/media');
 const PL = require('../lib/poll');
-const H = 'ec8ba1457c7f0046ac9afbcde66cbf4bd48ad3f102e254bcaf38f86010264a0b';
+const AU = require('../lib/adminauth');
 const URLOK = u => /^\.\/(\?sug=1)?(#\/[\w\/-]*)?$/.test(u);
 const kd = off => new Date(Date.now() + 3 * 3600e3 - off * 864e5).toISOString().slice(0, 10);
 // API فقط — الواجهة بموقع منفصل (sohba-admin.netlify.app)
@@ -59,13 +59,13 @@ async function data(event){
 }
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: CORS, body: '' };
-  const hk = (event.headers || {})['x-key'] || (event.headers || {})['X-Key'] || '';
-  if (require('crypto').createHash('sha256').update(String(hk)).digest('hex') !== H) return J({ err: 'key' }, 401);
-  try { connectLambda(event); } catch(_){}
+  const au = await AU.check(store(event), event);
+  if (au !== 'ok') return J({ err: au === 'locked' ? 'locked' : 'key' }, au === 'locked' ? 429 : 401);
   if (event.httpMethod === 'GET') return J(await data(event));
   let b; try { b = JSON.parse((event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString() : event.body) || '{}'); } catch(_){ return J({}, 400); }
   const ps = store(event), ss = getStore('suggest'), a = b.a;
   const sid = String(b.id || ''); const idOk = /^[0-9]+-[a-z0-9]+$/.test(sid);
+  if (a === 'key-set') return (await AU.setKey(ps, b.k)) ? J({ ok: true }) : J({ err: 'short' }, 400);
   if (a === 'reply') {
     if (!idOk) return J({}, 400); const r = String(b.r || '').trim(); if (r.length > 2000) return J({}, 400);
     const rec = await ss.get('m/' + sid, { type: 'json' }); if (!rec) return J({}, 404);

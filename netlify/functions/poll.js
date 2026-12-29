@@ -2,7 +2,10 @@
 const { store } = require('../lib/store');
 const P = require('../lib/poll');
 const J = (c, o) => ({ statusCode: c, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(o) });
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
+  if (tooMany(event, 'poll', 300)) return J(429, {});
+  if (big(event, 4000)) return J(413, {});
   const s = store(event), p = await P.cur(s);
   if (event.httpMethod === 'POST') { let b = {}; try { b = JSON.parse(event.body || '{}'); } catch(_){ return J(400, {}); }
     if (!p || !p.on || b.id !== p.id) return J(409, { err: 'closed' });

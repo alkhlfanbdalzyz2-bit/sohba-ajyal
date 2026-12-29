@@ -3,7 +3,9 @@ const { getStore, connectLambda } = require('@netlify/blobs');
 const { cut } = require('../lib/mp3cut');
 const AYT = require('./ayt');
 const MAX = 4.3 * 1024 * 1024; // حد حجم الرد بنتلفاي
+const { tooMany } = require('../lib/guard');
 exports.handler = async (event) => {
+  if (tooMany(event, 'qmp3', 30)) return { statusCode: 429, body: '' };
   try { connectLambda(event); } catch(_){}
   const q = event.queryStringParameters || {}, r = parseInt(q.r, 10), s = parseInt(q.s, 10), a = parseInt(q.a, 10), b = parseInt(q.b || q.a, 10);
   if (!(s >= 1 && s <= 114 && a >= 1 && b >= a && b - a < 300)) return { statusCode: 400, body: 'bad' };

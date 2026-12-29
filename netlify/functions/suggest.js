@@ -1,8 +1,11 @@
 const { getStore, connectLambda } = require('@netlify/blobs');
 const crypto = require('crypto');
 // صندوق الاقتراحات: نحفظ نص الرسالة ووقتها + بصمة رقم سري عشوائي من جوال المرسل (عشان يوصله الرد) — بدون اسم أو رقم أو IP
+const { tooMany, big } = require('../lib/guard');
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
+  if (tooMany(event, 'sug', 15)) return { statusCode: 429, body: '' };
+  if (big(event, 20000)) return { statusCode: 413, body: '' };
   let b; try { b = JSON.parse(event.body || '{}'); } catch(_){ return { statusCode: 400, body: '' }; }
   if (b.hp) return { statusCode: 200, body: '{"ok":true}' };
   const m = String(b.m || '').replace(/\s+$/,'').trim();
