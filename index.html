@@ -3616,10 +3616,10 @@ var GV = (function(){
     });
     window.addEventListener('resize', function(){ if (VW.open){ size(); resetZ(0); } });
   }
-  function open(list, i){
+  function open(list, i, play){
     VW.list = list; VW.i = i; VW.open = true; vw.hidden = false; vw.classList.remove('bare','on'); size();
-    buildStrip(); build();
-    requestAnimationFrame(function(){ vw.classList.add('on'); anim = true; build(); anim = false; });
+    buildStrip(); build(); if (play) playVideo(); /* داخل الضغطة نفسها عشان الآيفون يسمح بالصوت */
+    requestAnimationFrame(function(){ vw.classList.add('on'); if (play) return; anim = true; build(); anim = false; });
     document.documentElement.classList.add('noscroll');
     if (history.pushState){ history.pushState({ vw:1 }, ''); VW.hist = true; }
   }
@@ -3631,7 +3631,7 @@ var GV = (function(){
   }
   return { init:init, open:open, close:close, go:go, zoomBy:function(f){ if (isVid()) return; var s = Math.max(1, Math.min(5, VZ.s * f)); if (s < 1.02) resetZ(.25); else zoomAt(s, 0, 0, .25); } };
 })();
-function vwOpenList(list, i){ GV.open(list, i); }
+function vwOpenList(list, i, play){ GV.open(list, i, play); }
 function vwClose(){ GV.close(); }
 function vwStep(d){ GV.go(d); }
 function saveFile(src, fn, b){
@@ -3735,7 +3735,7 @@ document.addEventListener('click', function(ev){
   var t = ev.target; if (!t.closest) return;
   if (t.closest('#themeB')){ setTheme(document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light'); return; }
   var hr = t.closest('[data-href]'); if (hr){ location.hash = hr.getAttribute('data-href'); return; }
-  var op = t.closest('[data-open]'); if (op){ var p = op.getAttribute('data-open').split(':'); vwOpenList(albumById(p[0]).items, +p[1]); if (op.matches('.nvx,.dsri')){ var gp = document.querySelector('#vw .gv-play'); if (gp) gp.click(); } return; }
+  var op = t.closest('[data-open]'); if (op){ var p = op.getAttribute('data-open').split(':'); vwOpenList(albumById(p[0]).items, +p[1], op.matches('.nvx,.dsri')); return; }
   var aw = t.closest('[data-aw]'); if (aw){ vwOpenList(AW.map(function(a){ return { type:'img', src:'gal/p'+a.p+'.jpg' }; }), +aw.getAttribute('data-aw')); return; }
   var vd = t.closest('[data-vid]'); if (vd){ var q = vd.getAttribute('data-vid').split(':'); vpOpen(q[0], +q[1]); return; }
   if (t.closest('[data-vpx]')){ vpClose(); return; }
