@@ -1,4 +1,4 @@
-/* «كوكب الصحبة» — الشعار كرة مجسمة، وصور الشباب حلقة تدور حوله أو كوكب كامل يلف بالإصبع. WebGL2 خام بدون مكتبات.
+/* «كوكب الصحبة» — hero: نفق من صور الشباب ينفتح على الشعار الأصلي. globe: كوكب كامل يلف بالإصبع. WebGL2 خام بدون مكتبات.
    kawkab({ mode:'hero'|'globe', host, slot, intro, from, scroll, onUp, onPick, onReady }) => { attach, stop, filter, ... } */
 (function(){
 var VT = `#version 300 es
@@ -36,6 +36,28 @@ var VD = `#version 300 es
 precision highp float; layout(location=0) in vec3 p; uniform float asp,T,k; uniform vec2 m; out float a; out vec3 c; void main(){ vec3 w=p; w.x+=m.x*(.1+.2*p.z*.2); w.y=mod(w.y+T*.012*(1.+p.x*.1)+m.y*.1+2.4,4.8)-2.4; float z=4.-w.z; gl_Position=vec4(w.x*2.4/asp*max(asp,.6),w.y*2.4,z*1.004-.08,z); gl_PointSize=k*(5./z); a=.30+.25*sin(p.x*40.+T*.5); c=fract(p.x*17.3)>.5?vec3(1.,.72,.38):vec3(.45,.75,1.); }`;
 var FD = `#version 300 es
 precision mediump float; in float a; in vec3 c; uniform float op; out vec4 o; void main(){ float d=length(gl_PointCoord-.5)*2.; float k=pow(max(0.,1.-d),2.)*a*op; o=vec4(c*k,k*.3); }`;
+/* النفق: الصورة نفسها، وأثرها الضوئي وهي مسرعة */
+var VW = `#version 300 es
+precision highp float; layout(location=0) in vec2 q; layout(location=1) in vec4 p; layout(location=2) in vec4 n; layout(location=3) in vec4 r;
+uniform float asp,L,stk; uniform vec2 vp; out vec2 uv,v,hs; out float br,al,vy,g; out vec2 k;
+void main(){ float ca=cos(n.x), sa=sin(n.x); vec3 w; hs=vec2(p.w*.5*n.w,p.w*.5); v=q*2.*hs; k=q+.5; g=fract(n.x*7.31);
+  if(stk>.5){ w=p.xyz+vec3(-sa,ca,0.)*q.x*p.w*.85-vec3(0.,0.,1.)*k.y*L; }
+  else { vec3 N=normalize(vec3(-ca*.62,-sa*.36,1.)), X=normalize(cross(vec3(0.,1.,0.),N)), Y=cross(N,X); w=p.xyz+X*v.x+Y*v.y; }
+  float z=4.-w.z; gl_Position=vec4(w.x*2.4/asp+vp.x*z,w.y*2.4+vp.y*z,0.,z); vy=gl_Position.y/max(z,.05); uv=r.xy+vec2(k.x,1.-k.y)*r.zw; if(stk>.5) uv=r.xy+vec2(k.x*.9+.05,.45)*r.zw; br=n.y; al=n.z; }`;
+var FW = `#version 300 es
+precision highp float; precision highp sampler2DArray; in vec2 uv,v,hs,k; in float br,al,vy,g; uniform sampler2DArray tx; uniform float stk,dy,dk; out vec4 o;
+void main(){ float dim=mix(1.,smoothstep(dy-.34,dy+.04,vy)*.90+.10,dk);
+  if(stk>.5){ vec3 c=textureLod(tx,vec3(uv,0.),3.).rgb; float l=dot(c,vec3(.3,.59,.11)); vec3 b=g>.5?vec3(1.,.56,.14):vec3(.16,.56,1.); c=mix(c*c*1.3,b*(.55+l*.9),.66); float x=abs(k.x-.5)*2., e=(exp(-x*x*90.)*1.5+exp(-x*x*9.)*.55*(1.-x))*pow(1.-k.y,1.3)*smoothstep(0.,.04,k.y); o=vec4(min(c*e*al*dim,vec3(.92,.80,.88)),0.); return; }
+  float R=min(hs.x,hs.y)*.15; vec2 d=abs(v)-hs+R; float s=length(max(d,0.))+min(max(d.x,d.y),0.)-R, a=1.-smoothstep(-fwidth(s)*1.4,0.,s); if(a<.01) discard;
+  vec3 c=texture(tx,vec3(uv,0.)).rgb; c=mix(vec3(.012,.055,.165),c,clamp(br,0.,1.))*max(1.,br); o=vec4(c*dim,1.)*a*al*mix(1.,.55+.45*dim,dk); }`;
+/* الشعار الأصلي: نفس الرسمة، وراه نور هادي */
+var VL = `#version 300 es
+precision highp float; layout(location=0) in vec2 q; uniform float asp,R; uniform vec2 c; out vec2 u; void main(){ u=q*2.*2.6; gl_Position=vec4((c.x*2.4/4.+u.x*R*.6)/asp,c.y*.6+u.y*R*.6,0.,1.); }`;
+var FL = `#version 300 es
+precision highp float; in vec2 u; uniform sampler2D lg; uniform float T,op,hal,sw; out vec4 o;
+void main(){ float r=length(u); float dk=smoothstep(1.62,.95,r)*.93*op; vec3 hc=mix(vec3(.10,.44,.95),vec3(1.,.55,.13),smoothstep(-.8,.9,u.y+.25*sin(T*.5)));
+  float h=exp(-r*r*.95)*hal*smoothstep(2.6,1.7,r); vec3 bg=vec3(.010,.045,.15)*dk+hc*h; float ba=dk+h*.25;
+  vec2 p=u*1.0; vec4 t=vec4(0.); if(max(abs(p.x),abs(p.y))<1.) t=texture(lg,p*vec2(.5,-.5)+.5,-.6); float s=exp(-pow((dot(p,vec2(.86,.5))-sw)*4.2,2.)); t.rgb+=t.rgb*s*.75+vec3(1.,.96,.88)*t.a*s*.22; t.rgb*=1.10; t*=op; o=vec4(bg*(1.-t.a)+t.rgb,ba*(1.-t.a)+t.a); }`;
 function rnd(n){ var s = n; return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 function img(u){ return new Promise(function(ok, no){ var i = new Image(); i.decoding = 'async'; i.onload = function(){ ok(i); }; i.onerror = no; i.src = u; }); }
 function js(u){ return fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
@@ -55,7 +77,7 @@ window.kawkab = function(o){
     var N = TI.length; TI.forEach(function(t){ t.r = [R(), R(), R(), R()]; t.x = t.y = t.z = t.s = 0; });
     function sh(k, s){ var x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
     function pg(a, b, un){ var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, a)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, b)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link ' + gl.getProgramInfoLog(p)); var U = { p:p }; un.split(' ').forEach(function(n){ U[n] = gl.getUniformLocation(p, n); }); return U; }
-    var PT = pg(VT, FT, 'asp tx fog al'), PJ = pg(VJ, FJ, 'asp R c lg Q T op lt glow'), PD = pg(VD, FD, 'asp T k m op');
+    var PT = pg(VT, FT, 'asp tx fog al'), PJ = pg(VJ, FJ, 'asp R c lg Q T op lt glow'), PD = pg(VD, FD, 'asp T k m op'), PW = globe ? null : pg(VW, FW, 'asp L stk vp tx dy dk'), PL = globe ? null : pg(VL, FL, 'asp R c lg T op hal sw');
     var qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,.5]), gl.STATIC_DRAW);
     var aT = gl.createVertexArray(); gl.bindVertexArray(aT); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     var dy = new Float32Array(N * 8), db = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, db); gl.bufferData(gl.ARRAY_BUFFER, dy.byteLength, gl.DYNAMIC_DRAW); [[1,0],[2,16]].forEach(function(x){ gl.enableVertexAttribArray(x[0]); gl.vertexAttribPointer(x[0], 4, gl.FLOAT, false, 32, x[1]); gl.vertexAttribDivisor(x[0], 1); });
@@ -72,8 +94,9 @@ window.kawkab = function(o){
     var W = 0, H = 0, dpr = 1, wpp = 1, sx = 0, sy = 0, sr = .4, bx = 0, by = -.6, lite = 0;
     function fit(){ var r = host.getBoundingClientRect(); if (!r.width || !r.height) return; dpr = Math.min(lite ? 1.25 : 2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); wpp = 2 * 4 / 2.4 / H; var sl = o.slot && o.slot(); if (sl){ var l = sl.getBoundingClientRect(); sr = Math.min(l.width, l.height) * wpp / 2; sx = (l.left + l.width / 2 - r.left - W / 2) * wpp; sy = -(l.top + l.height / 2 - r.top - H / 2) * wpp; } var f = o.from && o.from(); bx = sx; by = sy; if (f){ var b = f.getBoundingClientRect(); bx = (b.left + b.width / 2 - r.left - W / 2) * wpp; by = -(b.top + b.height * .45 - r.top - H / 2) * wpp; } }
     me.fit = fit;
-    /* الحلقة: مدارين */
-    var RG = []; if (!globe){ var nA = 22, nB = 30; TI.forEach(function(t, i){ if (i < nA) RG[i] = [i / nA * 6.28318, 2.16, .46, 1]; else if (i < nA + nB) RG[i] = [(i - nA) / nB * 6.28318, 2.84, .44, -.62]; }); }
+    /* النفق: كل صورة بمكان ثابت على الجدار، والنفق كله يمشي صوبك */
+    var K = 189, DP = 21.6, TW = [], tb = null, wb = null, aW = null; if (!globe){ for (var i = 0; i < K; i++){ var t = TI[(i * 37) % N]; var rg = Math.floor(i / 7); TW.push({ t:t, a:((i % 7) + (rg % 2) * .5) / 7 * 6.28318 + rg * .12, r:1.42 + .10 * R(), z:rg * .8 + (i % 7) * .05, s:.56 }); } /* ٢٧ حلقة × ٧ صور بترتيب منتظم */
+      wb = new Float32Array(K * 12); aW = gl.createVertexArray(); gl.bindVertexArray(aW); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); tb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, wb.byteLength, gl.DYNAMIC_DRAW); [1,2,3].forEach(function(x){ gl.enableVertexAttribArray(x); gl.vertexAttribPointer(x, 4, gl.FLOAT, false, 48, (x - 1) * 16); gl.vertexAttribDivisor(x, 1); }); }
     /* الكوكب: توزيع متساوي */
     var sel = -1, cnt = N; function spread(al){ sel = al; var L = TI.filter(function(t){ return al < 0 || t.al === al; }); cnt = L.length; var ga = Math.PI * (3 - Math.sqrt(5)); TI.forEach(function(t){ t.on = 0; }); L.forEach(function(t, i){ var y = 1 - (i + .5) / cnt * 2, r = Math.sqrt(1 - y * y), a = i * ga; t.v = [Math.cos(a) * r, y, Math.sin(a) * r]; t.on = 1; }); }
     if (globe){ spread(-1); TI.forEach(function(t){ t.c = t.v.slice(); t.g = 0; }); }
@@ -85,27 +108,34 @@ window.kawkab = function(o){
       var raw = now - last, dt = Math.min(.05, raw / 1000 || 0); last = now; if (o.wait && o.wait()) return; if (!t0) t0 = now; T += dt; var t = (now - t0) / 1000;
       if (raw < 300 && !lite){ seen++; if (raw > 28) slow++; if (seen > 60){ if (slow > 34){ lite = 1; fit(); } seen = slow = 0; } }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); var asp = W / H;
-      if (globe) dGlobe(t, dt); else dHero(t, dt);
+      if (!globe){ dHero(t, dt, asp); return; } dGlobe(t, dt);
       gl.bufferSubData && gl.bindBuffer(gl.ARRAY_BUFFER, db); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dy);
       gl.useProgram(PD.p); gl.bindVertexArray(aD); gl.depthMask(false); gl.uniform1f(PD.asp, asp); gl.uniform1f(PD.T, T); gl.uniform1f(PD.k, 5 * dpr); gl.uniform2f(PD.m, lx, ly); gl.uniform1f(PD.op, me.dop); gl.drawArrays(gl.POINTS, 0, ND); gl.depthMask(true);
       if (me.j[3] > .002 && me.jo > .01){ gl.useProgram(PJ.p); gl.bindVertexArray(aQ); gl.uniform1f(PJ.asp, asp); gl.uniform1f(PJ.R, me.j[3]); gl.uniform3f(PJ.c, me.j[0], me.j[1], me.j[2]); gl.uniform1i(PJ.lg, 1); gl.uniformMatrix3fv(PJ.Q, true, me.jq); gl.uniform1f(PJ.T, T); gl.uniform1f(PJ.op, me.jo); gl.uniform1f(PJ.glow, me.gl); gl.uniform2f(PJ.lt, lx * .5, ly * .4); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
       gl.useProgram(PT.p); gl.bindVertexArray(aT); gl.uniform1f(PT.asp, asp); gl.uniform1i(PT.tx, 0); gl.uniform3f(PT.fog, .012, .055, .165); gl.uniform1f(PT.al, me.ta); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }
     function setT(i, x, y, z, s, nx, ny, nz, b){ var k = i * 8; dy[k] = x; dy[k+1] = y; dy[k+2] = z; dy[k+3] = s; dy[k+4] = nx; dy[k+5] = ny; dy[k+6] = nz; dy[k+7] = b; }
-    /* مشهد الرئيسية */
-    function dHero(t, dt){ var q = t + (o.at || 0), g = o.scroll ? o.scroll() : 0; sc += (g - sc) * (1 - Math.exp(-dt * 10)); if (Math.abs(g - sc) < .0004) sc = g;
-      if (!drag){ vJ *= Math.exp(-dt * 1.7); tw += (.10 - tw) * (1 - Math.exp(-dt * .9)); } spinJ += vJ * dt; tw = Math.max(-4, Math.min(4, tw)); me.ang = (me.ang || 0) + tw * dt;
-      if (!drag && Math.abs(vJ) < 1.2){ var h = Math.round(spinJ / Math.PI) * Math.PI; spinJ += (h - spinJ) * (1 - Math.exp(-dt * 2.4)); }
-      lx += ((Math.sin(T * .5) * .5) - lx) * .04; ly += ((Math.cos(T * .37) * .3) - ly) * .04;
-      var rise = eo((q - 1.15) / 1.7), k3 = sm(.02, .42, sc), jx = bx + (sx - bx) * rise, jy = by + (sy - by) * rise + Math.sin(T * .8) * .008, js0 = sr * (.18 + .82 * rise);
-      me.j = [jx, jy, -k3 * 2.6, js0 * (1 - k3 * .55)]; me.jo = sm(1.1, 1.5, q) * (1 - sm(.30, .52, sc)); me.gl = .5 + .5 * rise; me.dop = Math.min(1, t) * (1 - sc * .7); me.ta = 1;
-      me.jq = yp(spinJ + Math.sin(T * .55) * .26 + (1 - rise) * 7.6, Math.cos(T * .43) * .10 + (1 - rise) * .5); if (!up && q > 3.5){ up = 1; o.onUp && o.onUp(); }
-      var ct = Math.cos(.66), stt = Math.sin(.66), cr = Math.cos(-.15), sr2 = Math.sin(-.15);
-      for (var i = 0; i < N; i++){ var c = TI[i], r = c.r, G = RG[i], x = 0, y = 0, z = 0, s = 0, nx = 0, ny = 0, nz = 1, b = 0;
-        if (G){ var e = eo((q - 2.0 - r[0] * .9) / 1.7), an = G[0] + (me.ang || 0) * G[3] + (1 - e) * 2.6 * (G[3] > 0 ? 1 : -1), ra = G[1] * (.18 + .82 * e) * sr, px = Math.cos(an) * ra, pz = Math.sin(an) * ra, py = (r[1] - .5) * .10 * sr; var y1 = py * ct - pz * stt, z1 = py * stt + pz * ct, x1 = px * cr - y1 * sr2; y1 = px * sr2 + y1 * cr;
-          x = jx + x1; y = jy + y1; z = z1; s = G[2] * sr * e; var ox = Math.cos(an), oz = Math.sin(an); nx = ox * .42; ny = .06; nz = .92 + oz * .1; b = .42 + .62 * sm(-1, .55, z / (sr * 2)); b *= e; }
-        /* النزول: الصور تطير حولك */
-        if (sc > .004){ var d = sm(.02 + r[2] * .06, .30 + r[2] * .06, sc), ta = r[3] * 6.28318 + i * 2.39996, tr = 1.02 + .85 * r[1], tz = 2.4 - 15 * ((i * .61803) % 1) + sm(.06, 1, sc) * 16.5, tx = Math.cos(ta) * tr * (W < H ? .82 : W / H * .8), ty = Math.sin(ta) * tr * 1.12, ts = .50 * (G ? 1 : d); x += (tx - x) * d; y += (ty - y) * d; z += (tz - z) * d; s += (ts - s) * d; nx += (-Math.cos(ta) * .55 - nx) * d; ny += (-Math.sin(ta) * .25 - ny) * d; nz += (1 - nz) * d; b += (sm(-13, -1, tz) - b) * d; if (z > 3.6) s = 0; s *= 1 - sm(.93, 1, sc); }
-        setT(i, x, y, z, s, nx, ny, nz, b); } }
+    /* مشهد الافتتاحية والرئيسية: نفق يتسارع، ينفتح على الشعار، ويكمل بهدوء. النزول يطلقه من جديد */
+    var trv = 0, vel = 0, scT = 0;
+    function dHero(t, dt, asp){ var q = t + (o.at || 0), g = o.scroll ? o.scroll() : 0, p0 = sc; sc += (g - sc) * (1 - Math.exp(-dt * 9)); if (Math.abs(g - sc) < .0003) sc = g;
+      if (!drag){ vJ *= Math.exp(-dt * 1.5); } spinJ += vJ * dt; if (!up && q > 3.75){ up = 1; o.onUp && o.onUp(); }
+      /* السرعة: وحدة بالثانية */
+      var warp = Math.pow(sm(1.2, 2.3, q), 2) * (1 - eo((q - 3.0) / 1.3)), v0 = .62 + 30 * warp, ds = (sc - p0) * 40; trv += v0 * dt + ds; var vi = v0 + Math.abs(ds) / Math.max(dt, .008); vel += (Math.min(34, vi) - vel) * (1 - Math.exp(-dt * 12)); var fast = sm(2.2, 16, vel);
+      me.ang = (me.ang || 0) + dt * (.045 + warp * .9) + (sc - p0) * 1.5; var ang = me.ang + spinJ * .5;
+      var mv = sm(1.2, 2.7, q), jx = bx + (sx - bx) * mv, jy = by + (sy - by) * mv, k3 = sm(.015, .30, sc), on1 = sm(1.72, 2.2, q), end = 1 - sm(.90, 1, sc);
+      var vx = jx * .6 / asp, vy = jy * .6, vq = 1 - k3 * .75; vx *= vq; vy *= vq; lx = Math.sin(T * .5) * .5; ly = Math.cos(T * .37) * .3;
+      var ex = W < H ? .66 + .06 * k3 : Math.min(1.7, W / H * .82), far = 6.4 + 5.6 * Math.max(fast, k3), n = K, f0 = ((trv % DP) + DP) % DP, m = 0, L = [];
+      for (var i = 0; i < n; i++){ var c = TW[i], d = c.z - f0; if (d < 0) d += DP; if (d > .35 && d < far + 4) L.push([d, c]); } L.sort(function(a, b){ return b[0] - a[0]; });
+      L.forEach(function(e){ var d = e[0], c = e[1], a = c.a + ang + d * .035 * (1 + fast * 1.5), rr = c.r, x = Math.cos(a) * rr * ex, y = Math.sin(a) * rr * 1.10, fo = 1 - sm(far * .55, far + 4, d), ne = sm(.4, fast > .3 ? .9 : 1.9, d), gl2 = Math.exp(-Math.pow((d - 4.6) / 1.1, 2)) * .22, k = m * 12;
+        wb[k] = x; wb[k+1] = y; wb[k+2] = 4 - d; wb[k+3] = c.s * (W < H ? .84 : 1.1); wb[k+4] = Math.atan2(y, x); wb[k+5] = (.06 + .96 * fo * fo + gl2) * (1 - .12 * fast); wb[k+6] = ne * sm(far + 4, far + .5, d) * on1 * end * (1 - .30 * fast); wb[k+7] = c.t.a; var u = c.t.u; wb[k+8] = u[0]; wb[k+9] = u[1]; wb[k+10] = u[2]; wb[k+11] = u[3]; m++; });
+      gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, wb); gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(PD.p); gl.bindVertexArray(aD); gl.uniform1f(PD.asp, asp); gl.uniform1f(PD.T, T); gl.uniform1f(PD.k, 5 * dpr); gl.uniform2f(PD.m, lx, ly); gl.uniform1f(PD.op, Math.min(1, t) * (1 - sc * .7)); gl.drawArrays(gl.POINTS, 0, ND);
+      gl.useProgram(PW.p); gl.bindVertexArray(aW); gl.uniform1f(PW.asp, asp); gl.uniform2f(PW.vp, vx, vy); gl.uniform1i(PW.tx, 0); gl.uniform1f(PW.dy, (jy - sr * 1.12) * .6); gl.uniform1f(PW.dk, sm(3.0, 4.0, q) * (1 - k3)); gl.uniform1f(PW.L, .25 + vel * .24);
+      gl.uniform1f(PW.stk, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m);
+      if (fast > .02){ gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.uniform1f(PW.stk, 1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+      /* الشعار يوصل من عمق النفق */
+      var ar = eo((q - 2.75) / 1.35), zd = (1 - ar) * 26 , ls = sr * 4 / (4 + zd) * (1 - k3 * .35), lo = sm(2.75, 3.15, q) * (1 - sm(.05, .26, sc)), hl = .42 * warp + (.30 + .05 * Math.sin(T * .9)) * lo + .22 * Math.exp(-Math.pow((q - 3.6) / .45, 2)), sp = q < 5.6 ? (q - 3.7) * 2.6 - 1.6 : ((T % 6.5) - 1) * 1.9;
+      if (hl > .005 || lo > .005){ gl.useProgram(PL.p); gl.bindVertexArray(aQ); gl.uniform1f(PL.asp, asp); gl.uniform1f(PL.R, Math.max(ls, warp * sr * .75)); gl.uniform2f(PL.c, jx, jy + Math.sin(T * .8) * .008); gl.uniform1i(PL.lg, 1); gl.uniform1f(PL.T, T); gl.uniform1f(PL.op, lo); gl.uniform1f(PL.hal, hl * end); gl.uniform1f(PL.sw, sp); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      gl.enable(gl.DEPTH_TEST); }
     /* الكوكب الكامل */
     function dGlobe(t, dt){ if (!drag && !pick){ var f = Math.exp(-dt * 1.5); wx *= f; wy = wy * f + .0016 * (1 - f); } if (!pick || pick.k < 0) M = mul(yp(wy, wx), M);
       zoom += (zT - zoom) * (1 - Math.exp(-dt * 6)); var Rg = .98 * zoom * Math.max(.82, Math.min(1.35, W / H * 1.55 + .2)), dens = Math.sqrt(12.566 / cnt), inn = eo(t / 1.6); lx = wy * 6; ly = wx * 6;
