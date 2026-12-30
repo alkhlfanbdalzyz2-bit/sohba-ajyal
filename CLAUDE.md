@@ -10,3 +10,8 @@
 ## إضافة تصميم أو فيديو جديد
 - الملف `media/dN.mp4` وصورته `media/dN.webp` (٣٦٠×٦٤٠)، وبعد حلقة `DESIGNS`: `DESIGNS.unshift({ type:'video', src:'media/dN.mp4', poster:'media/dN.webp', t:'العنوان', new:'YYYY-MM-DD' })` (أضف `wide:1` إذا كان عرضي).
 - يطلع تلقائياً في «جديد الصحبة» بالرئيسية ١٤ يوم. للمعاينة على نسخة التجربة: `?new=1`.
+- ومقطع قصير للشريط الحي `media/p/dN.mp4`: `ffmpeg -ss 2 -i dN.mp4 -t 3.6 -an -vf "scale=264:-2,fps=20,format=yuv420p" -crf 31 -movflags +faststart p/dN.mp4`.
+
+## النور (assets/nour.js)
+- محرك نقاط الضوء: أشكال `mushaf` `towers` `logo` `cup`. يستخدمه الدخول (#splash) والواجهة (`hvStart`) ومنصة التتويج (`cupStart`). عند تعديله ارفع رقم `?v=` في `nrLoad`.
+- يخفف النقاط تلقائياً على الجوال الضعيف، ويرجع للشعار العادي بدون WebGL2 أو مع تقليل الحركة.
