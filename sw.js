@@ -17,7 +17,7 @@ self.addEventListener('fetch', function(e){
 });
 /* الإشعارات */
 /* صندوق الإشعارات: كل إشعار يوصل الجهاز ينحفظ هني عشان يطلع بالجرس ويتحسب على أيقونة الموقع */
-function inbGet(){ return caches.open(INB).then(function(c){ return c.match('./__inbox'); }).then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; }).then(function(o){ o = o || {}; o.L = o.L || []; o.seen = o.seen || 0; o.del = o.del || []; return o; }); }
+function inbGet(){ return caches.open(INB).then(function(c){ return c.match('./__inbox'); }).then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; }).then(function(o){ o = o || {}; o.L = o.L || []; o.seen = o.seen || 0; o.del = o.del || []; return caches.open(INB).then(function(c){ return c.match('./__inbst'); }).then(function(r){ return r ? r.json() : null; }).then(function(t){ if (t){ o.seen = Math.max(o.seen, t.seen || 0); o.del = t.del || o.del; } return o; }).catch(function(){ return o; }); }); }
 function inbPut(o){ return caches.open(INB).then(function(c){ return c.put('./__inbox', new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }); }
 self.addEventListener('push', function(e){
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch(_){ d = { title: 'صحبة أجيال', body: e.data ? e.data.text() : '' }; }
