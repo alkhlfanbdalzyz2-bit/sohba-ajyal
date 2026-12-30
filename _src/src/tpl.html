@@ -2984,19 +2984,29 @@ a.dsri.all{display:flex;flex-direction:column;align-items:center;justify-content
 /* ===== النور ===== */
 .nrc{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;pointer-events:none}
 .hzs .nrc{z-index:1}
-#splash.v5.nw .s5lg,#splash.v5.nw .s5dots,#splash.v5.nw .s5t,#splash.v5.nw .s5ln,#splash.v5.nw .s5s{animation:none;opacity:0}
-#splash .s5sl{display:none}
-#splash.v5.nr{background:radial-gradient(90% 60% at 50% 42%,#0c2a6b,#030b1e 62%,#010614)}
-#splash.v5.nr .s5lg,#splash.v5.nr .s5dots,#splash.v5.nr .s5bg{display:none}
-#splash.v5.nr .s5sl{display:block;width:min(82vw,44svh);aspect-ratio:1}
-#splash.v5.nr .nrc{z-index:0}
-#splash.v5.nr .s5c{margin-top:-7svh;z-index:1}
-#splash.v5.nr .s5t{margin-top:8px;opacity:1;animation:s5wipe .9s 2.5s cubic-bezier(.7,0,.2,1) both}
-#splash.v5.nr .s5ln{opacity:1;animation:spLn .7s 2.9s var(--lux) both}
-#splash.v5.nr .s5s{animation:upIn .7s 3s var(--lux) both}
-#splash.v5.nr.out .nrc{transform:scale(2.4);opacity:0;transition:transform .85s cubic-bezier(.6,0,.2,1),opacity .7s}
-#splash.v5:not(.nw) .s5s,#splash.v5 .s5cr{opacity:1}
-#splash.v5 .s5cr{font-size:14px;line-height:1.7;color:rgba(255,255,255,.72)}#splash.v5 .s5cr b{display:inline;margin:0;font:700 16px/1.7 Alexandria,sans-serif;white-space:normal;text-shadow:none;color:#ffc98a}#splash.v5.nr .s5cr{animation:upIn .7s 1.6s var(--lux) both;z-index:1}
+/* الدخول: مصحف ينفتح بهدوء ويطلع منه الشعار */
+#splash.v5{background:radial-gradient(90% 60% at 50% 46%,#0b2763,#04122f 60%,#020a1e)}
+#splash.v5 .s5bg,#splash.v5 .s5dots,#splash.v5 .s5lg{display:none}
+#splash.v5 .s5c{margin-top:-5svh}
+.ms{position:relative;width:min(76vw,38svh,340px);aspect-ratio:1/1.12}
+.msb{position:absolute;left:0;right:0;bottom:0;width:100%;overflow:visible;filter:drop-shadow(0 26px 30px rgba(0,4,18,.6));animation:msIn 1s ease-out both}
+.mh{transform-origin:0 60px;animation:msOpen 1.5s .25s cubic-bezier(.45,0,.15,1) both}
+.msg{position:absolute;left:50%;bottom:22%;width:120%;height:92%;transform:translateX(-50%);background:radial-gradient(48% 50% at 50% 62%,rgba(255,196,110,.38),rgba(247,148,29,.12) 55%,transparent 75%);animation:msGlow 1.8s 1s ease-in-out both}
+.msl{position:absolute;left:50%;top:0;width:58%;aspect-ratio:1;object-fit:contain;margin-inline-start:0;transform:translateX(-50%);animation:msLogo 1.5s 1.25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes msIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes msOpen{from{transform:scaleX(.06)}to{transform:none}}
+@keyframes msGlow{from{opacity:0}to{opacity:1}}
+@keyframes msLogo{from{opacity:0;transform:translate(-50%,62%) scale(.62)}45%{opacity:1}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+#splash.v5 .s5t{margin-top:20px;clip-path:none;opacity:1;text-shadow:none;animation:msTxt .9s 2.1s ease-out both}#splash.v5 .s5t em{filter:none}
+#splash.v5 .s5ln{opacity:1;box-shadow:none;animation:spLn .9s 2.3s var(--lux) both}
+#splash.v5 .s5s{opacity:1;animation:msTxt .9s 2.4s ease-out both}
+#splash.v5 .s5cr{opacity:1;font-size:14px;line-height:1.7;color:rgba(255,255,255,.72);animation:msTxt .9s 1.2s ease-out both}
+#splash.v5 .s5cr b{display:inline;margin:0;font:700 16px/1.7 Alexandria,sans-serif;white-space:normal;text-shadow:none;color:#ffc98a}
+@keyframes msTxt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#splash.v5.out{animation:msOut .7s ease-in-out forwards}#splash.v5.out .s5c{animation:none}
+@keyframes msOut{to{opacity:0}}
+/* الشعار الأصلي صافي وهو واقف، والنور مع اللمس والنزول */
+.hzs.gl.nr .hz-logo img{visibility:visible;opacity:calc(var(--rest,1)*(1 - var(--s,0)*12))}
 /* منصة التتويج */
 .pdz{position:relative;width:100vw;margin:0 calc(50% - 50vw);padding:0 max(12px,calc(50vw - 330px)) 26px;background:radial-gradient(70% 46% at 50% 34%,rgba(247,148,29,.20),transparent 70%),linear-gradient(180deg,#020f28,#0a2258 58%,#020f28);color:#F7F3EA;overflow:hidden}
 .pdh{position:relative;z-index:2;padding:30px 4px 0;text-align:center}.pdh h2{margin:0;font:800 clamp(34px,10vw,54px)/1.35 Alexandria,sans-serif;color:#fff}.pdh p{margin:2px 0 0;font-size:16px;color:#ffc98a}
@@ -3021,7 +3031,7 @@ a.dsri.all{display:flex;flex-direction:column;align-items:center;justify-content
 </style>
 </head>
 <body>
-<div id="splash" class="v5" aria-hidden="true"><span class="s5bg"></span><span class="s5dots"></span><div class="s5c"><span class="s5sl"></span><div class="s5lg"><img src="assets/ajyal.webp" alt=""><span class="s5sh"></span></div><b class="s5t"><span>صحبة</span> <em>أجيال</em> <span>القرآن</span></b><i class="s5ln"></i><small class="s5s">نادي أجيال القرآن الكريم · القرين</small></div><div class="s5cr">تصميم وتطوير <b>المهندس بو عمر الخلفان</b></div></div>
+<div id="splash" class="v5" aria-hidden="true"><span class="s5bg"></span><span class="s5dots"></span><div class="s5c"><div class="ms"><span class="msg"></span><img class="msl" src="assets/ajyal.webp" alt=""><svg class="msb" viewBox="-176 -22 352 162" aria-hidden="true"><defs><linearGradient id="mpg" x1="0" x2="1"><stop offset="0" stop-color="#d9caa6"/><stop offset=".16" stop-color="#fbf5e4"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs><g class="mh l"><g transform="scale(-1 1)"><path fill="#0f2f7a" d="M0 20C38 -8 104 -8 154 6L168 124C116 106 40 108 0 132Z"/><path fill="none" stroke="#f7941d" stroke-width="2.5" stroke-linejoin="round" d="M154 6L168 124C116 106 40 108 0 132"/><path fill="#cdbf9f" d="M0 16C38 -10 102 -10 149 3L161 116C112 98 40 101 0 125Z"/><path fill="#e8dcc0" d="M0 14C38 -12 101 -12 147 1L158 112C110 95 40 98 0 121Z"/><path fill="url(#mpg)" d="M0 12C38 -14 100 -14 145 -1L155 108C108 92 40 95 0 117Z"/><path fill="none" stroke="#d98a1f" stroke-width="2" d="M11 13C46 -7 98 -8 138 4L147 99C106 86 48 88 11 107Z"/><g fill="none" stroke="#1c3f86" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"><path d="M20 24 C52 8 96 7 132 14"/><path d="M20 35 C52 19 96 18 133 25"/><path d="M20 46 C52 30 96 29 134 36"/><path d="M20 57 C52 41 96 40 135 47"/><path d="M20 68 C52 52 96 51 136 58"/><path d="M20 80 C52 64 96 63 137 69"/><path d="M20 91 C52 75 96 74 138 79"/><path d="M20 102 C52 86 96 85 139 90"/></g></g></g><g class="mh r"><g><path fill="#0f2f7a" d="M0 20C38 -8 104 -8 154 6L168 124C116 106 40 108 0 132Z"/><path fill="none" stroke="#f7941d" stroke-width="2.5" stroke-linejoin="round" d="M154 6L168 124C116 106 40 108 0 132"/><path fill="#cdbf9f" d="M0 16C38 -10 102 -10 149 3L161 116C112 98 40 101 0 125Z"/><path fill="#e8dcc0" d="M0 14C38 -12 101 -12 147 1L158 112C110 95 40 98 0 121Z"/><path fill="url(#mpg)" d="M0 12C38 -14 100 -14 145 -1L155 108C108 92 40 95 0 117Z"/><path fill="none" stroke="#d98a1f" stroke-width="2" d="M11 13C46 -7 98 -8 138 4L147 99C106 86 48 88 11 107Z"/><g fill="none" stroke="#1c3f86" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"><path d="M20 24 C52 8 96 7 132 14"/><path d="M20 35 C52 19 96 18 133 25"/><path d="M20 46 C52 30 96 29 134 36"/><path d="M20 57 C52 41 96 40 135 47"/><path d="M20 68 C52 52 96 51 136 58"/><path d="M20 80 C52 64 96 63 137 69"/><path d="M20 91 C52 75 96 74 138 79"/><path d="M20 102 C52 86 96 85 139 90"/></g></g></g></svg></div><div class="s5lg"><img src="assets/ajyal.webp" alt=""><span class="s5sh"></span></div><b class="s5t"><span>صحبة</span> <em>أجيال</em> <span>القرآن</span></b><i class="s5ln"></i><small class="s5s">نادي أجيال القرآن الكريم · القرين</small></div><div class="s5cr">تصميم وتطوير <b>المهندس بو عمر الخلفان</b></div></div>
 <div class="sprog" aria-hidden="true"></div><div id="wipe" aria-hidden="true"></div><div id="rip" aria-hidden="true"><span class="rl"><img src="assets/ajyal.webp" alt=""></span></div><div id="cur" aria-hidden="true"><i class="k1"></i><i class="k2"></i><span class="cl"><img src="assets/ajyal.webp" alt=""></span><span class="cln"></span></div>
 
 <header class="hdr"><div class="wrap">
@@ -3214,7 +3224,7 @@ function hvStart(){ var z = document.getElementById('hz'); if (!z || z.dataset.o
   window.addEventListener('scroll', function f(){ if (!z.isConnected){ window.removeEventListener('scroll', f); return; } if (!z.classList.contains('still')) paint(); }, { passive:true });
   /* النور بالأول، ونفق الصور يتجهز وراه للنزول */
   var tun = function(){ if (z.isConnected) window.sohba3d(st, { dur:1, tunnel:1, ready:sp, scroll:pos, onFrame:function(){} }).catch(function(){}); };
-  nrLoad().then(function(){ if (!z.isConnected) return; return window.nour(st, { seq:[['logo', 6.5], ['mushaf', 4.5], ['towers', 4.5]], n: innerWidth < 700 ? 32000 : 46000, slot: st.querySelector('.hz-logo'), fill:1, intro: document.getElementById('splash') ? .45 : 1.3, morph:1.7, ready:sp, scroll:function(){ return Math.min(1, pos() / .2); }, onIn:function(){ st.classList.add('up'); }, onLost:still }).then(function(){ st.classList.add('gl'); setTimeout(function(){ hzLoad(tun, function(){}); }, first ? 1800 : 500); }); }).catch(still);
+  nrLoad().then(function(){ if (!z.isConnected) return; return window.nour(st, { seq:[['logo', 9], ['mushaf', 6]], n: innerWidth < 700 ? 32000 : 46000, slot: st.querySelector('.hz-logo'), fill:1, calm:true, intro:.9, morph:2.8, ready:sp, scroll:function(){ return Math.min(1, pos() / .2); }, onIn:function(){ st.classList.add('up'); }, onLost:still }).then(function(){ st.classList.add('gl'); setTimeout(function(){ hzLoad(tun, function(){}); }, first ? 1800 : 500); }); }).catch(still);
   setTimeout(function(){ if (!st.classList.contains('up') && sp()) st.classList.add('up'); }, 7000); }
 function hzLoad(go, bad){ if (window.sohba3d){ go(); return; } var k = document.createElement('script'); k.src = 'assets/sohba3d.js?v=4'; k.onload = go; k.onerror = bad; document.head.appendChild(k); }
 function home(){
@@ -3371,7 +3381,7 @@ function recapShare(){ var u = location.origin + location.pathname + '#/recap', 
 /* التصاميم: شريط مقاطع طولية يفتح المقطع بضغطة. الأول = الأحدث (الجديد ينضاف بـ DESIGNS.unshift مع t و new) */
 /* ===== النور: الدخول والواجهة والكأس (assets/nour.js) ===== */
 var NRP = null;
-function nrLoad(){ if (window.nour) return Promise.resolve(); return NRP || (NRP = new Promise(function(ok, no){ var k = document.createElement('script'); k.src = 'assets/nour.js?v=1'; k.onload = ok; k.onerror = function(){ NRP = null; no(); }; document.head.appendChild(k); })); }
+function nrLoad(){ if (window.nour) return Promise.resolve(); return NRP || (NRP = new Promise(function(ok, no){ var k = document.createElement('script'); k.src = 'assets/nour.js?v=3'; k.onload = ok; k.onerror = function(){ NRP = null; no(); }; document.head.appendChild(k); })); }
 function nrLow(){ return RM || (navigator.connection && navigator.connection.saveData); }
 /* الكأس: يبدأ لما يقرب من الشاشة */
 function cupStart(){ var c = document.querySelector('[data-cup]'); if (!c || c.dataset.ok || nrLow() || !window.IntersectionObserver) return; c.dataset.ok = 1;
@@ -5416,20 +5426,9 @@ route();
 (function(){ var sp = document.getElementById('splash'), seen = false;
   try { seen = sessionStorage.getItem('sp') === '1'; sessionStorage.setItem('sp','1'); } catch(_){}
   if (seen || RM){ sp.remove(); return; }
-  document.documentElement.classList.add('intro'); sp.classList.add('nw');
-  function classic(){ sp.classList.remove('nw');
-  /* نقاط بألوان الشعار تتجمع من أطراف الشاشة وتكوّن الدائرة */
-  var cs = ['#f7941d','#fbb03b','#f26b1d','#27aae1','#1c75bc','#2b3990'], h = '', N = 26;
-  for (var q = 0; q < N; q++){ var ang = Math.random()*Math.PI*2, r = Math.max(innerWidth, innerHeight)*(.45 + Math.random()*.35), ta = q/N*Math.PI*2, tr = 64 + (q % 2)*10;
-    h += '<i style="--x:'+(Math.cos(ang)*r).toFixed(0)+'px;--y:'+(Math.sin(ang)*r).toFixed(0)+'px;--tx:'+(Math.cos(ta)*tr).toFixed(0)+'px;--ty:'+(Math.sin(ta)*tr).toFixed(0)+'px;--s:'+(6 + Math.random()*7).toFixed(1)+'px;--c:'+cs[q % 6]+';--w:'+(Math.random()*.25).toFixed(2)+'s"></i>'; }
-  sp.querySelector('.s5dots').innerHTML = h;
-  setTimeout(bye, 2700); }
+  document.documentElement.classList.add('intro');
   var gone = false; function bye(){ if (gone) return; gone = true; sp.classList.add('out'); document.documentElement.classList.add('introOut'); setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 200); setTimeout(function(){ sp.remove(); document.documentElement.classList.remove('introOut'); }, 900); }
-  sp.addEventListener('click', bye);
-  /* النور: مصحف مفتوح ثم الشعار. لو ما لحق يتحمل بسرعة يرجع المدخل العادي */
-  var st = 0; setTimeout(function(){ if (!st){ st = 1; classic(); } }, 1400);
-  if (navigator.connection && navigator.connection.saveData){ st = 1; classic(); return; }
-  nrLoad().then(function(){ if (st) return; return window.nour(sp, { seq:[['mushaf', .55], ['logo', 99]], once:true, n: innerWidth < 700 ? 30000 : 42000, slot: sp.querySelector('.s5sl'), fill:.92, intro:1.15, morph:1.25, ready:function(){ if (st === 1) return false; return true; } }).then(function(m){ if (st){ m.stop(); return; } st = 2; sp.classList.remove('nw'); sp.classList.add('nr'); window.dispatchEvent(new Event('resize')); setTimeout(bye, 4300); }); }).catch(function(){ if (!st){ st = 1; classic(); } });
+  sp.addEventListener('click', bye); setTimeout(bye, 3900);
 })();
 %%INSTALL%%
 if ('serviceWorker' in navigator && location.protocol === 'https:'){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
