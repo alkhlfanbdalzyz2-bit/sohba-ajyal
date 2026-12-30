@@ -70,9 +70,9 @@ window.kawkab = function(o){
   var gl = cv.getContext('webgl2', { alpha:true, antialias:false, powerPreference:'high-performance', premultipliedAlpha:true }); if (!gl) return Promise.reject(new Error('nogl'));
   var globe = o.mode === 'globe', host = o.host, me = { dead:false, cv:cv }, off = [], loc = [], raf = 0;
   me.stop = function(){ if (me.dead) return; me.dead = true; cancelAnimationFrame(raf); off.concat(loc).forEach(function(f){ f(); }); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); };
-  return Promise.all([img('assets/ajyal.webp'), js(globe ? 'assets/kw/data.json' : 'assets/kw/hero.json'), img(globe ? 'assets/kw/a0.webp' : 'assets/kw/hero.webp')]).then(function(I){
+  return Promise.all([img('assets/ajyal.webp'), o.pack ? o.pack.d : js(globe ? 'assets/kw/data.json' : 'assets/kw/hero.json'), o.pack ? o.pack.c : img(globe ? 'assets/kw/a0.webp' : 'assets/kw/hero.webp')]).then(function(I){
     if (me.dead) return me; var D = I[1], R = rnd(91), TI = [];
-    if (globe) D.t.forEach(function(t, i){ var c = i % 256, C = 128 / 2048; TI.push({ i:i, al:t[0], k:t[1], a:t[2] / t[3], u:[(c % 16) * C + 1 / 2048, Math.floor(c / 16) * C + 1 / 2048, t[2] / 2048, t[3] / 2048], l:Math.floor(i / 256) }); });
+    if (o.pack) D.t.forEach(function(t, i){ TI.push({ i:i, al:0, m:t.m, a:t.a, u:t.u, l:0 }); }); else if (globe) D.t.forEach(function(t, i){ var c = i % 256, C = 128 / 2048; TI.push({ i:i, al:t[0], k:t[1], a:t[2] / t[3], u:[(c % 16) * C + 1 / 2048, Math.floor(c / 16) * C + 1 / 2048, t[2] / 2048, t[3] / 2048], l:Math.floor(i / 256) }); });
     else D.t.forEach(function(t, i){ TI.push({ i:i, a:t[2] / t[3], u:[t[0] / D.s[0], t[1] / D.s[1], t[2] / D.s[0], t[3] / D.s[1]], l:0 }); });
     var N = TI.length; TI.forEach(function(t){ t.r = [R(), R(), R(), R()]; t.x = t.y = t.z = t.s = 0; });
     function sh(k, s){ var x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
@@ -115,11 +115,11 @@ window.kawkab = function(o){
       gl.useProgram(PT.p); gl.bindVertexArray(aT); gl.uniform1f(PT.asp, asp); gl.uniform1i(PT.tx, 0); gl.uniform3f(PT.fog, .012, .055, .165); gl.uniform1f(PT.al, me.ta); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }
     function setT(i, x, y, z, s, nx, ny, nz, b){ var k = i * 8; dy[k] = x; dy[k+1] = y; dy[k+2] = z; dy[k+3] = s; dy[k+4] = nx; dy[k+5] = ny; dy[k+6] = nz; dy[k+7] = b; }
     /* مشهد الافتتاحية والرئيسية: نفق يتسارع، ينفتح على الشعار، ويكمل بهدوء. النزول يطلقه من جديد */
-    var trv = 0, vel = 0, scT = 0;
+    var trv = 0, vel = 0, kk = 0; me.kick = function(){ kk = 1; };
     function dHero(t, dt, asp){ var q = t + (o.at || 0), g = o.scroll ? o.scroll() : 0, p0 = sc; sc += (g - sc) * (1 - Math.exp(-dt * 9)); if (Math.abs(g - sc) < .0003) sc = g;
       if (!drag){ vJ *= Math.exp(-dt * 1.5); } spinJ += vJ * dt; if (!up && q > 3.75){ up = 1; o.onUp && o.onUp(); }
       /* السرعة: وحدة بالثانية */
-      var warp = Math.pow(sm(1.2, 2.3, q), 2) * (1 - eo((q - 3.0) / 1.3)), v0 = .62 + 30 * warp, ds = (sc - p0) * 40; trv += v0 * dt + ds; var vi = v0 + Math.abs(ds) / Math.max(dt, .008); vel += (Math.min(34, vi) - vel) * (1 - Math.exp(-dt * 12)); var fast = sm(2.2, 16, vel);
+      kk *= Math.exp(-dt * 1.5); if (kk < .01) kk = 0; var warp = Math.pow(sm(1.2, 2.3, q), 2) * (1 - eo((q - 3.0) / 1.3)), v0 = .62 + 30 * warp + 20 * kk * kk, ds = (sc - p0) * 40; trv += v0 * dt + ds; var vi = v0 + Math.abs(ds) / Math.max(dt, .008); vel += (Math.min(34, vi) - vel) * (1 - Math.exp(-dt * 12)); var fast = sm(2.2, 16, vel);
       me.ang = (me.ang || 0) + dt * (.045 + warp * .9) + (sc - p0) * 1.5; var ang = me.ang + spinJ * .5;
       var mv = sm(1.2, 2.7, q), jx = bx + (sx - bx) * mv, jy = by + (sy - by) * mv, k3 = sm(.015, .30, sc), on1 = sm(1.72, 2.2, q), end = 1 - sm(.90, 1, sc);
       var vx = jx * .6 / asp, vy = jy * .6, vq = 1 - k3 * .75; vx *= vq; vy *= vq; lx = Math.sin(T * .5) * .5; ly = Math.cos(T * .37) * .3;
@@ -138,11 +138,11 @@ window.kawkab = function(o){
       gl.enable(gl.DEPTH_TEST); }
     /* الكوكب الكامل */
     function dGlobe(t, dt){ if (!drag && !pick){ var f = Math.exp(-dt * 1.5); wx *= f; wy = wy * f + .0016 * (1 - f); } if (!pick || pick.k < 0) M = mul(yp(wy, wx), M);
-      zoom += (zT - zoom) * (1 - Math.exp(-dt * 6)); var Rg = .98 * zoom * Math.max(.82, Math.min(1.35, W / H * 1.55 + .2)), dens = Math.sqrt(12.566 / cnt), inn = eo(t / 1.6); lx = wy * 6; ly = wx * 6;
+      zoom += (zT - zoom) * (1 - Math.exp(-dt * 6)); var Rg = .98 * zoom * Math.max(.82, Math.min(1.35, W / H * 1.55 + .2)), dens = Math.min(.62, Math.sqrt(12.566 / cnt)), big0 = o.pack ? 1.75 : 1.55, inn = eo(t / 1.6); lx = wy * 6; ly = wx * 6;
       me.j = [0, 0, 0, Rg * .52 * inn]; me.jq = M; me.jo = 1; me.gl = .9; me.dop = 1; me.ta = 1; var e8 = 1 - Math.exp(-dt * 5);
       for (var i = 0; i < N; i++){ var c = TI[i], v = c.v, u = c.c; if (c.on){ for (var j = 0; j < 3; j++) u[j] += (v[j] - u[j]) * e8; } var L = Math.hypot(u[0], u[1], u[2]) || 1, x = u[0]/L, y = u[1]/L, z = u[2]/L;
-        var ld = on[c.l] ? eo((performance.now() - on[c.l]) / 900) : 0, tg = (c.on ? dens * .92 / Math.sqrt(c.a) : 0) * ld; c.g += (tg - c.g) * e8; var e = eo((t - c.r[0] * .9) / 1.3), X = M[0]*x + M[1]*y + M[2]*z, Y = M[3]*x + M[4]*y + M[5]*z, Z = M[6]*x + M[7]*y + M[8]*z, rr = Rg * (.5 + .5 * e), b = .20 + .85 * sm(-.55, .55, Z), s = c.g * Rg * e, nx = X, ny = Y, nz = Z; X *= rr; Y *= rr; Z *= rr;
-        if (pick && pick.t === c){ pick.k = Math.max(0, Math.min(1, pick.k + dt * (pick.back ? -2.4 : 2.1))); var p = pick.k * pick.k * (3 - 2 * pick.k), big = Math.min(1.55 * W / H * 1.05 / c.a * 1.02, 1.5); X += (0 - X) * p; Y += (0 - Y) * p; Z += (1.9 - Z) * p; s += (big * .55 - s) * p; nx *= 1 - p; ny *= 1 - p; nz += (1 - nz) * p; b += (1.02 - b) * p; if (pick.k >= 1 && !pick.done){ pick.done = 1; o.onPick && o.onPick(c); } if (pick.back && pick.k <= 0) pick = null; }
+        var ld = on[c.l] ? eo((performance.now() - on[c.l]) / 900) : 0, tg = (c.on ? dens * .92 / Math.sqrt(c.a) : 0) * ld * (c.m < 0 ? .5 : 1); c.g += (tg - c.g) * e8; var e = eo((t - c.r[0] * .9) / 1.3), X = M[0]*x + M[1]*y + M[2]*z, Y = M[3]*x + M[4]*y + M[5]*z, Z = M[6]*x + M[7]*y + M[8]*z, rr = Rg * (.5 + .5 * e), b = .20 + .85 * sm(-.55, .55, Z), s = c.g * Rg * e, nx = X, ny = Y, nz = Z; X *= rr; Y *= rr; Z *= rr;
+        if (pick && pick.t === c){ pick.k = Math.max(0, Math.min(1, pick.k + dt * (pick.back ? -2.4 : 2.1))); var p = pick.k * pick.k * (3 - 2 * pick.k), big = Math.min(big0 * W / H * 1.05 / c.a * 1.02, 1.5); X += (0 - X) * p; Y += (0 - Y) * p; Z += (1.9 - Z) * p; s += (big * .55 - s) * p; nx *= 1 - p; ny *= 1 - p; nz += (1 - nz) * p; b += (1.02 - b) * p; if (pick.k >= 1 && !pick.done){ pick.done = 1; o.onPick && o.onPick(c); } if (pick.back && pick.k <= 0) pick = null; }
         else if (pick) b *= 1 - .55 * pick.k;
         c.x = X; c.y = Y; c.z = Z; c.s = s; setT(i, X, Y, Z, s, nx, ny, nz, b); } }
     me.back = function(){ if (pick){ pick.back = 1; pick.done = 1; } };
@@ -159,7 +159,7 @@ window.kawkab = function(o){
         else { spinJ += dx * .0085; vJ = Math.max(-8, Math.min(8, dx * .0085 / dd)); tw = Math.max(-3, Math.min(3, -dx * .004 / dd)); }
         drag = { x:e.clientX, y:e.clientY, t:n }; }, { passive:true }, loc);
       ['pointerup','pointercancel'].forEach(function(k){ lis(window, k, function(e){ if (!ptr[e.pointerId]) return; delete ptr[e.pointerId]; pinch = 0; var P = Object.keys(ptr); drag = P.length ? { x:ptr[P[0]][0], y:ptr[P[0]][1], t:performance.now() } : null; if (P.length) return; if (globe && k === 'pointerup' && moved < 9){ if (pick) return; var c = hit(e); if (c){ pick = { t:c, k:0 }; o.onTap && o.onTap(c); } } }, { passive:true }, loc); });
-      if (globe) lis(host, 'wheel', function(e){ e.preventDefault(); zT = Math.max(.62, Math.min(2.75, zT * Math.exp(-e.deltaY * .0014))); }, { passive:false }, loc); };
+      if (globe && !o.inl) lis(host, 'wheel', function(e){ e.preventDefault(); zT = Math.max(.62, Math.min(2.75, zT * Math.exp(-e.deltaY * .0014))); }, { passive:false }, loc); };
     lis(cv, 'webglcontextlost', function(){ if (!me.dead){ me.stop(); o.onLost && o.onLost(); } });
     me.zoom = function(f){ zT = Math.max(.62, Math.min(2.75, zT * f)); };
     me.set = function(x){ for (var k in x) o[k] = x[k]; fit(); };
