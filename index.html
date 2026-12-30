@@ -3051,6 +3051,23 @@ a.dsri.all{display:flex;flex-direction:column;align-items:center;justify-content
 .dsri video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#061434;opacity:0;transition:opacity .35s}.dsri video.on{opacity:1}.dsri>i,.dsri>em{z-index:2}
 /* شرارة الضغط */
 .spk0{position:fixed;z-index:400;width:7px;height:7px;margin:-3.5px;border-radius:50%;pointer-events:none}
+
+/* ===== حركة الموقع: تنقلات ناعمة ===== */
+.hdr{view-transition-name:hdr}.tabs{view-transition-name:tabs}
+::view-transition-group(hdr),::view-transition-group(tabs){z-index:5;animation-duration:.01s}
+::view-transition-old(hdr),::view-transition-old(tabs){display:none}::view-transition-new(hdr),::view-transition-new(tabs){animation:none}
+::view-transition{background:#031635}html[data-theme=light]::view-transition{background:#f5efe3}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.75,.18,1);animation-fill-mode:both;mix-blend-mode:normal}
+html[data-vt=fwd]::view-transition-old(root){animation-name:vtUnder}html[data-vt=fwd]::view-transition-new(root){animation-name:vtOver;box-shadow:0 0 60px rgba(0,4,18,.6)}
+html[data-vt=back]::view-transition-old(root){animation-name:vtOverO;z-index:2;box-shadow:0 0 60px rgba(0,4,18,.6)}html[data-vt=back]::view-transition-new(root){animation-name:vtUnderN;z-index:1}
+html[data-vt=tl]::view-transition-old(root),html[data-vt=tr]::view-transition-old(root){animation-duration:.2s;animation-name:vtF}
+html[data-vt=tl]::view-transition-new(root){animation:vtTL .36s cubic-bezier(.22,.75,.18,1) both}html[data-vt=tr]::view-transition-new(root){animation:vtTR .36s cubic-bezier(.22,.75,.18,1) both}
+@keyframes vtOver{from{transform:translateX(-100%)}}@keyframes vtUnder{to{transform:translateX(24%);filter:brightness(.6)}}
+@keyframes vtOverO{to{transform:translateX(-100%)}}@keyframes vtUnderN{from{transform:translateX(24%);filter:brightness(.6)}}
+@keyframes vtF{to{opacity:0}}@keyframes vtTL{from{opacity:0;transform:translateX(-34px)}}@keyframes vtTR{from{opacity:0;transform:translateX(34px)}}
+.tabs a.pop svg{animation:tbPop .5s cubic-bezier(.3,1.6,.4,1)}@keyframes tbPop{0%{transform:scale(.8)}55%{transform:scale(1.18)}}
+.cfty{position:fixed;z-index:390;top:0;left:0;pointer-events:none;border-radius:2px}
+#splash.v5 .s5s.hi{font:700 19px/1.6 Alexandria,sans-serif;color:#ffd28f}
 </style>
 </head>
 <body>
@@ -3464,7 +3481,7 @@ document.addEventListener('click', function(ev){ if (RM || !ev.isTrusted || !ev.
 var AWF = null, AWK = 0;
 document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-awf]'); if (!b) return; var k = +b.dataset.awf; AWF = AWF === k || k < 0 ? null : k;
   if (curRoute !== 'awards'){ AWF = k; AWK = 1; location.hash = '#/awards'; return; }
-  var z = document.querySelector('.pdz'), l = document.getElementById('awL'); z.classList.toggle('pick', AWF !== null); Array.prototype.forEach.call(z.querySelectorAll('.pds'), function(x){ x.classList.toggle('on', +x.dataset.awf === AWF); }); l.innerHTML = awList(); if (AWF !== null) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); });
+  var z = document.querySelector('.pdz'), l = document.getElementById('awL'); z.classList.toggle('pick', AWF !== null); Array.prototype.forEach.call(z.querySelectorAll('.pds'), function(x){ x.classList.toggle('on', +x.dataset.awf === AWF); }); l.innerHTML = awList(); if (AWF === 1) party(); if (AWF !== null) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); });
 function awList(){ var G = [[1,'المراكز الأولى'],[2,'المراكز الثانية'],[3,'المراكز الثالثة'],[0,'التكريم']], h = '';
   if (AWF !== null) G = G.filter(function(g){ return g[0] === AWF; });
   G.forEach(function(g){ var L = []; AW.forEach(function(a, i){ if (a.r === g[0]) L[a.big ? 'unshift' : 'push'](awCard(a, i)); }); if (L.length) h += '<div class="awh"><h2>'+g[1]+'</h2>'+(AWF !== null ? '<button type="button" data-awf="-1">عرض الكل</button>' : '')+'</div><div class="aw-grid">'+L.join('')+'</div>'; });
@@ -5419,7 +5436,7 @@ function routeNow(){
   var tabI = -1; Array.prototype.forEach.call(document.querySelectorAll('.tabs [data-t]'), function(a, i){ var on = a.getAttribute('data-t') === tab && (tab !== '' || id === ''); a.classList.toggle('on', on); if (on) tabI = i; });
   var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
   toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); setTimeout(toTop, 400);
-  reveal(); meetStart(); if (!id) hvStart(); cfStart(); cupStart(); dsLive(); if (id === 'awards' && AWF !== null) setTimeout(function(){ var l = document.getElementById('awL'); if (l) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); }, 460); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
+  reveal(); meetStart(); if (!id) hvStart(); cfStart(); cupStart(); dsLive(); moveIn(); if (id === 'awards' && AWF === 1) setTimeout(party, 700); if (id === 'awards' && AWF !== null) setTimeout(function(){ var l = document.getElementById('awL'); if (l) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); }, 460); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
 }
 function toTop(){ if (VW.open || VP.open) return; var de = document.documentElement; window.scrollTo(0,0); de.scrollTop = 0; document.body.scrollTop = 0; }
 function stopMomentum(){ var de = document.documentElement; if (VW.open || VP.open) return; de.classList.add('noscroll'); window.scrollTo(0,0); requestAnimationFrame(function(){ if (!VW.open && !VP.open) de.classList.remove('noscroll'); toTop(); }); }
@@ -5437,11 +5454,30 @@ function pgAnim(k){ app.classList.remove('pg','pgb','pgt'); void app.offsetWidth
   document.addEventListener('touchend', function(){ if (!on) return; on = false; app.style.transition = 'transform .2s ease, opacity .2s ease';
     if (dx > 90){ var u = (UP && UP.h) || '#/'; setTimeout(function(){ app.style.transition = ''; app.style.transform = ''; app.style.opacity = ''; }, 30); location.hash = u.replace(/^#/, '') ? u : '#/'; }
     else { app.style.transform = ''; app.style.opacity = ''; setTimeout(function(){ app.style.transition = ''; }, 220); } }); })();
+/* ===== حركة الموقع ===== */
+/* كل قسم يطلع بنعومة أول ما يوصله الشاب. بدون إخفاء بالـCSS، فمستحيل يعلّق شي مخفي */
+var MOV = null, MOVS = '.chp>.chh,.mxs,.mxq button,.dsrl,.cf,.bnb,.sgw,.nvx .nvf,.nvx h2,.pdh,.pds,.awh,.aw,.ptop .pi,.ptop .pxt>*,.gi:nth-child(-n+12),.vlx>*,.mtools a,.hz-end small';
+function moveIn(){ if (MOV){ MOV.disconnect(); MOV = null; } if (RM || !window.IntersectionObserver || !document.body.animate) return;
+  MOV = new IntersectionObserver(function(E){ var k = 0; E.forEach(function(x){ if (!x.isIntersecting) return; var t = x.target; MOV.unobserve(t); var side = t.matches('.dsrl,.cf'); t.animate([{ opacity:0, transform: side ? 'translateX(-46px)' : 'translateY(26px)' }, { opacity:1, transform:'none' }], { duration: side ? 760 : 620, delay: Math.min(k++, 7) * 65, easing:'cubic-bezier(.2,.75,.2,1)', fill:'backwards' });
+    if (t.matches('.pds')) cntUp(t.querySelector('b')); }); }, { rootMargin:'0px 0px 40px 0px' });
+  Array.prototype.forEach.call(app.querySelectorAll(MOVS), function(t){ MOV.observe(t); }); }
+function cntUp(b){ if (!b || b.dataset.n) return; b.dataset.n = b.textContent; var n = b.textContent.split('').reduce(function(a, c){ return a * 10 + '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }, 0), t0 = 0; if (!(n > 1)) return;
+  requestAnimationFrame(function f(t){ if (!t0) t0 = t; var q = Math.min(1, (t - t0) / 1100); b.textContent = q < 1 ? ar(Math.round(n * (1 - Math.pow(1 - q, 3)))) : b.dataset.n; if (q < 1) requestAnimationFrame(f); }); }
+/* قصاصات احتفال بألوان النادي */
+function party(n){ if (RM || !document.body.animate) return; var C = ['#f7941d','#fbb03b','#27aae1','#1c75bc','#fff3d6']; for (var i = 0; i < (n || 46); i++) (function(i){ var s = document.createElement('i'), w = 6 + Math.random() * 6, x = Math.random() * innerWidth, d = 1900 + Math.random() * 1500, dx = (Math.random() - .5) * 140; s.className = 'cfty'; s.style.cssText = 'width:'+w+'px;height:'+(w * (i % 3 ? 1.7 : 1))+'px;background:'+C[i % 5]+(i % 4 ? '' : ';border-radius:50%'); document.body.appendChild(s);
+    s.animate([{ transform:'translate('+x+'px,-30px) rotate(0) rotateY(0)', opacity:1 }, { opacity:1, offset:.75 }, { transform:'translate('+(x + dx)+'px,'+(innerHeight * (.75 + Math.random() * .3))+'px) rotate('+(Math.random() * 500 - 250)+'deg) rotateY(900deg)', opacity:0 }], { duration:d, delay:Math.random() * 700, easing:'cubic-bezier(.25,.5,.45,1)', fill:'backwards' }).onfinish = function(){ s.remove(); }; })(i); }
+/* رجعة الشباب بعد الاختبارات: ٣١ ديسمبر إلى ٣ يناير */
+function wbOn(){ var t = Date.now(); return (t > Date.parse('2026-12-31T00:00:00+03:00') && t < Date.parse('2027-01-04T00:00:00+03:00')) || (/[?&]new=1/.test(location.search) && /^(deploy-preview|localhost)/.test(location.hostname)); }
+var VTO = { '':0, 'khutah':1, 'me':2, 'memories':3 };
+function vtRoute(k, nx){ var de = document.documentElement; de.dataset.vt = k === 'tab' ? ((VTO[nx] || 0) > (VTO[curRoute] || 0) ? 'tl' : 'tr') : k;
+  app.classList.remove('pg','pgb','pgt','xb','xt'); var v; try { v = document.startViewTransition(function(){ routeNow(); }); } catch(_){ routeNow(); return; }
+  var end = function(){ if (route.v === v) delete de.dataset.vt; }; route.v = v; v.finished.then(end, end); v.ready.catch(function(){}); v.updateCallbackDone.catch(function(){}); }
 function route(){
   if (RM || curRoute === null){ routeNow(); return; }
   var nx = (location.hash||'').replace(/^#\/?/,''), k = navKind(curRoute, nx);
   clearTimeout(route.t1); clearTimeout(route.t2); stopMomentum();
   if (CFX && Date.now() - CFX.t < 800 && document.querySelector('.cf')){ app.classList.remove('pg','pgb','pgt','xb','xt'); routeNow(); cfFly(); return; }
+  if (document.startViewTransition && !document.hidden){ if (k === 'fwd') try { navigator.vibrate && navigator.vibrate(6); } catch(_){} vtRoute(k, nx); return; }
   if (k === 'fwd'){
     var r = document.getElementById('rip'), x = Date.now() - TAP.t < 1500 ? TAP.x : innerWidth/2, y = Date.now() - TAP.t < 1500 ? TAP.y : innerHeight/2;
     r.style.setProperty('--x', x+'px'); r.style.setProperty('--y', y+'px'); r.classList.remove('go','out'); void r.offsetWidth; r.classList.add('go');
@@ -5493,7 +5529,8 @@ route();
   try { seen = sessionStorage.getItem('sp') === '1'; sessionStorage.setItem('sp','1'); } catch(_){}
   if (seen || RM){ sp.remove(); return; }
   document.documentElement.classList.add('intro');
-  var gone = false; function bye(){ if (gone) return; gone = true; sp.classList.add('out'); document.documentElement.classList.add('introOut'); setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 200); setTimeout(function(){ sp.remove(); document.documentElement.classList.remove('introOut'); }, 900); }
+  var gone = false; function bye(){ if (gone) return; gone = true; sp.classList.add('out'); if (wbOn() && !store('wb26')){ if (!/new=1/.test(location.search)) store('wb26', 1); setTimeout(function(){ party(70); }, 500); } document.documentElement.classList.add('introOut'); setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 200); setTimeout(function(){ sp.remove(); document.documentElement.classList.remove('introOut'); }, 900); }
+  try { var w0 = meWho(), h0 = sp.querySelector('.s5s'), wb = wbOn(); if (w0 || wb){ h0.classList.add('hi'); h0.textContent = wb ? (w0 ? 'نوّرت صحبتك يا ' + w0.first : 'نوّرتم صحبتكم من جديد') : 'أهلًا بك يا ' + w0.first; } } catch(_){}
   sp.addEventListener('click', bye); setTimeout(bye, 3900);
 })();
 /* ملاحظة: حط الموقع على الشاشة الرئيسية */
