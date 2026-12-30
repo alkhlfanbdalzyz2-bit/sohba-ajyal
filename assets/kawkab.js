@@ -119,7 +119,7 @@ window.kawkab = function(o){
     function dHero(t, dt, asp){ var q = t + (o.at || 0), g = o.scroll ? o.scroll() : 0, p0 = sc; sc += (g - sc) * (1 - Math.exp(-dt * 9)); if (Math.abs(g - sc) < .0003) sc = g;
       if (!drag){ vJ *= Math.exp(-dt * 1.5); } spinJ += vJ * dt; if (!up && q > 3.75){ up = 1; o.onUp && o.onUp(); }
       /* السرعة: وحدة بالثانية */
-      kk *= Math.exp(-dt * 1.5); if (kk < .01) kk = 0; var warp = Math.pow(sm(1.2, 2.3, q), 2) * (1 - eo((q - 3.0) / 1.3)), v0 = .62 + 30 * warp + 20 * kk * kk, ds = (sc - p0) * 40; trv += v0 * dt + ds; var vi = v0 + Math.abs(ds) / Math.max(dt, .008); vel += (Math.min(34, vi) - vel) * (1 - Math.exp(-dt * 12)); var fast = sm(2.2, 16, vel);
+      kk *= Math.exp(-dt * 1.5); if (kk < .01) kk = 0; var warp = Math.pow(sm(1.2, 2.3, q), 2) * (1 - eo((q - 3.0) / 1.3)), v0 = .62 + 30 * warp + 20 * kk * kk, ds = (sc - p0) * 28; trv += v0 * dt + ds; var vi = v0 + Math.abs(ds) / Math.max(dt, .008); vel += (Math.min(34, vi) - vel) * (1 - Math.exp(-dt * 12)); var fast = sm(2.2, 16, vel);
       me.ang = (me.ang || 0) + dt * (.045 + warp * .9) + (sc - p0) * 1.5; var ang = me.ang + spinJ * .5;
       var mv = sm(1.2, 2.7, q), jx = bx + (sx - bx) * mv, jy = by + (sy - by) * mv, k3 = sm(.015, .30, sc), on1 = sm(1.72, 2.2, q), end = 1 - sm(.90, 1, sc);
       var vx = jx * .6 / asp, vy = jy * .6, vq = 1 - k3 * .75; vx *= vq; vy *= vq; lx = Math.sin(T * .5) * .5; ly = Math.cos(T * .37) * .3;
