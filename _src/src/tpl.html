@@ -3045,6 +3045,85 @@ html[data-vt=tl]::view-transition-new(root){animation:vtTL .36s cubic-bezier(.22
 .tabs a.pop svg{animation:tbPop .5s cubic-bezier(.3,1.6,.4,1)}@keyframes tbPop{0%{transform:scale(.8)}55%{transform:scale(1.18)}}
 .cfty{position:fixed;z-index:390;top:0;left:0;pointer-events:none;border-radius:2px}
 #splash.v5 .s5s.hi{font:700 19px/1.6 Alexandria,sans-serif;color:#ffd28f}
+
+/* ==================== السينما: صور الصحبة هي الخلفية ==================== */
+#atm{position:fixed;inset:-6vh -6vw;z-index:0;pointer-events:none;overflow:hidden;background:#04133a;contain:strict}
+#atm>u{position:absolute;inset:-4%;background-size:100% 100%;opacity:0;transition:opacity 1.3s ease;animation:atmD 34s ease-in-out infinite alternate;will-change:transform,opacity}
+#atm>u.on{opacity:1}#atm>u+u{animation-delay:-17s}
+@keyframes atmD{from{transform:scale(1.04) translate3d(-1.6%,-1%,0)}to{transform:scale(1.18) translate3d(2%,2.4%,0)}}
+#atm>s{position:absolute;inset:0;background:radial-gradient(80vmax 60vmax at 88% 4%,rgba(247,148,29,.20),transparent 62%),radial-gradient(80vmax 70vmax at 0 78%,rgba(39,170,225,.18),transparent 60%),linear-gradient(180deg,rgba(2,12,34,.58),rgba(2,12,34,.76))}
+#atm>b{position:absolute;width:150vmin;height:150vmin;left:-52vmin;bottom:-34vmin;background:linear-gradient(140deg,#f7941d,#fbb03b 38%,#27aae1 62%,#1c75bc);-webkit-mask:url(assets/ajyal.webp) center/contain no-repeat;mask:url(assets/ajyal.webp) center/contain no-repeat;opacity:.13;will-change:transform;animation:atmR 160s linear infinite}
+@keyframes atmR{to{transform:rotate(360deg)}}
+#atm>em{position:absolute;inset:0;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light] #atm{background:#f3e7cf}
+:root[data-theme=light] #atm>s{background:linear-gradient(180deg,rgba(255,250,240,.42),rgba(255,248,234,.30))}
+:root[data-theme=light] #atm>b{opacity:.16}:root[data-theme=light] #atm>em{display:none}
+html,body{background:#04133a!important}:root[data-theme=light],:root[data-theme=light] body{background:#f3e7cf!important}
+:root[data-theme] body::before{display:none!important}
+#app,body>footer{position:relative;z-index:1}
+/* الأسطح زجاج فوق المشهد */
+:root[data-theme=dark] #app{--card:rgba(9,32,82,.62);--card2:rgba(16,46,108,.62);--line2:rgba(255,255,255,.14);--t3:rgba(222,230,246,.72)}
+:root[data-theme=light] #app{--card:rgba(255,253,247,.78);--card2:rgba(255,250,238,.8);--line2:rgba(19,37,79,.14);--t2:#36446a;--t3:#4f5c7e}
+/* رؤوس الصفحات: مشهد افتتاحي */
+.ptop.p5{min-height:min(47svh,430px);display:flex;align-items:flex-end;padding:0 0 34px!important;margin-bottom:0;background:#020f28}
+.ptop.p5>.wrap{width:100%;padding-bottom:26px}
+.ptop.p5 h1{font-size:clamp(46px,14.5vw,92px)!important;line-height:1.25!important;color:#fff!important;text-shadow:0 6px 30px rgba(2,12,34,.7)}
+.ptop.p5 .pxt>p{font-size:17px!important;color:#e9eefb!important}.ptop.p5 .pxt>small{font-size:16px!important;color:#ffc98a!important}
+.ptop.p5 .pi{display:none!important}
+.pxw i{animation:pxM 46s ease-in-out infinite alternate}@keyframes pxM{from{transform:rotateX(38deg) rotateZ(-11deg) translate3d(-60px,-40px,0)}to{transform:rotateX(38deg) rotateZ(-11deg) translate3d(70px,60px,0)}}
+.ptop.p5 .pxw::after{background:linear-gradient(180deg,rgba(2,15,40,.30),rgba(2,15,40,.18) 34%,rgba(2,15,40,.86) 88%)}
+/* عناوين الأقسام */
+.chh h2,.mxs{font-size:clamp(34px,9.6vw,58px)!important;line-height:1.35!important;letter-spacing:0}
+.mxs{margin-top:56px!important}
+/* الكورس القادم: مشهد كامل */
+.soon{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px calc(130px + var(--safeB));text-align:center;color:#F7F3EA;background:#020f28}
+.soon .pxw i{width:1600px;height:960px;margin:-480px 0 0 -800px;background-size:1600px 960px}
+.soon .pxw::after{background:radial-gradient(70% 44% at 50% 46%,rgba(2,15,40,.90),rgba(2,15,40,.62) 60%,rgba(2,15,40,.50)),linear-gradient(180deg,rgba(2,15,40,.6),transparent 30%,#020f28 98%)}
+.soon img{width:min(42vw,190px);aspect-ratio:1;object-fit:contain}
+.soon small{margin-top:22px;font:700 17px/1.6 Alexandria,sans-serif;color:#ffc98a}
+.soon h1{margin:0;font:800 clamp(76px,25vw,190px)/1.3 Alexandria,sans-serif;background:linear-gradient(180deg,#ffe2b0,#f7941d 58%,#d9600c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soon p{margin:4px 0 28px;max-width:22em;font-size:19px;line-height:1.8;color:#eef2fb}
+.soon div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.soon a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;font:700 16px Alexandria,sans-serif;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.soon a:first-child{background:linear-gradient(180deg,#FFC16B,#F7941D 55%,#E2700F);color:#2a1400;box-shadow:none}
+.pdb{max-width:660px;margin-inline:auto}@media (max-height:640px){.soon img{width:25vw}.soon small{margin-top:8px}.soon h1{font-size:21vw}.soon p{font-size:16px;margin-bottom:14px}.soon{padding-top:14px}}
+/* الحصاد والتقويم */
+.bnt{grid-template-columns:1fr!important;gap:14px!important;margin-top:44px!important}
+.bnb{position:relative;isolation:isolate;overflow:hidden;min-height:250px!important;padding:24px!important;border-radius:24px!important;box-shadow:0 34px 60px -34px rgba(0,6,24,.9)}
+.bnb .pxw i{width:960px;height:576px;margin:-288px 0 0 -480px;background-size:960px 576px}
+.bnb .pxw::after{background:linear-gradient(180deg,rgba(120,48,2,.10),rgba(217,96,12,.55) 48%,#c9550a)!important}
+.bnb b{font-size:clamp(30px,8.6vw,46px)!important;line-height:1.35!important}.bnb small{font-size:16px!important}.bnb>svg{width:46px;height:46px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.bnb:not(.or){min-height:150px!important;background:linear-gradient(120deg,#0a3a86,#1c75bc 60%,#27aae1)}
+@media (min-width:760px){.bnt{grid-template-columns:1.5fr 1fr!important}.bnb,.bnb:not(.or){min-height:290px!important}}
+/* الشريط السفلي ٦ أقسام */
+.tabs{grid-template-columns:repeat(6,1fr)!important}.tabs::after{width:calc((100% - 12px)/6)!important}
+.tabs a{font-size:11.5px!important}@media (max-width:350px){.tabs a{font-size:10.5px!important}}
+/* بالوضع الفاتح: المشاهد الداكنة شاشات بحواف نظيفة */
+.ptop.p5{border-radius:0 0 32px 32px!important;padding-bottom:22px!important}.ptop.p5>.wrap{padding-bottom:0}
+:root[data-theme=light] .nvx,:root[data-theme=light] .pdz{-webkit-mask:none;mask:none;width:calc(100vw - 20px);margin-inline:calc(50% - 50vw + 10px);border-radius:32px;box-shadow:0 40px 70px -40px rgba(8,28,80,.75)}
+:root[data-theme=light] .nvx{background:#020f28!important;padding:52px 16px 44px!important;margin-top:44px}:root[data-theme=light] .nvx::after{background:linear-gradient(180deg,rgba(2,11,31,.55),rgba(2,11,31,.15) 40%,rgba(2,11,31,.6))}
+:root[data-theme=light] .pdz{background:radial-gradient(70% 40% at 50% 30%,rgba(247,148,29,.24),transparent 70%),linear-gradient(180deg,#041a4a,#0b2f7c 60%,#041a4a)!important;padding:20px 12px 24px!important}
+.ptop+.band .pdz{margin-top:14px!important}
+:root[data-theme=light] .fin{background:#020f28;border-radius:36px 36px 0 0;padding-top:0;margin-top:60px;overflow:hidden}
+/* الختام */
+body>footer{padding:0!important;border:0!important;background:none!important;color:#F7F3EA;text-align:center;overflow:hidden}
+.fin{position:relative;isolation:isolate;background:linear-gradient(180deg,transparent,#020f28 150px);padding:150px 0 calc(112px + var(--safeB))}
+.fin h2{margin-top:0}
+:root[data-theme=light] .fin .fph{-webkit-mask:linear-gradient(180deg,#000 80%,transparent);mask:linear-gradient(180deg,#000 80%,transparent)}
+.fin .fph{display:block;width:100%;max-width:1200px;margin:0 auto 6px;-webkit-mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
+.fin h2{position:relative;margin:0;font:800 clamp(30px,8.8vw,60px)/1.45 Alexandria,sans-serif;color:#fff}
+.fin .fgo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:30px auto 0}
+.fin .fgo a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 4px 14px;border-radius:20px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font:700 14px/1.5 Alexandria,sans-serif;transition:transform .16s}.fin .fgo a:active{transform:scale(.96)}
+.fin .fgo svg{width:28px;height:28px;color:#fbb03b}
+.fin .flg{display:flex;align-items:center;justify-content:center;gap:26px;margin:38px auto 0}.fin .flg img{height:78px;width:auto;object-fit:contain}.fin .flg i{width:1px;height:52px;background:rgba(255,255,255,.22)}
+.fin .fcr{margin:28px 0 0;font-size:15px;color:#b9c5df}.fin .fcr b{display:block;font:700 19px/1.7 Alexandria,sans-serif;color:#ffc98a}
+body:not(.inner) main{padding-bottom:0}body:not(.inner){padding-bottom:0!important}
+@media (min-width:900px){.fin{padding-bottom:60px}}
+/* الذكريات والمنصة تذوب بالمشهد بدل ما تنقطع */
+.pdz{background:linear-gradient(180deg,transparent,rgba(2,15,40,.94) 90px,rgba(6,28,76,.94) 62%,rgba(2,15,40,.94) calc(100% - 70px),transparent)!important;padding-top:60px!important;padding-bottom:80px!important}
+.nvx{padding-top:80px!important;padding-bottom:80px!important;background:none!important;-webkit-mask:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.evem,.fvnote{border-radius:24px!important}
+@media (prefers-reduced-motion:reduce){#atm *,.pxw i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3054,7 +3133,7 @@ html[data-vt=tl]::view-transition-new(root){animation:vtTL .36s cubic-bezier(.22
 <header class="hdr"><div class="wrap">
   <a class="brand" href="#/" aria-label="الرئيسية"><span class="lg"><img src="assets/ajyal.webp" alt="شعار نادي أجيال"></span><span><b>صحبة أجيال</b><small>نادي أجيال القرآن الكريم</small></span></a>
   <div class="hbtns">
-    <nav class="nav" aria-label="الأقسام"><a href="#/" data-t="">الرئيسية</a><a href="#/khutah" data-t="khutah">الكورس</a><a href="#/memories" data-t="mem">الذكريات</a><a href="#/favs" data-t="favs">المفضلة</a></nav>
+    <nav class="nav" aria-label="الأقسام"><a href="#/" data-t="">الرئيسية</a><a href="#/memories" data-t="mem">الذكريات</a><a href="#/khutah" data-t="khutah">الكورس</a><a href="#/me" data-t="me">صفحتي</a><a href="#/favs" data-t="favs">المفضلة</a></nav>
     <a class="back" href="#/" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="bk-t">الرئيسية</span></a>
     <button class="ib bellb sugb" type="button" id="sugB" data-sug aria-label="صندوق الاقتراحات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i class="bdot"></i></button>
     <button class="ib bellb" type="button" id="bellB" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><i class="bdot"></i><i class="bcnt"></i></button>
@@ -3065,27 +3144,23 @@ html[data-vt=tl]::view-transition-new(root){animation:vtTL .36s cubic-bezier(.22
   </div>
 </div></header>
 
+<div id="atm" aria-hidden="true"><u></u><u></u><b></b><s></s><em></em></div>
 <main id="app"></main>
 
-<footer id="foot"><span class="shp fade"></span><div class="wrap">
-  <div class="f-logos"><span class="a"><img src="assets/ajyal.webp" alt="شعار نادي أجيال" loading="lazy"></span><span class="sep"></span><span class="s"><img class="d" src="assets/sohba-d.webp" alt="صحبة الخير" loading="lazy"><img class="l" src="assets/sohba-l.webp" alt="صحبة الخير" loading="lazy"></span></div>
-  <div class="f-name">صحبة أجيال القرآن الكريم</div>
-  <div class="f-soc" id="contact">
-    <a href="https://wa.me/96597946974" target="_blank" rel="noopener" class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2l-.5-.2z"/></svg><span>واتساب</span></a>
-    <a href="https://www.instagram.com/ajyal_cl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@ajyal_cl</span></a>
-    <a href="https://www.instagram.com/al_der3_al7aseen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@al_der3_al7aseen</span></a>
-  </div>
-  <div class="f-motto">مع نادي أجيال سعادة واستفادة 💙🧡</div>
-  <div class="f-line"></div>
-  <p class="f-credit">تم تصميم الموقع من قبل المهندس <b>بو عمر الخلفان</b></p>
-</div></footer>
+<footer id="foot"><div class="fin"><img class="fph" src="assets/hero.webp" alt="شباب صحبة أجيال" loading="lazy"><div class="wrap">
+  <h2>مع نادي أجيال<br>سعادة واستفادة</h2>
+  <div class="fgo" id="contact"><a href="https://www.instagram.com/ajyal_cl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>نادي أجيال</a><a href="https://www.instagram.com/al_der3_al7aseen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>الدرع الحصين</a><a href="https://wa.me/96597946974" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2l-.5-.2z"/></svg>واتساب</a></div>
+  <div class="flg"><img src="assets/ajyal.webp" alt="شعار نادي أجيال" loading="lazy"><i></i><img src="assets/sohba-d.webp" alt="صحبة الخير" loading="lazy"></div>
+  <p class="fcr">تصميم وتطوير<b>المهندس بو عمر الخلفان</b></p>
+</div></div></footer>
 
 <nav class="tabs" aria-label="التنقل">
   <a href="#/" data-t=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</a>
+  <a href="#/memories" data-t="mem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="15" height="13" rx="2.5"/><path d="M3 7.5v10A3.5 3.5 0 006.5 21h10"/><path d="M12 7.2v5.6l4.4-2.8z" fill="currentColor"/></svg>الذكريات</a>
   <a href="#/khutah" data-t="khutah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>الكورس</a>
   <a href="#/me" data-t="me" class="tme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>صفحتي</a>
-  <a href="#/memories" data-t="mem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="15" height="13" rx="2.5"/><path d="M3 7.5v10A3.5 3.5 0 006.5 21h10"/><path d="M12 7.2v5.6l4.4-2.8z" fill="currentColor"/></svg>الذكريات</a>
-  <a href="#/favs" data-t="favs" data-more><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>المزيد</a>
+  <a href="#/favs" data-t="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.500-1.800 3-3 5.100-3 3.500 0 5.500 3.500 4.200 6.800-1.800 4.600-9.300 9.200-9.300 9.200z"/></svg>المفضلة</a>
+  <a href="#/" data-t="more" data-more role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>المزيد</a>
 </nav>
 <div id="more" hidden><div class="mo-bg" data-mox></div><div class="mo-p" role="dialog" aria-label="المزيد"><span class="mo-h" data-mox></span><nav class="qa6 mo-g" id="moG"></nav></div></div>
 
@@ -3333,7 +3408,7 @@ function challengesPage(){
     }).join('')+'</div>'+homeBtn()+'</div></section></div>';
 }
 function coursePage(){
-  if (!courseOn()) return '<div class="page">'+ptop('book','الكورسات','الكورس','')+'<section class="band" style="padding-top:18px"><div class="wrap">'+emptyBox(TX('crsS', 'ترقّبوا الكورس القادم إن شاء الله'))+'<div class="chp"><div class="chh"><h2>كورساتنا</h2></div>'+cfHTML(cfAlbums(['khutah','rattil','basira']))+'</div>'+homeBtn()+'</div></section></div>';
+  if (!courseOn()) return '<div class="page"><section class="soon"><span class="pxw"><i></i></span><img src="assets/ajyal.webp" alt=""><small>الكورس القادم</small><h1>قريبًا</h1><p>'+TX('crsS', 'ترقّبوا الكورس القادم إن شاء الله')+'</p><div><a href="#/memories">شاهد الذكريات</a><a href="#/me">صفحتي</a></div></section></div>';
   return '<div class="page">'+ptop('book','كورس سابق','كورس على خطاه ﷺ','',COURSE.poster)+''+(PROG_OFF ? '' : '<section class="band" style="padding-top:16px"><div class="wrap">'+sh('','البرنامج القادم')+meetBlock()+'</div></section>')+'<section class="band"'+(PROG_OFF ? ' style="padding-top:16px"' : '')+'><div class="wrap">'+courseBlock()+homeBtn()+'</div></section></div>';
 }
 /* ===================== البحث الشامل ===================== */
@@ -3412,6 +3487,14 @@ function dsLive(){ if (nrLow() || !window.IntersectionObserver) return; Array.pr
 document.addEventListener('click', function(ev){ if (RM || !ev.isTrusted || !ev.clientX || !ev.target.closest || !ev.target.closest('a,button') || !document.body.animate || document.getElementById('vw') && !document.getElementById('vw').hidden) return;
   var C = ['#f7941d','#fbb03b','#27aae1','#5fd0ff']; for (var i = 0; i < 10; i++){ (function(i){ var s = document.createElement('i'); s.className = 'spk0'; s.style.cssText = 'left:'+ev.clientX+'px;top:'+ev.clientY+'px;background:'+C[i % 4]+';box-shadow:0 0 10px '+C[i % 4]; document.body.appendChild(s);
     var a = i / 10 * 6.283 + Math.random() * .5, r = 26 + Math.random() * 40; s.animate([{ transform:'translate(0,0) scale(1)', opacity:1 }, { transform:'translate('+Math.cos(a) * r+'px,'+Math.sin(a) * r+'px) scale(.1)', opacity:0 }], { duration:480 + Math.random() * 180, easing:'cubic-bezier(.1,.7,.3,1)' }).onfinish = function(){ s.remove(); }; })(i); } }, true);
+/* ===== المشهد الخلفي: صورة من الصحبة بألوان النادي تتبدل مع المكان ===== */
+var ATK = '', ATI = 0, ATO = null, ATS = { 'khutah':1,'rattil':1,'basira':1,'dir3':1,'group':1,'designs':1,'vlogs':1,'lessons':1,'awards':1,'home':1 };
+function atmSet(k){ if (!ATS[k] || k === ATK) return; ATK = k; var U = document.querySelectorAll('#atm>u'), src = 'assets/amb/'+(document.documentElement.getAttribute('data-theme') === 'light' ? 'l-' : '')+k+'.webp', im = new Image(); im.onload = function(){ if (ATK !== k) return; ATI ^= 1; U[ATI].style.backgroundImage = 'url('+src+')'; U[ATI].classList.add('on'); U[ATI ^ 1].classList.remove('on'); }; im.src = src; }
+function atmPage(id){ var a = id.split('/'); atmSet(id.indexOf('album/') === 0 ? (ATS[a[1]] ? a[1] : 'group') : id.indexOf('videos/') === 0 ? a[1] : id.indexOf('khutah') === 0 ? 'khutah' : id === 'awards' || id === 'challenge' ? 'awards' : id === 'memories' ? 'group' : id === 'favs' ? 'rattil' : id === 'calendar' ? 'dir3' : id.indexOf('adhkar') === 0 || id.indexOf('me') === 0 ? 'vlogs' : 'home');
+  if (ATO){ ATO.disconnect(); ATO = null; } if (!window.IntersectionObserver) return;
+  /* القسم اللي بنص الشاشة يحدد المشهد */
+  ATO = new IntersectionObserver(function(E){ E.forEach(function(x){ x.target._in = x.isIntersecting; if (!x.isIntersecting) return; var t = x.target, k = t.matches('.dsrl') ? 'designs' : t.matches('.pdz') ? 'awards' : t.matches('.hz') ? 'home' : t.dataset.amb; if (k) atmSet(k); }); }, { rootMargin:'-46% 0px -46% 0px' });
+  Array.prototype.forEach.call(app.querySelectorAll('.cf,.dsrl,.pdz,.hz'), function(t){ ATO.observe(t); }); }
 var AWF = null, AWK = 0;
 document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-awf]'); if (!b) return; var k = +b.dataset.awf; AWF = AWF === k || k < 0 ? null : k;
   if (curRoute !== 'awards'){ AWF = k; AWK = 1; location.hash = '#/awards'; return; }
@@ -3464,7 +3547,7 @@ function awCard(a, i){
     '<div class="bd"><h3>'+e(a.t)+'</h3><ul>'+a.n.map(function(x){ var k = x.split(': '); return '<li>'+(k[1]?'<small>'+e(k[0])+'</small>'+e(k[1]):e(x))+'</li>'; }).join('')+'</ul></div></article>';
 }
 function awardsPage(){ if (!AWK) AWF = null; AWK = 0;
-  return '<div class="page">'+ptop('trophy','الدرع الحصين ١٠','منصة التتويج',AW.length+' تتويج لأجيال')+'<section class="band" style="padding-top:0"><div class="wrap">'+podHTML()+'<div id="awL" style="scroll-margin-top:70px">'+awList()+'</div>'+homeBtn()+'</div></section></div>';
+  return '<div class="page">'+ptop('trophy','الدرع الحصين ١٠','منصة التتويج',ar(AW.length)+' تتويجًا لأجيال')+'<section class="band" style="padding-top:0"><div class="wrap">'+podHTML()+'<div id="awL" style="scroll-margin-top:70px">'+awList()+'</div>'+homeBtn()+'</div></section></div>';
 }
 
 /* ===================== العارض الاحترافي =====================
@@ -3747,7 +3830,7 @@ document.addEventListener('click', function(ev){
 /* ===================== الوضع ===================== */
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setTheme(t){
-  function apply(){ document.documentElement.setAttribute('data-theme', t); var m = document.getElementById('tc'); if (m) m.content = t==='light' ? '#f6f0e4' : '#031635'; }
+  function apply(){ document.documentElement.setAttribute('data-theme', t); var m = document.getElementById('tc'); if (m) m.content = t==='light' ? '#f6f0e4' : '#031635'; var k = ATK; ATK = ''; atmSet(k); }
   try { localStorage.setItem('ajyal-theme', t); } catch(_){}
   if (document.startViewTransition && !RM) document.startViewTransition(apply); else apply();
 }
@@ -4891,7 +4974,7 @@ document.addEventListener('click', function(ev){ if (ev.target.closest && ev.tar
 /* ===== فصول الرئيسية ===== */
 var WALL = { basira:1, rattil:1, dir3:1, group:1 };
 /* ألبومات تلف بثلاث أبعاد مع السحب — كل بطاقة جدار من صور الألبوم كاملة بدون قص */
-function cfHTML(L){ return '<div class="cf" data-cf><div class="cfr">'+L.map(function(x, i){ return '<a class="cfc" draggable="false" href="'+x[0]+'"><span class="cfi'+(x[4] ? ' '+x[4] : '')+'"><img src="'+x[1]+'" alt="" draggable="false" decoding="async"'+(i > 2 ? ' loading="lazy"' : '')+'>'+(x[4] === 'vid' ? '<i>'+TI.play+'</i>' : '')+'</span><span class="cft"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'; }).join('')+'</div><div class="cfd" aria-hidden="true">'+L.map(function(){ return '<i></i>'; }).join('')+'</div></div>'; }
+function cfHTML(L){ return '<div class="cf" data-cf><div class="cfr">'+L.map(function(x, i){ return '<a class="cfc" draggable="false" data-amb="'+(x[5] || '')+'" href="'+x[0]+'"><span class="cfi'+(x[4] ? ' '+x[4] : '')+'"><img src="'+x[1]+'" alt="" draggable="false" decoding="async"'+(i > 2 ? ' loading="lazy"' : '')+'>'+(x[4] === 'vid' ? '<i>'+TI.play+'</i>' : '')+'</span><span class="cft"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'; }).join('')+'</div><div class="cfd" aria-hidden="true">'+L.map(function(){ return '<i></i>'; }).join('')+'</div></div>'; }
 function cfAlbums(only){ var mc = function(L){ return ar(mediaCount(L || [])); }, kp = (COURSE.parts.filter(function(x){ return x.id === 'photos'; })[0] || {}).items || [];
   var L = [['#/khutah/photos', 'assets/wall-khutah.webp', 'كورس على خطاه ﷺ', mc(kp), '', 'khutah']];
   PAST.concat(MORE).forEach(function(x){ L.push(['#/album/'+x.id, WALL[x.id] ? 'assets/wall-'+x.id+'.webp' : x.cover, x.t, mc(x.items), WALL[x.id] ? '' : 'fit', x.id]); });
@@ -4906,7 +4989,7 @@ function cfFly(){ var f = CFX; CFX = null; var h = document.querySelector('.alh 
 function cfStart(){ Array.prototype.forEach.call(document.querySelectorAll('[data-cf]'), function(c, ci){ if (c.dataset.ok) return; c.dataset.ok = 1;
   var r = c.firstChild, C = Array.prototype.slice.call(r.children), D = c.querySelectorAll('.cfd i'), n = C.length, key = (curRoute || '')+ci, t = Math.min(n - 1, CFP[key] || 0), p = t, raf = 0, last = 0, dn = null, moved = false;
   var paint = function(){ C.forEach(function(x, i){ var d = p - i, a = Math.abs(d), f = a > 2.3; if (x._f !== f){ x._f = f; x.style.visibility = f ? 'hidden' : ''; } if (f) return; x.style.setProperty('--d', d.toFixed(3)); x.style.setProperty('--a', Math.min(1, a).toFixed(3)); x.style.zIndex = 20 - Math.round(a * 4); }); };
-  var mark = function(){ CFP[key] = t; Array.prototype.forEach.call(D, function(x, i){ x.className = i === t ? 'on' : ''; }); };
+  var mark = function(){ CFP[key] = t; c.dataset.amb = C[t].dataset.amb; if (c._in) atmSet(c.dataset.amb); Array.prototype.forEach.call(D, function(x, i){ x.className = i === t ? 'on' : ''; }); };
   var tick = function(now){ raf = 0; if (!c.isConnected) return; var dt = Math.min(.04, (now - last) / 1000 || .016); last = now; if (!dn){ p += (t - p) * (1 - Math.exp(-dt * 12)); if (Math.abs(t - p) < .002) p = t; } paint(); if (dn ? false : p !== t) go(); };
   var go = function(){ if (!raf) raf = requestAnimationFrame(tick); };
   var to = function(i){ t = Math.max(0, Math.min(n - 1, i)); mark(); if (RM){ p = t; paint(); } else { last = performance.now(); go(); } };
@@ -4939,7 +5022,7 @@ function homeX(){ var E = evList()[0];
   return '<div class="chp ds"><div class="chh"><h2>تصاميم النادي</h2><a href="#/album/designs">الكل</a></div>'+dsHTML(8)+'</div>'+
     '<div class="chp"><div class="chh"><h2>الذكريات</h2><a href="#/memories">كل الألبومات</a></div>'+cfHTML(cfAlbums(['khutah','rattil','basira','dir3','group','vlogs','lessons']))+'</div>'+
     '<div class="chp">'+podHTML(1)+
-      '<div class="bnt"><a class="bnb or" href="#/recap">'+TI.film2+'<small>سنتنا في دقيقة</small><b>حصاد الصحبة ٢٠٢٦</b></a><a class="bnb" href="#/calendar">'+TI.cal+'<small>التقويم</small><b>'+(E ? e(E.t) : 'مواعيد الصحبة')+'</b></a></div>'+
+      '<div class="bnt"><a class="bnb or" href="#/recap"><span class="pxw"><i></i></span>'+TI.film2+'<small>سنتنا في دقيقة</small><b>حصاد الصحبة ٢٠٢٦</b></a><a class="bnb" href="#/calendar">'+TI.cal+'<small>التقويم</small><b>'+(E ? e(E.t) : 'مواعيد الصحبة')+'</b></a></div>'+
       '</div>'; }
 function bento(){ var w = meWho(), d = meDay(), sk = tkStreak(), np = meNextPrayer(), hr = new Date(Date.now() + 3*3600e3).getUTCHours(), ch = store('chT') || 'رجال الفجر';
   return sugLux()+
@@ -5003,7 +5086,7 @@ document.addEventListener('click', function(ev){ var a = ev.target.closest && ev
 var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 function moreGrouped(){ var it = function(x){ return '<a class="mg-i" href="'+x[0]+'"'+(x[3] ? ' '+x[3] : '')+' data-mox><span>'+x[1]+'</span><b>'+x[2]+'</b></a>'; };
   var G = [['الصحبة', [['#/challenge',TI.trophy,'التحدي'],['#/awards',TI.crown,'التتويج'],['#/calendar',TI.cal,'التقويم'],['#/recap',TI.film2,'حصاد ٢٠٢٦']]],
-    ['لك', [['#/favs',HEART,'المفضلة'],['#/adhkar',I.beads,'أذكاري'],['#/me/videos',TI.film2,'فيديوهات مفيدة'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي']]],
+    ['لك', [['#/adhkar',I.beads,'أذكاري'],['#/me/videos',TI.film2,'فيديوهات مفيدة'],['#/me/badges',TI.medal || TI.trophy,'أوسمتي']]],
     ['تواصل وإعدادات', [['#/search',SRCHI,'البحث'],['#/',MAILI,'الاقتراحات','data-sug'],['https://wa.me/96597946974',TI.chat,'واتساب','target="_blank" rel="noopener"'],['#/me/settings',TI.gear,'الإعدادات']]]];
   return G.map(function(g){ return '<div class="mg"><h3>'+g[0]+'</h3><div class="mg-g">'+g[1].map(it).join('')+'</div></div>'; }).join(''); }
 function moreOpen(L, H){ var m = document.getElementById('more'), g = document.getElementById('moG'); if (!L && !H) H = moreGrouped(); m.classList.toggle('me', !!H); m.classList.toggle('m3', false); m.classList.toggle('mgp', H && H.indexOf('class="mg"') >= 0);
@@ -5370,7 +5453,7 @@ function routeNow(){
   var tabI = -1; Array.prototype.forEach.call(document.querySelectorAll('.tabs [data-t]'), function(a, i){ var on = a.getAttribute('data-t') === tab && (tab !== '' || id === ''); a.classList.toggle('on', on); if (on) tabI = i; });
   var tbs = document.querySelector('.tabs'); if (tbs){ tbs.classList.toggle('noti', tabI < 0); if (tabI >= 0) tbs.style.setProperty('--ti', tabI); }
   toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); setTimeout(toTop, 400);
-  reveal(); meetStart(); if (!id) hvStart(); cfStart(); cupStart(); dsLive(); moveIn(); if (id === 'awards' && AWF === 1) setTimeout(party, 700); if (id === 'awards' && AWF !== null) setTimeout(function(){ var l = document.getElementById('awL'); if (l) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); }, 460); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
+  reveal(); meetStart(); if (!id) hvStart(); cfStart(); cupStart(); dsLive(); moveIn(); atmPage(id); if (id === 'awards' && AWF === 1) setTimeout(party, 700); if (id === 'awards' && AWF !== null) setTimeout(function(){ var l = document.getElementById('awL'); if (l) l.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block:'start' }); }, 460); pushCard(); pvSend(id); if (id === 'me/rem') remLoad(); if (id === 'challenge') chLoad(); if (id === 'recap') recapStart(); else { clearInterval(RC.t); document.documentElement.classList.remove('rcon'); var orc = document.getElementById('rc'); if (orc) orc.remove(); }
 }
 function toTop(){ if (VW.open || VP.open) return; var de = document.documentElement; window.scrollTo(0,0); de.scrollTop = 0; document.body.scrollTop = 0; }
 function stopMomentum(){ var de = document.documentElement; if (VW.open || VP.open) return; de.classList.add('noscroll'); window.scrollTo(0,0); requestAnimationFrame(function(){ if (!VW.open && !VP.open) de.classList.remove('noscroll'); toTop(); }); }
@@ -5402,7 +5485,7 @@ function party(n){ if (RM || !document.body.animate) return; var C = ['#f7941d',
     s.animate([{ transform:'translate('+x+'px,-30px) rotate(0) rotateY(0)', opacity:1 }, { opacity:1, offset:.75 }, { transform:'translate('+(x + dx)+'px,'+(innerHeight * (.75 + Math.random() * .3))+'px) rotate('+(Math.random() * 500 - 250)+'deg) rotateY(900deg)', opacity:0 }], { duration:d, delay:Math.random() * 700, easing:'cubic-bezier(.25,.5,.45,1)', fill:'backwards' }).onfinish = function(){ s.remove(); }; })(i); }
 /* رجعة الشباب بعد الاختبارات: ٣١ ديسمبر إلى ٣ يناير */
 function wbOn(){ var t = Date.now(); return (t > Date.parse('2026-12-31T00:00:00+03:00') && t < Date.parse('2027-01-04T00:00:00+03:00')) || (/[?&]new=1/.test(location.search) && /^(deploy-preview|localhost)/.test(location.hostname)); }
-var VTO = { '':0, 'khutah':1, 'me':2, 'memories':3 };
+var VTO = { '':0, 'memories':1, 'khutah':2, 'me':3, 'favs':4 };
 function vtRoute(k, nx){ var de = document.documentElement; de.dataset.vt = k === 'tab' ? ((VTO[nx] || 0) > (VTO[curRoute] || 0) ? 'tl' : 'tr') : k;
   app.classList.remove('pg','pgb','pgt','xb','xt'); var v; try { v = document.startViewTransition(function(){ routeNow(); }); } catch(_){ routeNow(); return; }
   var end = function(){ if (route.v === v) delete de.dataset.vt; }; route.v = v; v.finished.then(end, end); v.ready.catch(function(){}); v.updateCallbackDone.catch(function(){}); }
