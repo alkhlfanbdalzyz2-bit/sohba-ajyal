@@ -4,7 +4,7 @@
 var VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 q; layout(location=1) in vec2 lp; layout(location=2) in vec4 r; layout(location=3) in vec3 lc; layout(location=4) in vec2 cell; layout(location=5) in float cov;
-uniform float T,A,S,B,asp,scl,cellW; uniform vec2 off,tilt,tap; 
+uniform float T,A,S,B,asp,scl,cellW,tn; uniform vec2 off,tilt,tap; 
 out vec2 uv,vq,vl; out vec3 tint; out float mixv,fog,msk,rad;
 const float F=2.4, D=4.0;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -34,6 +34,7 @@ void main(){
   float fly=smoothstep(.10,1.,S); p.z+=fly*15.5;
   float sz=cellW*scl*(1.+pop*13.)*mix(1.6*min(1.,.35+cov),1.,a);
   sz=mix(sz,mix(.012+.02*r.y,.62,isBig),e);
+  sz*=mix(1.,smoothstep(.035,.16,S),tn);
   float sp=(1.-a)*(r.y-.5)*9.+w*(r.y-.5)*8.;
   vec2 c=q*mix(vec2(1.),vec2(1.12,.84),max(max(1.-a,e),min(1.,pop*2.)))*sz; c=rot(sp+e*(r.y-.5)*.5)*c;
   float yaw=(1.-a)*(r.w-.5)*7.+e*isBig*(-cos(ta))*.55; vec3 cp=vec3(c.x*cos(yaw),c.y,c.x*sin(yaw));
@@ -74,7 +75,7 @@ function rnd(n){ var s = n; return function(){ s = (s * 16807) % 2147483647; ret
 function img(u){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = no; i.src = u; }); }
 function stop(){ if (!cur) return; cur.dead = true; cancelAnimationFrame(cur.raf); cur.off.forEach(function(f){ f(); }); var x = cur.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cur = null; }
 window.sohba3d = function(host, opt){
-  stop(); var cv = host.querySelector('canvas'), gl = cv && cv.getContext('webgl2', { alpha:true, antialias:true, powerPreference:'high-performance' });
+  stop(); var cv = host.querySelector('canvas:not(.nrc)'), gl = cv && cv.getContext('webgl2', { alpha:true, antialias:true, powerPreference:'high-performance' });
   if (!gl) return Promise.reject(new Error('nogl'));
   var me = cur = { gl:gl, off:[], dead:false, raf:0 };
   return Promise.all([img('assets/ajyal.webp'), img('assets/sohba-atlas.webp')]).then(function(I){
@@ -100,26 +101,26 @@ window.sohba3d = function(host, opt){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LOD, 3); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, I[0]); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
-    var U = {}; ['T','A','S','B','asp','scl','cellW','off','tilt','tap','flash','tx','lg'].forEach(function(n){ U[n] = gl.getUniformLocation(P, n); }); gl.uniform1f(U.cellW, 2 / G); gl.uniform1i(U.tx, 0); gl.uniform1i(U.lg, 1); var UX = {}; ['asp','scl','off','tilt','n','op','lg'].forEach(function(n){ UX[n] = gl.getUniformLocation(PX, n); }); gl.useProgram(PX); gl.uniform1i(UX.lg, 1); gl.uniform1f(UX.n, 22);
+    var U = {}; ['T','A','S','B','asp','scl','cellW','off','tilt','tap','flash','tx','lg','tn'].forEach(function(n){ U[n] = gl.getUniformLocation(P, n); }); gl.uniform1f(U.cellW, 2 / G); gl.uniform1i(U.tx, 0); gl.uniform1f(U.tn, opt.tunnel ? 1 : 0); gl.uniform1i(U.lg, 1); var UX = {}; ['asp','scl','off','tilt','n','op','lg'].forEach(function(n){ UX[n] = gl.getUniformLocation(PX, n); }); gl.useProgram(PX); gl.uniform1i(UX.lg, 1); gl.uniform1f(UX.n, 22);
     var W = 0, H = 0, scl = 1, ox = 0, oy = 0, slot = host.querySelector('.hz-logo');
     // مكان وحجم الشعار ينقاس من عنصر الصفحة نفسه، فيضبط على كل الشاشات
     function fit(){ var r = host.getBoundingClientRect(), l = slot.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; if (!W || !H) return; cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height);
       var wpp = 2 * 4 / 2.4 / H; scl = l.width * wpp / 2; ox = (l.left + l.width / 2 - r.left - W / 2) * wpp; oy = -(l.top + l.height / 2 - r.top - H / 2) * wpp; if (opt.still) draw(0); }
-    var tx = 0, ty = 0, cx = 0, cy = 0, burst = 0, tap = [0, 0], t0 = 0, last = 0, sc = 0, lock = 0, vis = true, A = opt.still ? 1 : 0;
-    function draw(now){ var t = now / 1000; gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      var op = Math.max(0, Math.min(1, (A - .985) / .015)) * Math.max(0, 1 - sc * 14) * Math.max(0, 1 - burst * 6);
+    var tx = 0, ty = 0, cx = 0, cy = 0, burst = 0, tap = [0, 0], t0 = 0, last = 0, sc = 0, lock = 0, vis = true, A = opt.still || opt.tunnel ? 1 : 0;
+    function draw(now){ var t = now / 1000; gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (opt.tunnel && sc < .03) return;
+      var op = opt.tunnel ? 0 : Math.max(0, Math.min(1, (A - .985) / .015)) * Math.max(0, 1 - sc * 14) * Math.max(0, 1 - burst * 6);
       if (op > .01){ gl.useProgram(PX); gl.depthMask(false); gl.uniform1f(UX.asp, W / H); gl.uniform1f(UX.scl, scl); gl.uniform2f(UX.off, ox, oy); gl.uniform2f(UX.tilt, cx, cy); gl.uniform1f(UX.op, op); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 22); gl.depthMask(true); }
       gl.useProgram(P); gl.uniform1f(U.flash, lock ? Math.exp(-(now - lock) / 520) : 0); gl.uniform1f(U.T, opt.still ? 0 : t); gl.uniform1f(U.A, A); gl.uniform1f(U.S, sc); gl.uniform1f(U.B, burst); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.scl, scl); gl.uniform2f(U.off, ox, oy); gl.uniform2f(U.tilt, cx, cy); gl.uniform2f(U.tap, tap[0], tap[1]);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }
     function frame(now){ if (me.dead) return; if (!cv.isConnected){ stop(); return; } me.raf = requestAnimationFrame(frame); if (!vis || document.hidden){ last = now; return; }
       var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-      if (opt.ready()){ if (!t0) t0 = now; var q = Math.min(1, (now - t0) / opt.dur); A = 1 - Math.pow(1 - q, 2.2); if (q > .8) host.classList.add('up'); if (A > .985 && !lock) lock = now; }
+      if (opt.ready()){ if (!t0) t0 = now; var q = Math.min(1, (now - t0) / opt.dur); A = 1 - Math.pow(1 - q, 2.2); if (opt.tunnel) A = 1; else { if (q > .8) host.classList.add('up'); if (A > .985 && !lock) lock = now; } }
       var target = opt.scroll(); sc += (target - sc) * (1 - Math.exp(-dt * (opt.ease || 11))); if (Math.abs(target - sc) < .0004) sc = target;
       cx += (tx + Math.sin(now / 2400) * .34 - cx) * (1 - Math.exp(-dt * 5)); cy += (ty + Math.cos(now / 3100) * .13 - cy) * (1 - Math.exp(-dt * 5)); burst *= Math.exp(-dt * 1.9);
       opt.onFrame(sc); draw(now); }
     function on(el, e, f, o){ el.addEventListener(e, f, o); me.off.push(function(){ el.removeEventListener(e, f, o); }); }
     fit(); var ro = new ResizeObserver(fit); ro.observe(host); me.off.push(function(){ ro.disconnect(); });
-    on(cv, 'webglcontextlost', function(){ host.classList.remove('gl'); if (!me.dead) stop(); });
+    on(cv, 'webglcontextlost', function(){ if (!opt.tunnel) host.classList.remove('gl'); if (!me.dead) stop(); });
     host.classList.add('gl');
     if (opt.still) return;
     var io = new IntersectionObserver(function(E){ vis = E[0].isIntersecting; }); io.observe(host); me.off.push(function(){ io.disconnect(); });
