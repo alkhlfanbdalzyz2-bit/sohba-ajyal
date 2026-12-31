@@ -3379,7 +3379,7 @@ for (var _v = 2; _v <= 14; _v++) if (!HIDEV[_v]) DIR3.push({ type:'video', src:'
 
 /* ===== تغطية كورس على خطاه: مقفولة لين ٨:٣٠ مساء ٣١ ديسمبر =====
    COVF = 1 يعني ملفات التغطية موجودة بالنسخة. CV = تنعرض الحين. للمعاينة على نسخة التجربة: ?cov=1 */
-var COV = Date.parse('2026-12-31T20:30:00+03:00'), COVF = 0, CV = COVF && (Date.now() >= COV || (/[?&]cov=1/.test(location.search) && /^(deploy-preview|localhost)/.test(location.hostname)));
+var COV = Date.parse('2026-12-31T20:30:00+03:00'), COVF = 1, CV = COVF && (Date.now() >= COV || (/[?&]cov=1/.test(location.search) && /^(deploy-preview|localhost)/.test(location.hostname)));
 var CVW = !CV && Date.now() < COV + 36e5 * 6;
 function cvHTML(){ return '<h1 class="cvh"><span>ترقبوا</span><span>تغطية كورس على خطاه ﷺ</span></h1><div class="cvt" id="cvt" role="timer" aria-label="العد التنازلي للتغطية">'+['ساعة','دقيقة','ثانية'].map(function(x){ return '<span><b>٠٠</b><small>'+x+'</small></span>'; }).join('')+'</div><p class="cvn" id="cvn">الساعة ٨:٣٠ مساءً</p>'; }
 var CVT = 0;
