@@ -70,7 +70,7 @@ window.kawkab = function(o){
   var gl = cv.getContext('webgl2', { alpha:true, antialias:false, powerPreference:'high-performance', premultipliedAlpha:true }); if (!gl) return Promise.reject(new Error('nogl'));
   var globe = o.mode === 'globe', host = o.host, me = { dead:false, cv:cv }, off = [], loc = [], raf = 0;
   me.stop = function(){ if (me.dead) return; me.dead = true; cancelAnimationFrame(raf); off.concat(loc).forEach(function(f){ f(); }); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); };
-  return Promise.all([img('assets/ajyal.webp'), o.pack ? o.pack.d : js(globe ? 'assets/kw/data.json' : 'assets/kw/hero.json'), o.pack ? o.pack.c : img(globe ? 'assets/kw/a0.webp' : 'assets/kw/hero.webp')]).then(function(I){
+  return Promise.all([img('assets/ajyal.webp'), o.pack ? o.pack.d : js(globe ? 'assets/kw/data.json?v=2' : 'assets/kw/hero.json'), o.pack ? o.pack.c : img(globe ? 'assets/kw/a0.webp' : 'assets/kw/hero.webp')]).then(function(I){
     if (me.dead) return me; var D = I[1], R = rnd(91), TI = [];
     if (o.pack) D.t.forEach(function(t, i){ TI.push({ i:i, al:0, m:t.m, a:t.a, u:t.u, l:0 }); }); else if (globe) D.t.forEach(function(t, i){ var c = i % 256, C = 128 / 2048; TI.push({ i:i, al:t[0], k:t[1], a:t[2] / t[3], u:[(c % 16) * C + 1 / 2048, Math.floor(c / 16) * C + 1 / 2048, t[2] / 2048, t[3] / 2048], l:Math.floor(i / 256) }); });
     else D.t.forEach(function(t, i){ TI.push({ i:i, a:t[2] / t[3], u:[t[0] / D.s[0], t[1] / D.s[1], t[2] / D.s[0], t[3] / D.s[1]], l:0 }); });
@@ -88,7 +88,7 @@ window.kawkab = function(o){
     var W0 = I[2].width, H0 = I[2].height, LN = globe ? Math.ceil(N / 256) : 1, on = []; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 8, gl.RGBA8, W0, H0, LN);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAX_LOD, 3); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function(w){ gl.texParameteri(gl.TEXTURE_2D_ARRAY, w, gl.CLAMP_TO_EDGE); }); var af = gl.getExtension('EXT_texture_filter_anisotropic'); if (af) gl.texParameterf(gl.TEXTURE_2D_ARRAY, af.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     function put(k, im){ if (me.dead) return; gl.activeTexture(gl.TEXTURE0); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, im.width, im.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); on[k] = performance.now(); }
-    put(0, I[2]); if (globe) for (var k = 1; k < LN; k++) (function(k){ img('assets/kw/a' + k + '.webp').then(function(m){ put(k, m); }).catch(function(){}); })(k);
+    put(0, I[2]); if (globe) for (var k = 1; k < LN; k++) (function(k){ img('assets/kw/a' + k + '.webp' + (k === 2 ? '?v=2' : '')).then(function(m){ put(k, m); }).catch(function(){}); })(k);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, I[0]); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function(w){ gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); });
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
     var W = 0, H = 0, dpr = 1, wpp = 1, sx = 0, sy = 0, sr = .4, bx = 0, by = -.6, lite = 0;
